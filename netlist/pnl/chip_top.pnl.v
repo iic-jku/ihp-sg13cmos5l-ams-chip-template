@@ -281,20 +281,12 @@ module chip_top (clk_PAD,
  wire clknet_1_1__leaf_clk_PAD2CORE;
  wire net159;
  wire net160;
+ wire net161;
 
  sg13cmos5l_antennanp ANTENNA_1 (.VDD(VDD),
     .VSS(VSS),
     .A(\i_chip_core.input_in[0] ));
  sg13cmos5l_antennanp ANTENNA_2 (.VDD(VDD),
-    .VSS(VSS),
-    .A(\i_chip_core.input_in[0] ));
- sg13cmos5l_antennanp ANTENNA_3 (.VDD(VDD),
-    .VSS(VSS),
-    .A(\i_chip_core.input_in[0] ));
- sg13cmos5l_antennanp ANTENNA_4 (.VDD(VDD),
-    .VSS(VSS),
-    .A(\i_chip_core.input_in[0] ));
- sg13cmos5l_antennanp ANTENNA_5 (.VDD(VDD),
     .VSS(VSS),
     .A(\i_chip_core.rst_n ));
  sg13cmos5l_decap_8 FILLER_0_0 (.VDD(VDD),
@@ -30261,127 +30253,125 @@ module chip_top (clk_PAD,
     .VSS(VSS));
  sg13cmos5l_decap_8 FILLER_166_280 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_287 (.VDD(VDD),
+ sg13cmos5l_decap_4 FILLER_166_287 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_294 (.VDD(VDD),
+ sg13cmos5l_fill_2 FILLER_166_291 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_301 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_305 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_308 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_312 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_315 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_319 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_322 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_326 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_329 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_333 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_336 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_340 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_343 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_347 (.VDD(VDD),
     .VSS(VSS));
  sg13cmos5l_decap_8 FILLER_166_35 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_350 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_354 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_357 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_361 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_364 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_368 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_371 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_375 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_378 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_382 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_385 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_389 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_392 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_396 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_399 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_403 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_406 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_410 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_413 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_417 (.VDD(VDD),
     .VSS(VSS));
  sg13cmos5l_decap_8 FILLER_166_42 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_420 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_424 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_427 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_431 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_434 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_438 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_441 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_445 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_448 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_452 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_455 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_459 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_462 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_466 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_469 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_473 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_476 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_480 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_483 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_487 (.VDD(VDD),
     .VSS(VSS));
  sg13cmos5l_decap_8 FILLER_166_49 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_490 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_494 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_497 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_501 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_504 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_508 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_511 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_515 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_518 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_522 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_525 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_529 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_532 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_536 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_539 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_543 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_546 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_550 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_553 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_557 (.VDD(VDD),
     .VSS(VSS));
  sg13cmos5l_decap_8 FILLER_166_56 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_560 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_564 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_567 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_571 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_574 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_578 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_581 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_585 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_588 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_592 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_595 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_599 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_602 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_606 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_609 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_613 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_616 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_620 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_623 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_627 (.VDD(VDD),
     .VSS(VSS));
  sg13cmos5l_decap_8 FILLER_166_63 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_630 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_634 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_637 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_641 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_644 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_648 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_651 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_655 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_658 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_662 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_8 FILLER_166_665 (.VDD(VDD),
-    .VSS(VSS));
- sg13cmos5l_decap_4 FILLER_166_672 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_166_669 (.VDD(VDD),
     .VSS(VSS));
  sg13cmos5l_decap_8 FILLER_166_7 (.VDD(VDD),
     .VSS(VSS));
@@ -32839,9 +32829,9 @@ module chip_top (clk_PAD,
     .VSS(VSS));
  sg13cmos5l_decap_8 FILLER_171_658 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_4 FILLER_171_665 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_171_665 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_fill_1 FILLER_171_669 (.VDD(VDD),
+ sg13cmos5l_decap_4 FILLER_171_672 (.VDD(VDD),
     .VSS(VSS));
  sg13cmos5l_decap_8 FILLER_171_7 (.VDD(VDD),
     .VSS(VSS));
@@ -71975,9 +71965,11 @@ module chip_top (clk_PAD,
     .VSS(VSS));
  sg13cmos5l_decap_8 FILLER_57_1147 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_decap_4 FILLER_57_1154 (.VDD(VDD),
+ sg13cmos5l_decap_8 FILLER_57_1154 (.VDD(VDD),
     .VSS(VSS));
- sg13cmos5l_fill_2 FILLER_57_1158 (.VDD(VDD),
+ sg13cmos5l_decap_4 FILLER_57_1161 (.VDD(VDD),
+    .VSS(VSS));
+ sg13cmos5l_fill_1 FILLER_57_1165 (.VDD(VDD),
     .VSS(VSS));
  sg13cmos5l_decap_4 FILLER_57_119 (.VDD(VDD),
     .VSS(VSS));
@@ -84755,10 +84747,14 @@ module chip_top (clk_PAD,
     .VDD(VDD),
     .VSS(VSS),
     .X(net160));
+ sg13cmos5l_dlygate4sd3_1 hold162 (.A(\i_chip_core.input_in[0] ),
+    .VDD(VDD),
+    .VSS(VSS),
+    .X(net161));
  counter_top \i_chip_core.counter1  (.VDD(VDD),
     .VSS(VSS),
     .clock_i(clknet_1_1__leaf_clk_PAD2CORE),
-    .enable_i(\i_chip_core.input_in[0] ),
+    .enable_i(net161),
     .reset_n_i(net159),
     .counter_value_o({\i_chip_core.counter1_value[7] ,
     \i_chip_core.counter1_value[6] ,
@@ -84771,7 +84767,7 @@ module chip_top (clk_PAD,
  counter_top \i_chip_core.counter2  (.VDD(VDD),
     .VSS(VSS),
     .clock_i(clknet_1_0__leaf_clk_PAD2CORE),
-    .enable_i(\i_chip_core.input_in[0] ),
+    .enable_i(net161),
     .reset_n_i(net159),
     .counter_value_o({\i_chip_core.counter2_value[7] ,
     \i_chip_core.counter2_value[6] ,
@@ -84785,8 +84781,8 @@ module chip_top (clk_PAD,
     .vin2(\i_chip_core.inv1_din2 ),
     .vin3(\i_chip_core.inv1_din3 ),
     .vin4(\i_chip_core.inv1_din4 ),
-    .VDD(VDD),
     .VSS(VSS),
+    .VDD(VDD),
     .vout1(\i_chip_core.inv1_dout1 ),
     .vout2(\i_chip_core.inv1_dout2 ),
     .vout3(\i_chip_core.inv1_dout3 ),
@@ -84795,8 +84791,8 @@ module chip_top (clk_PAD,
     .vin2(\analog_PADRES[1] ),
     .vin3(net),
     .vin4(net1),
-    .VDD(VDD),
     .VSS(VSS),
+    .VDD(VDD),
     .vout1(\analog_PADBARE[2] ),
     .vout2(\analog_PADBARE[3] ));
  sg13cmos5l_tielo \i_chip_core.inverter2_1  (.VDD(VDD),
