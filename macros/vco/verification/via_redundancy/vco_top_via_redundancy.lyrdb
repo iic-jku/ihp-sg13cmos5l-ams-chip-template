@@ -1,0 +1,585 @@
+<?xml version="1.0" encoding="utf-8"?>
+<report-database>
+ <description/>
+ <original-file/>
+ <generator/>
+ <top-cell>vco_top</top-cell>
+ <tags>
+ </tags>
+ <categories>
+  <category>
+   <name>Cont no room</name>
+   <description/>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>TopVia1 no room</name>
+   <description/>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Via1 no room</name>
+   <description/>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Via2 no room</name>
+   <description/>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>Via3 no room</name>
+   <description/>
+   <categories>
+   </categories>
+  </category>
+ </categories>
+ <cells>
+  <cell>
+   <name>vco_top</name>
+   <variant/>
+   <layout-name/>
+   <references>
+   </references>
+  </cell>
+ </cells>
+ <items>
+  <item>
+   <tags/>
+   <category>'Cont no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (34.245,33.77;34.405,33.93)</value>
+    <value>text: 'net VDD, GatPoly to Metal1, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Cont no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (37.78,29.77;37.94,29.93)</value>
+    <value>text: 'net VDD, GatPoly to Metal1, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Cont no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (43.33,29.77;43.49,29.93)</value>
+    <value>text: 'net VDD, GatPoly to Metal1, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Cont no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (29.34,25.75;29.5,25.91)</value>
+    <value>text: 'net VSS, Activ to Metal1, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Cont no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (30.89,25.75;31.05,25.91)</value>
+    <value>text: 'net VSS, Activ to Metal1, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Cont no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (37.78,28.33;37.94,28.49)</value>
+    <value>text: 'net VSS, GatPoly to Metal1, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Cont no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (43.33,28.33;43.49,28.49)</value>
+    <value>text: 'net VSS, GatPoly to Metal1, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Cont no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (31.145,26.33;31.305,26.49)</value>
+    <value>text: 'net di_en, GatPoly to Metal1, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Cont no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (31.145,33.77;31.305,33.93)</value>
+    <value>text: 'net di_en, GatPoly to Metal1, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Cont no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (29.595,26.33;29.755,26.49)</value>
+    <value>text: 'net en_b, GatPoly to Metal1, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Cont no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (29.595,33.77;29.755,33.93)</value>
+    <value>text: 'net en_b, GatPoly to Metal1, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Cont no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (31.4,25.75;31.56,25.91)</value>
+    <value>text: 'net en_b, Activ to Metal1, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Cont no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (32.695,26.83;32.855,26.99)</value>
+    <value>text: 'net en_b, GatPoly to Metal1, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Cont no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (34.245,26.83;34.405,26.99)</value>
+    <value>text: 'net en_b, GatPoly to Metal1, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Cont no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (35.745,32.77;35.905,32.93)</value>
+    <value>text: 'net en_b, GatPoly to Metal1, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Cont no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (29.85,25.75;30.01,25.91)</value>
+    <value>text: 'net net@29.910,25.830, Activ to Metal1, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Cont no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (32.695,33.77;32.855,33.93)</value>
+    <value>text: 'net net@29.910,25.830, GatPoly to Metal1, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Cont no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (39.63,28.33;39.79,28.49)</value>
+    <value>text: 'net net@33.010,26.080, GatPoly to Metal1, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Cont no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (41.48,28.33;41.64,28.49)</value>
+    <value>text: 'net net@33.010,26.080, GatPoly to Metal1, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Cont no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (35.93,28.33;36.09,28.49)</value>
+    <value>text: 'net net@36.430,26.830, GatPoly to Metal1, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Cont no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (39.63,29.77;39.79,29.93)</value>
+    <value>text: 'net net@40.130,26.830, GatPoly to Metal1, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Cont no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (41.48,29.77;41.64,29.93)</value>
+    <value>text: 'net net@40.130,26.830, GatPoly to Metal1, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'TopVia1 no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (135.57,3.89;135.99,4.31)</value>
+    <value>text: 'net VSS, Metal4 to TopMetal1, drawn in vco_top'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via1 no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (31.385,25.735;31.575,25.925)</value>
+    <value>text: 'net en_b, Metal1 to Metal2, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via1 no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (29.835,25.735;30.025,25.925)</value>
+    <value>text: 'net net@29.910,25.830, Metal1 to Metal2, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via1 no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (5.105,37.085;5.295,37.275)</value>
+    <value>text: 'net vbg_buf, Metal1 to Metal2, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via1 no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (5.105,56.945;5.295,57.135)</value>
+    <value>text: 'net vbg_buf, Metal1 to Metal2, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via1 no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (3.705,58.145;3.895,58.335)</value>
+    <value>text: 'net vbn_buf, Metal1 to Metal2, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via1 no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (3.705,78.005;3.895,78.195)</value>
+    <value>text: 'net vbn_buf, Metal1 to Metal2, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via1 no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (57.795,14.755;57.985,14.945)</value>
+    <value>text: 'net vbn_buf, Metal1 to Metal2, drawn in vco_buf'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via2 no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (5.105,37.085;5.295,37.275)</value>
+    <value>text: 'net vbg_buf, Metal2 to Metal3, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via2 no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (5.105,56.945;5.295,57.135)</value>
+    <value>text: 'net vbg_buf, Metal2 to Metal3, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via2 no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (3.705,58.145;3.895,58.335)</value>
+    <value>text: 'net vbn_buf, Metal2 to Metal3, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via2 no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (3.705,78.005;3.895,78.195)</value>
+    <value>text: 'net vbn_buf, Metal2 to Metal3, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via2 no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (57.795,14.755;57.985,14.945)</value>
+    <value>text: 'net vbn_buf, Metal2 to Metal3, drawn in vco_buf'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via3 no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (5.105,37.085;5.295,37.275)</value>
+    <value>text: 'net vbg_buf, Metal3 to Metal4, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via3 no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (5.105,56.945;5.295,57.135)</value>
+    <value>text: 'net vbg_buf, Metal3 to Metal4, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via3 no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (3.705,58.145;3.895,58.335)</value>
+    <value>text: 'net vbn_buf, Metal3 to Metal4, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via3 no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (3.705,78.005;3.895,78.195)</value>
+    <value>text: 'net vbn_buf, Metal3 to Metal4, drawn in vco_bias'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via3 no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (45.905,14.755;46.095,14.945)</value>
+    <value>text: 'net vbn_buf, Metal3 to Metal4, drawn in vco_top'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'Via3 no room'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (45.905,34.905;46.095,35.095)</value>
+    <value>text: 'net vbn_buf, Metal3 to Metal4, drawn in vco_top'</value>
+   </values>
+  </item>
+ </items>
+</report-database>

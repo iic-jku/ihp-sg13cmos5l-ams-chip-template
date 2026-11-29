@@ -1,0 +1,56 @@
+Via redundancy of vco_top in layout/vco_top.gds (PDK ihp-sg13cmos5l, 0.3 s)
+Nets checked: 23, cuts: 12866, black-box instances: 0
+Net-opening single cuts: 41 (0 with room for a second cut, 41 without)
+By cut layer (room / no room):
+  Cont: 0 / 22
+  TopVia1: 0 / 1
+  Via1: 0 / 7
+  Via2: 0 / 5
+  Via3: 0 / 6
+By cell that draws the cut (room / no room):
+  vco_bias: 0 / 36
+  vco_top: 0 / 3
+  vco_buf: 0 / 2
+Cuts that miss a conductor on one side (not checked): TopVia1 32
+Cuts (41 of 41):
+  Cont at (34.325, 33.85) on VDD, GatPoly to Metal1, no room, drawn in vco_bias
+  Cont at (37.86, 29.85) on VDD, GatPoly to Metal1, no room, drawn in vco_bias
+  Cont at (43.41, 29.85) on VDD, GatPoly to Metal1, no room, drawn in vco_bias
+  Cont at (29.42, 25.83) on VSS, Activ to Metal1, no room, drawn in vco_bias
+  Cont at (30.97, 25.83) on VSS, Activ to Metal1, no room, drawn in vco_bias
+  Cont at (37.86, 28.41) on VSS, GatPoly to Metal1, no room, drawn in vco_bias
+  Cont at (43.41, 28.41) on VSS, GatPoly to Metal1, no room, drawn in vco_bias
+  Cont at (31.225, 26.41) on di_en, GatPoly to Metal1, no room, drawn in vco_bias
+  Cont at (31.225, 33.85) on di_en, GatPoly to Metal1, no room, drawn in vco_bias
+  Cont at (29.675, 26.41) on en_b, GatPoly to Metal1, no room, drawn in vco_bias
+  Cont at (29.675, 33.85) on en_b, GatPoly to Metal1, no room, drawn in vco_bias
+  Cont at (31.48, 25.83) on en_b, Activ to Metal1, no room, drawn in vco_bias
+  Cont at (32.775, 26.91) on en_b, GatPoly to Metal1, no room, drawn in vco_bias
+  Cont at (34.325, 26.91) on en_b, GatPoly to Metal1, no room, drawn in vco_bias
+  Cont at (35.825, 32.85) on en_b, GatPoly to Metal1, no room, drawn in vco_bias
+  Cont at (29.93, 25.83) on net@29.910,25.830, Activ to Metal1, no room, drawn in vco_bias
+  Cont at (32.775, 33.85) on net@29.910,25.830, GatPoly to Metal1, no room, drawn in vco_bias
+  Cont at (39.71, 28.41) on net@33.010,26.080, GatPoly to Metal1, no room, drawn in vco_bias
+  Cont at (41.56, 28.41) on net@33.010,26.080, GatPoly to Metal1, no room, drawn in vco_bias
+  Cont at (36.01, 28.41) on net@36.430,26.830, GatPoly to Metal1, no room, drawn in vco_bias
+  Cont at (39.71, 29.85) on net@40.130,26.830, GatPoly to Metal1, no room, drawn in vco_bias
+  Cont at (41.56, 29.85) on net@40.130,26.830, GatPoly to Metal1, no room, drawn in vco_bias
+  TopVia1 at (135.78, 4.1) on VSS, Metal4 to TopMetal1, no room, drawn in vco_top
+  Via1 at (31.48, 25.83) on en_b, Metal1 to Metal2, no room, drawn in vco_bias
+  Via1 at (29.93, 25.83) on net@29.910,25.830, Metal1 to Metal2, no room, drawn in vco_bias
+  Via1 at (5.2, 37.18) on vbg_buf, Metal1 to Metal2, no room, drawn in vco_bias
+  Via1 at (5.2, 57.04) on vbg_buf, Metal1 to Metal2, no room, drawn in vco_bias
+  Via1 at (3.8, 58.24) on vbn_buf, Metal1 to Metal2, no room, drawn in vco_bias
+  Via1 at (3.8, 78.1) on vbn_buf, Metal1 to Metal2, no room, drawn in vco_bias
+  Via1 at (57.89, 14.85) on vbn_buf, Metal1 to Metal2, no room, drawn in vco_buf
+  Via2 at (5.2, 37.18) on vbg_buf, Metal2 to Metal3, no room, drawn in vco_bias
+  Via2 at (5.2, 57.04) on vbg_buf, Metal2 to Metal3, no room, drawn in vco_bias
+  Via2 at (3.8, 58.24) on vbn_buf, Metal2 to Metal3, no room, drawn in vco_bias
+  Via2 at (3.8, 78.1) on vbn_buf, Metal2 to Metal3, no room, drawn in vco_bias
+  Via2 at (57.89, 14.85) on vbn_buf, Metal2 to Metal3, no room, drawn in vco_buf
+  Via3 at (5.2, 37.18) on vbg_buf, Metal3 to Metal4, no room, drawn in vco_bias
+  Via3 at (5.2, 57.04) on vbg_buf, Metal3 to Metal4, no room, drawn in vco_bias
+  Via3 at (3.8, 58.24) on vbn_buf, Metal3 to Metal4, no room, drawn in vco_bias
+  Via3 at (3.8, 78.1) on vbn_buf, Metal3 to Metal4, no room, drawn in vco_bias
+  Via3 at (46.0, 14.85) on vbn_buf, Metal3 to Metal4, no room, drawn in vco_top
+  Via3 at (46.0, 35.0) on vbn_buf, Metal3 to Metal4, no room, drawn in vco_top

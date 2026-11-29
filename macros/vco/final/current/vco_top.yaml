@@ -1,0 +1,11 @@
+# Current view of vco_top: the average current into each pin (mA) per state.
+# Written by sak-current-density.py view, do not edit, write it again instead.
+cell: vco_top
+gds: ../../layout/vco_top.gds
+gds_digest: 7446e59d61f6edeb8f4f7343ac24ab0a62fe7225a7cf4045f9bbf085e064362c
+states:
+  default:
+    source: 'testbenches/xschem/vco_top_tb_tran.sch with sim_corners.py: average VDD current of the start-up transient at mos_ff, res_bcs, 105 C and 1.65 V, the higher of vtune 0 and 1.5 V, VSS returns it'
+    pins_ma:
+      VDD: 14.5745
+      VSS: -14.5745

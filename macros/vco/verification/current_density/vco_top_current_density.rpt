@@ -1,0 +1,141 @@
+Current density of vco_top in layout/vco_top.gds (PDK ihp-sg13cmos5l, 0.3 s)
+Limits: SG13CMOS5L Process Specification Rev. 0.2, section 3.5 (11 years at 105 C), resistance: sg13cmos5l_tech.lef (RPERSQ and RESISTANCE)
+Currents: final/current/vco_top.yaml, vco_top.yaml state default: testbenches/xschem/vco_top_tb_tran.sch with sim_corners.py: average VDD current of the start-up transient at mos_ff, res_bcs, 105 C and 1.65 V, the higher of vtune 0 and 1.5 V, VSS returns it
+Floor: 0.300 mA (one Cont), a net below it passes without geometry
+
+| Net | I (mA) | Verdict | Stage | Worst ratio | Source of I |
+|---|---|---|---|---|---|
+| LA,rf_p | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| LB,rf_n | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| LC,vdd_core | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| VDD | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| VSS | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| en_b | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| net@106.200,3.230 | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| net@29.910,25.830 | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| net@33.010,26.080 | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| net@36.060,34.180 | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| net@36.430,26.830 | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| net@40.130,26.830 | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| net@40.130,32.680 | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| net@59.180,11.800 | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| net@71.580,44.295 | 14.5745 | pass | screen | - | the macro's whole current (a DC path to its devices) |
+| net@71.580,49.695 | 14.5745 | pass | screen | - | the macro's whole current (a DC path to its devices) |
+| net@71.580,52.645 | 14.5745 | pass | screen | - | the macro's whole current (a DC path to its devices) |
+| net@71.580,58.045 | 14.5745 | pass | screen | - | the macro's whole current (a DC path to its devices) |
+| net@71.580,60.995 | 14.5745 | pass | screen | - | the macro's whole current (a DC path to its devices) |
+| net@71.580,66.395 | 14.5745 | pass | screen | - | the macro's whole current (a DC path to its devices) |
+| rf_out_n | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| rf_out_p | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vbn_buf | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| vtune | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+
+Unresolved (the screen fails and the currents of the devices are not known):
+  net@59.180,11.800: 516 elements cannot carry the whole 14.575 mA, and solving the net needs the current of each device
+    Metal1 narrower than 14.575 um at (59.18, 11.80)
+    Metal2 narrower than 7.287 um at (71.50, 14.49)
+    one Cont at (63.73, 16.95)
+    one Cont at (64.75, 16.95)
+    one Cont at (65.77, 16.95)
+  net@106.200,3.230: 432 elements cannot carry the whole 14.575 mA, and solving the net needs the current of each device
+    Metal1 narrower than 14.575 um at (100.08, 3.23)
+    Metal2 narrower than 7.287 um at (103.14, 3.23)
+    Metal3 narrower than 7.287 um at (108.09, 3.53)
+    one Cont at (102.12, 3.81)
+    one Cont at (100.08, 4.58)
+  rf_out_n: 140 elements cannot carry the whole 14.575 mA, and solving the net needs the current of each device
+    Metal1 narrower than 14.575 um at (64.24, 17.80)
+    Metal2 narrower than 7.287 um at (64.24, 17.80)
+    Metal3 narrower than 7.287 um at (60.08, 11.25)
+    one Cont at (55.50, 20.52)
+    one Cont at (64.24, 16.95)
+  rf_out_p: 140 elements cannot carry the whole 14.575 mA, and solving the net needs the current of each device
+    Metal1 narrower than 14.575 um at (73.66, 17.80)
+    Metal2 narrower than 7.287 um at (73.66, 17.80)
+    Metal3 narrower than 7.287 um at (82.92, 11.25)
+    one Cont at (87.50, 20.52)
+    one Cont at (78.76, 16.95)
+  net@36.430,26.830: 28 elements cannot carry the whole 14.575 mA, and solving the net needs the current of each device
+    Metal1 narrower than 14.575 um at (36.45, 26.83)
+    Metal2 narrower than 7.287 um at (35.36, 28.63)
+    Metal3 narrower than 7.287 um at (32.25, 28.63)
+    one Cont at (36.45, 26.46)
+    one Cont at (36.45, 26.10)
+  net@29.910,25.830: 17 elements cannot carry the whole 14.575 mA, and solving the net needs the current of each device
+    Metal1 narrower than 14.575 um at (29.93, 34.68)
+    Metal2 narrower than 7.287 um at (29.93, 30.38)
+    Metal3 narrower than 7.287 um at (31.07, 30.16)
+    one Cont at (29.93, 34.33)
+    one Cont at (29.93, 34.68)
+  net@40.130,26.830: 55 elements cannot carry the whole 14.575 mA, and solving the net needs the current of each device
+    Metal1 narrower than 14.575 um at (33.03, 34.68)
+    Metal2 narrower than 7.287 um at (33.03, 32.80)
+    Metal3 narrower than 7.287 um at (37.52, 30.67)
+    one Cont at (42.00, 30.33)
+    one Cont at (42.00, 31.78)
+  net@36.060,34.180: 21 elements cannot carry the whole 14.575 mA, and solving the net needs the current of each device
+    Metal1 narrower than 14.575 um at (36.08, 34.18)
+    Metal2 narrower than 7.287 um at (36.08, 33.37)
+    Metal3 narrower than 7.287 um at (30.82, 31.69)
+    one Cont at (25.55, 32.32)
+    one Cont at (36.08, 35.03)
+  net@33.010,26.080: 47 elements cannot carry the whole 14.575 mA, and solving the net needs the current of each device
+    Metal1 narrower than 14.575 um at (42.00, 26.83)
+    Metal2 narrower than 7.287 um at (40.59, 10.60)
+    Metal3 narrower than 7.287 um at (43.10, 10.60)
+    Metal4 narrower than 7.287 um at (42.95, 19.87)
+    one Cont at (38.08, 10.60)
+  en_b: 88 elements cannot carry the whole 14.575 mA, and solving the net needs the current of each device
+    Metal1 narrower than 14.575 um at (31.48, 34.68)
+    Metal2 narrower than 7.287 um at (33.76, 28.39)
+    Metal3 narrower than 7.287 um at (45.00, 6.20)
+    Metal4 narrower than 7.287 um at (45.00, 18.00)
+    one Cont at (29.68, 33.85)
+  net@40.130,32.680: 39 elements cannot carry the whole 14.575 mA, and solving the net needs the current of each device
+    Metal1 narrower than 14.575 um at (40.15, 32.68)
+    Metal2 narrower than 7.287 um at (42.04, 9.10)
+    Metal3 narrower than 7.287 um at (44.00, 9.10)
+    Metal4 narrower than 7.287 um at (44.15, 20.14)
+    one Cont at (40.15, 30.33)
+  vbn_buf: 406 elements cannot carry the whole 14.575 mA, and solving the net needs the current of each device
+    Metal1 narrower than 14.575 um at (34.58, 26.08)
+    Metal2 narrower than 7.287 um at (3.80, 58.24)
+    Metal3 narrower than 7.287 um at (3.80, 58.24)
+    Metal4 narrower than 7.287 um at (46.00, 24.93)
+    one Cont at (70.65, 14.63)
+  vtune: 29 elements cannot carry the whole 14.575 mA, and solving the net needs the current of each device
+    Metal1 narrower than 14.575 um at (66.97, 63.70)
+    Metal2 narrower than 7.287 um at (66.97, 46.99)
+    Metal3 narrower than 7.287 um at (66.97, 52.30)
+    Metal4 narrower than 7.287 um at (69.23, 21.57)
+    one Cont at (66.97, 63.34)
+  VDD: 835 elements cannot carry the whole 14.575 mA, and solving the net needs the current of each device
+    Metal1 narrower than 14.575 um at (71.50, 23.39)
+    Metal2 narrower than 7.287 um at (1.10, 35.28)
+    Metal3 narrower than 7.287 um at (1.10, 35.28)
+    Metal4 narrower than 7.287 um at (106.71, 0.82)
+    one Cont at (37.99, 36.28)
+  VSS: 4758 elements cannot carry the whole 14.575 mA, and solving the net needs the current of each device
+    Metal1 narrower than 14.575 um at (135.78, 5.22)
+    Metal2 narrower than 7.287 um at (8.80, 11.95)
+    Metal3 narrower than 7.287 um at (135.78, 4.10)
+    Metal4 narrower than 7.287 um at (135.78, 4.10)
+    one Cont at (70.65, 8.20)
+  LA,rf_p: 1010 elements cannot carry the whole 14.575 mA, and solving the net needs the current of each device
+    Metal1 narrower than 14.575 um at (61.76, 70.90)
+    Metal2 narrower than 7.287 um at (61.76, 70.90)
+    Metal3 narrower than 7.287 um at (63.48, 52.31)
+    Metal4 narrower than 7.287 um at (62.75, 53.00)
+    one Cont at (77.16, 72.23)
+  LC,vdd_core: 2060 elements cannot carry the whole 14.575 mA, and solving the net needs the current of each device
+    Metal1 narrower than 14.575 um at (125.95, 0.54)
+    Metal2 narrower than 7.287 um at (125.95, 0.54)
+    Metal3 narrower than 7.287 um at (113.51, 39.65)
+    Metal4 narrower than 7.287 um at (120.50, 7.40)
+    one Via1 at (111.89, 69.09)
+  LB,rf_n: 1010 elements cannot carry the whole 14.575 mA, and solving the net needs the current of each device
+    Metal1 narrower than 14.575 um at (78.18, 70.90)
+    Metal2 narrower than 7.287 um at (77.16, 70.90)
+    Metal3 narrower than 7.287 um at (79.28, 57.64)
+    Metal4 narrower than 7.287 um at (80.10, 53.00)
+    one Cont at (77.16, 70.39)
