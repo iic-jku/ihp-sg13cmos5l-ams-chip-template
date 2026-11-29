@@ -25,6 +25,12 @@
    <categories>
    </categories>
   </category>
+  <category>
+   <name>parent metal on a black box outside its pins</name>
+   <description/>
+   <categories>
+   </categories>
+  </category>
  </categories>
  <cells>
   <cell>
@@ -7327,6 +7333,19 @@
    <values>
     <value>box: (1155.265,1195.225;1155.455,1195.415)</value>
     <value>text: 'net sg13cmos5l_IOPadOut30mA/c2p, Metal3 to Metal4, drawn in VIA_Via3_XY'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'parent metal on a black box outside its pins'</category>
+   <cell>chip_top_logo_fill</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (1089.58,724.215;1090.58,725.215)</value>
+    <value>text: 'Metal2 of the parent on inverter_top'</value>
    </values>
   </item>
  </items>

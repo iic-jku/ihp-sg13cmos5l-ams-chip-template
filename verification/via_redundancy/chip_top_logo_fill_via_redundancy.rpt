@@ -1,4 +1,4 @@
-Via redundancy of chip_top_logo_fill in layout/chip_top_logo_fill.gds.gz (PDK ihp-sg13cmos5l, 60.8 s)
+Via redundancy of chip_top_logo_fill in layout/chip_top_logo_fill.gds.gz (PDK ihp-sg13cmos5l, 84.4 s)
 Black boxes: *, kept: VIA_* chip_top
 Nets checked: 261, cuts: 43467, black-box instances: 42125
 Net-opening single cuts: 561 (0 with room for a second cut, 561 without)
@@ -12,7 +12,7 @@ By cell that draws the cut (room / no room):
   VIA_Via1_YY: 0 / 48
   VIA_Via3_XY: 0 / 20
   VIA_Via2_XX: 0 / 1
-Parent metal on black boxes outside their pin shapes, a connection the black box drops (keep the cells or extend their pins): inverter_top 1
+Parent metal on black boxes outside their pin shapes, a connection the black box drops (keep the cells or extend their pins): inverter_top 1 (first at (1090.08, 724.715) on Metal2)
 Cuts (561 of 561):
   Via1 at (639.84, 473.34) on RM_IHPSG13_1P_1024x32_c2_bm_bist/A_ADDR<0>, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
   Via1 at (634.08, 479.22) on RM_IHPSG13_1P_1024x32_c2_bm_bist/A_ADDR<1>, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
