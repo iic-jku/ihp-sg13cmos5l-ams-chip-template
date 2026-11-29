@@ -5,9 +5,7 @@ Floor: 0.300 mA (one Cont), a net below it passes without geometry
 
 | Net | I (mA) | Verdict | Stage | Worst ratio | Source of I |
 |---|---|---|---|---|---|
-| LA,rf_p | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
-| LB,rf_n | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
-| LC,vdd_core | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
+| LA,LB,LC,rf_n,rf_p,vdd_core | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
 | VDD | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
 | VSS | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
 | en_b | 14.5745 | unresolved | screen | - | the macro's whole current (a DC path to its devices) |
@@ -121,21 +119,9 @@ Unresolved (the screen fails and the currents of the devices are not known):
     Metal3 narrower than 7.287 um at (135.78, 4.10)
     Metal4 narrower than 7.287 um at (135.78, 4.10)
     one Cont at (70.65, 8.20)
-  LA,rf_p: 1010 elements cannot carry the whole 14.575 mA, and solving the net needs the current of each device
-    Metal1 narrower than 14.575 um at (61.76, 70.90)
-    Metal2 narrower than 7.287 um at (61.76, 70.90)
-    Metal3 narrower than 7.287 um at (63.48, 52.31)
-    Metal4 narrower than 7.287 um at (62.75, 53.00)
-    one Cont at (77.16, 72.23)
-  LC,vdd_core: 2060 elements cannot carry the whole 14.575 mA, and solving the net needs the current of each device
-    Metal1 narrower than 14.575 um at (125.95, 0.54)
-    Metal2 narrower than 7.287 um at (125.95, 0.54)
-    Metal3 narrower than 7.287 um at (113.51, 39.65)
-    Metal4 narrower than 7.287 um at (120.50, 7.40)
-    one Via1 at (111.89, 69.09)
-  LB,rf_n: 1010 elements cannot carry the whole 14.575 mA, and solving the net needs the current of each device
+  LA,LB,LC,rf_n,rf_p,vdd_core: 4232 elements cannot carry the whole 14.575 mA, and solving the net needs the current of each device
     Metal1 narrower than 14.575 um at (78.18, 70.90)
     Metal2 narrower than 7.287 um at (77.16, 70.90)
     Metal3 narrower than 7.287 um at (79.28, 57.64)
-    Metal4 narrower than 7.287 um at (80.10, 53.00)
+    Metal4 narrower than 7.287 um at (120.50, 7.40)
     one Cont at (77.16, 70.39)

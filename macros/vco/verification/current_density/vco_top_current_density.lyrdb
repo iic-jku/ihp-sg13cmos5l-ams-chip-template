@@ -13345,2608 +13345,8 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (61.655,69.9;61.865,71.9)</value>
-    <value>text: 'net LA,rf_p, Metal1 narrower than 14.575 um, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (61.66,69.935;61.86,71.865)</value>
-    <value>text: 'net LA,rf_p, Metal2 narrower than 7.287 um, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (48.4,26.395;78.55,78.225)</value>
-    <value>text: 'net LA,rf_p, Metal3 narrower than 7.287 um, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (61.5,38.9;64,67.1)</value>
-    <value>text: 'net LA,rf_p, Metal4 narrower than 7.287 um, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (77.08,72.15;77.24,72.31)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (77.42,72.15;77.58,72.31)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (77.76,72.15;77.92,72.31)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (78.1,72.15;78.26,72.31)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (78.44,72.15;78.6,72.31)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (78.78,72.15;78.94,72.31)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (79.12,72.15;79.28,72.31)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (79.46,72.15;79.62,72.31)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (79.8,72.15;79.96,72.31)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (80.14,72.15;80.3,72.31)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (80.48,72.15;80.64,72.31)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (80.82,72.15;80.98,72.31)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (81.16,72.15;81.32,72.31)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (74.59,61.37;74.75,61.53)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (75.625,64.02;75.785,64.18)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (75.625,64.395;75.785,64.555)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (75.625,64.77;75.785,64.93)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (75.625,65.15;75.785,65.31)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (75.625,63.265;75.785,63.425)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (75.625,63.64;75.785,63.8)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (75.625,62.89;75.785,63.05)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (74.525,64.02;74.685,64.18)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (71.225,64.395;71.385,64.555)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (72.325,64.395;72.485,64.555)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (73.425,64.395;73.585,64.555)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (74.525,64.395;74.685,64.555)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (71.225,65.15;71.385,65.31)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (71.225,63.64;71.385,63.8)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (71.225,64.77;71.385,64.93)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (72.325,64.77;72.485,64.93)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (73.425,64.77;73.585,64.93)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (74.525,64.77;74.685,64.93)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (72.325,63.64;72.485,63.8)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (73.425,63.64;73.585,63.8)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (74.525,63.64;74.685,63.8)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (72.325,65.15;72.485,65.31)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (73.425,65.15;73.585,65.31)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (74.525,65.15;74.685,65.31)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (71.225,62.89;71.385,63.05)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (72.325,62.89;72.485,63.05)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (73.425,62.89;73.585,63.05)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (74.525,62.89;74.685,63.05)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (71.225,64.02;71.385,64.18)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (72.325,64.02;72.485,64.18)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (73.425,64.02;73.585,64.18)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (71.225,63.265;71.385,63.425)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (72.325,63.265;72.485,63.425)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (73.425,63.265;73.585,63.425)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (74.525,63.265;74.685,63.425)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (73.425,62.135;73.585,62.295)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (74.525,62.135;74.685,62.295)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (71.225,62.51;71.385,62.67)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (72.325,62.51;72.485,62.67)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (73.425,62.51;73.585,62.67)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (74.525,62.51;74.685,62.67)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (71.155,61.37;71.315,61.53)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (71.5,61.37;71.66,61.53)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (71.84,61.37;72,61.53)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (72.185,61.37;72.345,61.53)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (72.53,61.37;72.69,61.53)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (72.875,61.37;73.035,61.53)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (73.215,61.37;73.375,61.53)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (73.56,61.37;73.72,61.53)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (73.905,61.37;74.065,61.53)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (74.25,61.37;74.41,61.53)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (70.81,61.37;70.97,61.53)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (71.225,61.76;71.385,61.92)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (72.325,61.76;72.485,61.92)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (73.425,61.76;73.585,61.92)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (74.525,61.76;74.685,61.92)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (71.225,62.135;71.385,62.295)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (72.325,62.135;72.485,62.295)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (75.28,61.37;75.44,61.53)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (75.625,61.37;75.785,61.53)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (75.625,62.51;75.785,62.67)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (74.935,61.37;75.095,61.53)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (75.625,61.76;75.785,61.92)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (75.625,62.135;75.785,62.295)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (71.225,55.29;71.385,55.45)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (72.325,55.29;72.485,55.45)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (73.425,55.29;73.585,55.45)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (74.525,55.29;74.685,55.45)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (75.625,55.29;75.785,55.45)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (71.225,55.67;71.385,55.83)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (72.325,55.67;72.485,55.83)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (73.425,55.67;73.585,55.83)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (74.525,55.67;74.685,55.83)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (75.625,55.67;75.785,55.83)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (71.225,56.045;71.385,56.205)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (72.325,56.045;72.485,56.205)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (73.425,56.045;73.585,56.205)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (74.525,56.045;74.685,56.205)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (75.625,56.045;75.785,56.205)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (71.225,56.42;71.385,56.58)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (72.325,56.42;72.485,56.58)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (73.425,56.42;73.585,56.58)</value>
-    <value>text: 'net LA,rf_p, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (117.32,0.39;134.58,0.69)</value>
-    <value>text: 'net LC,vdd_core, Metal1 narrower than 14.575 um, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (117.605,0.44;134.295,0.64)</value>
-    <value>text: 'net LC,vdd_core, Metal2 narrower than 7.287 um, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (86.6,0.39;140.415,78.9)</value>
-    <value>text: 'net LC,vdd_core, Metal3 narrower than 7.287 um, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (117.25,7.09;123.75,7.71)</value>
-    <value>text: 'net LC,vdd_core, Metal4 narrower than 7.287 um, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (111.8,68.995;111.99,69.185)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (115.01,68.995;115.2,69.185)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (123.295,78.7;123.485,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (123.705,78.7;123.895,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (124.115,78.7;124.305,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (124.525,78.7;124.715,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (124.935,78.7;125.125,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (125.345,78.7;125.535,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (125.755,78.7;125.945,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (126.165,78.7;126.355,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (126.575,78.7;126.765,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (126.985,78.7;127.175,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (127.395,78.7;127.585,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (127.805,78.7;127.995,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (128.215,78.7;128.405,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (128.625,78.7;128.815,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (129.035,78.7;129.225,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (129.445,78.7;129.635,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (129.855,78.7;130.045,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (130.265,78.7;130.455,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (130.675,78.7;130.865,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (131.085,78.7;131.275,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (131.495,78.7;131.685,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (131.905,78.7;132.095,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (132.315,78.7;132.505,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (132.725,78.7;132.915,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (133.135,78.7;133.325,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (133.545,78.7;133.735,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (133.955,78.7;134.145,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (134.365,78.7;134.555,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (134.775,78.7;134.965,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (135.185,78.7;135.375,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (135.595,78.7;135.785,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (136.005,78.7;136.195,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (136.415,78.7;136.605,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (136.825,78.7;137.015,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (137.235,78.7;137.425,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (137.645,78.7;137.835,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (138.055,78.7;138.245,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (138.465,78.7;138.655,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (138.875,78.7;139.065,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (139.285,78.7;139.475,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (139.695,78.7;139.885,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (140.105,78.7;140.295,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (111.8,78.015;111.99,78.205)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (115.01,78.015;115.2,78.205)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (105.975,78.7;106.165,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (106.385,78.7;106.575,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (106.795,78.7;106.985,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (107.205,78.7;107.395,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (107.615,78.7;107.805,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (108.025,78.7;108.215,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (108.435,78.7;108.625,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (108.845,78.7;109.035,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (109.255,78.7;109.445,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (109.665,78.7;109.855,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (110.075,78.7;110.265,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (110.485,78.7;110.675,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (110.895,78.7;111.085,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (111.305,78.7;111.495,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (115.505,78.7;115.695,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (115.915,78.7;116.105,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (116.325,78.7;116.515,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (116.735,78.7;116.925,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (117.145,78.7;117.335,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (117.555,78.7;117.745,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (117.965,78.7;118.155,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (118.375,78.7;118.565,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (118.785,78.7;118.975,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (119.195,78.7;119.385,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (119.605,78.7;119.795,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (120.015,78.7;120.205,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (120.425,78.7;120.615,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (120.835,78.7;121.025,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (121.245,78.7;121.435,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (121.655,78.7;121.845,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (122.065,78.7;122.255,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (122.475,78.7;122.665,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (122.885,78.7;123.075,78.89)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (111.8,72.275;111.99,72.465)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (115.01,72.275;115.2,72.465)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (115.01,70.225;115.2,70.415)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (111.8,72.685;111.99,72.875)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (115.01,72.685;115.2,72.875)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (111.8,69.405;111.99,69.595)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (111.8,73.095;111.99,73.285)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (115.01,73.095;115.2,73.285)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (111.8,70.635;111.99,70.825)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (111.8,73.505;111.99,73.695)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (115.01,73.505;115.2,73.695)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (115.01,70.635;115.2,70.825)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (111.8,73.915;111.99,74.105)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (115.01,73.915;115.2,74.105)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (111.8,69.815;111.99,70.005)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (111.8,74.325;111.99,74.515)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (115.01,74.325;115.2,74.515)</value>
-    <value>text: 'net LC,vdd_core, one Via1, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
     <value>box: (78.075,69.9;78.285,71.9)</value>
-    <value>text: 'net LB,rf_n, Metal1 narrower than 14.575 um, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, Metal1 narrower than 14.575 um, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -15959,7 +13359,7 @@
    <image/>
    <values>
     <value>box: (77.06,69.935;77.26,71.865)</value>
-    <value>text: 'net LB,rf_n, Metal2 narrower than 7.287 um, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, Metal2 narrower than 7.287 um, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -15972,7 +13372,7 @@
    <image/>
    <values>
     <value>box: (77.06,37.05;81.5,78.225)</value>
-    <value>text: 'net LB,rf_n, Metal3 narrower than 7.287 um, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, Metal3 narrower than 7.287 um, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -15984,8 +13384,8 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (79,38.9;81.2,67.1)</value>
-    <value>text: 'net LB,rf_n, Metal4 narrower than 7.287 um, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>box: (117.25,7.09;123.75,7.71)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, Metal4 narrower than 7.287 um, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -15998,7 +13398,7 @@
    <image/>
    <values>
     <value>box: (77.08,70.31;77.24,70.47)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16011,7 +13411,7 @@
    <image/>
    <values>
     <value>box: (78.1,70.31;78.26,70.47)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16024,7 +13424,7 @@
    <image/>
    <values>
     <value>box: (79.12,70.31;79.28,70.47)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16037,7 +13437,7 @@
    <image/>
    <values>
     <value>box: (80.14,70.31;80.3,70.47)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16050,7 +13450,7 @@
    <image/>
    <values>
     <value>box: (81.16,70.31;81.32,70.47)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16063,7 +13463,7 @@
    <image/>
    <values>
     <value>box: (77.08,70.65;77.24,70.81)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16076,7 +13476,7 @@
    <image/>
    <values>
     <value>box: (78.1,70.65;78.26,70.81)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16089,7 +13489,7 @@
    <image/>
    <values>
     <value>box: (79.12,70.65;79.28,70.81)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16102,7 +13502,7 @@
    <image/>
    <values>
     <value>box: (80.14,70.65;80.3,70.81)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16115,7 +13515,7 @@
    <image/>
    <values>
     <value>box: (81.16,70.65;81.32,70.81)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16128,7 +13528,7 @@
    <image/>
    <values>
     <value>box: (77.08,70.99;77.24,71.15)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16141,7 +13541,7 @@
    <image/>
    <values>
     <value>box: (78.1,70.99;78.26,71.15)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16154,7 +13554,7 @@
    <image/>
    <values>
     <value>box: (79.12,70.99;79.28,71.15)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16167,7 +13567,7 @@
    <image/>
    <values>
     <value>box: (80.14,70.99;80.3,71.15)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16180,7 +13580,7 @@
    <image/>
    <values>
     <value>box: (81.16,70.99;81.32,71.15)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16193,7 +13593,7 @@
    <image/>
    <values>
     <value>box: (77.08,71.33;77.24,71.49)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16206,7 +13606,7 @@
    <image/>
    <values>
     <value>box: (78.1,71.33;78.26,71.49)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16219,7 +13619,7 @@
    <image/>
    <values>
     <value>box: (79.12,71.33;79.28,71.49)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16232,7 +13632,7 @@
    <image/>
    <values>
     <value>box: (80.14,71.33;80.3,71.49)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16245,7 +13645,7 @@
    <image/>
    <values>
     <value>box: (81.16,71.33;81.32,71.49)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16258,7 +13658,7 @@
    <image/>
    <values>
     <value>box: (77.08,71.67;77.24,71.83)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16271,7 +13671,7 @@
    <image/>
    <values>
     <value>box: (78.1,71.67;78.26,71.83)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16284,7 +13684,7 @@
    <image/>
    <values>
     <value>box: (79.12,71.67;79.28,71.83)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16297,7 +13697,7 @@
    <image/>
    <values>
     <value>box: (80.14,71.67;80.3,71.83)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16310,7 +13710,176 @@
    <image/>
    <values>
     <value>box: (81.16,71.67;81.32,71.83)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (77.08,72.15;77.24,72.31)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (77.42,72.15;77.58,72.31)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (77.76,72.15;77.92,72.31)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (78.1,72.15;78.26,72.31)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (78.44,72.15;78.6,72.31)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (78.78,72.15;78.94,72.31)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (79.12,72.15;79.28,72.31)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (79.46,72.15;79.62,72.31)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (79.8,72.15;79.96,72.31)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (80.14,72.15;80.3,72.31)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (80.48,72.15;80.64,72.31)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (80.82,72.15;80.98,72.31)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (81.16,72.15;81.32,72.31)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16323,7 +13892,7 @@
    <image/>
    <values>
     <value>box: (79.12,69.97;79.28,70.13)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16336,7 +13905,7 @@
    <image/>
    <values>
     <value>box: (80.14,69.97;80.3,70.13)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16349,7 +13918,7 @@
    <image/>
    <values>
     <value>box: (81.16,69.97;81.32,70.13)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16362,7 +13931,7 @@
    <image/>
    <values>
     <value>box: (73.56,65.86;73.72,66.02)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16375,7 +13944,7 @@
    <image/>
    <values>
     <value>box: (73.905,65.86;74.065,66.02)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16388,7 +13957,7 @@
    <image/>
    <values>
     <value>box: (74.25,65.86;74.41,66.02)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16401,7 +13970,7 @@
    <image/>
    <values>
     <value>box: (74.59,65.86;74.75,66.02)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16414,7 +13983,7 @@
    <image/>
    <values>
     <value>box: (74.935,65.86;75.095,66.02)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16427,7 +13996,7 @@
    <image/>
    <values>
     <value>box: (75.28,65.86;75.44,66.02)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16440,7 +14009,7 @@
    <image/>
    <values>
     <value>box: (75.625,65.86;75.785,66.02)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16453,7 +14022,7 @@
    <image/>
    <values>
     <value>box: (70.675,65.47;70.835,65.63)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16466,7 +14035,7 @@
    <image/>
    <values>
     <value>box: (71.775,65.47;71.935,65.63)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16479,7 +14048,7 @@
    <image/>
    <values>
     <value>box: (72.875,65.47;73.035,65.63)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16492,7 +14061,7 @@
    <image/>
    <values>
     <value>box: (73.975,65.47;74.135,65.63)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16505,7 +14074,7 @@
    <image/>
    <values>
     <value>box: (75.075,65.47;75.235,65.63)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16518,7 +14087,7 @@
    <image/>
    <values>
     <value>box: (70.81,65.86;70.97,66.02)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16531,7 +14100,7 @@
    <image/>
    <values>
     <value>box: (71.155,65.86;71.315,66.02)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16544,7 +14113,7 @@
    <image/>
    <values>
     <value>box: (77.08,69.97;77.24,70.13)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16557,7 +14126,7 @@
    <image/>
    <values>
     <value>box: (78.1,69.97;78.26,70.13)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16570,7 +14139,7 @@
    <image/>
    <values>
     <value>box: (71.5,65.86;71.66,66.02)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16583,7 +14152,7 @@
    <image/>
    <values>
     <value>box: (71.84,65.86;72,66.02)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16596,7 +14165,7 @@
    <image/>
    <values>
     <value>box: (72.185,65.86;72.345,66.02)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16609,7 +14178,7 @@
    <image/>
    <values>
     <value>box: (72.53,65.86;72.69,66.02)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16622,7 +14191,7 @@
    <image/>
    <values>
     <value>box: (72.875,65.86;73.035,66.02)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16635,7 +14204,20 @@
    <image/>
    <values>
     <value>box: (73.215,65.86;73.375,66.02)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (74.59,61.37;74.75,61.53)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16648,7 +14230,7 @@
    <image/>
    <values>
     <value>box: (70.675,62.83;70.835,62.99)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16661,7 +14243,7 @@
    <image/>
    <values>
     <value>box: (71.775,62.83;71.935,62.99)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16674,7 +14256,7 @@
    <image/>
    <values>
     <value>box: (72.875,62.83;73.035,62.99)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16687,7 +14269,7 @@
    <image/>
    <values>
     <value>box: (73.975,62.83;74.135,62.99)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16700,7 +14282,7 @@
    <image/>
    <values>
     <value>box: (75.075,62.83;75.235,62.99)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16713,7 +14295,20 @@
    <image/>
    <values>
     <value>box: (75.075,63.96;75.235,64.12)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (75.625,64.02;75.785,64.18)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16726,7 +14321,20 @@
    <image/>
    <values>
     <value>box: (75.075,64.34;75.235,64.5)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (75.625,64.395;75.785,64.555)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16739,7 +14347,20 @@
    <image/>
    <values>
     <value>box: (75.075,64.715;75.235,64.875)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (75.625,64.77;75.785,64.93)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16752,7 +14373,33 @@
    <image/>
    <values>
     <value>box: (75.075,65.09;75.235,65.25)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (75.625,65.15;75.785,65.31)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (75.625,63.265;75.785,63.425)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16765,7 +14412,33 @@
    <image/>
    <values>
     <value>box: (75.075,63.585;75.235,63.745)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (75.625,63.64;75.785,63.8)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (75.625,62.89;75.785,63.05)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16778,7 +14451,20 @@
    <image/>
    <values>
     <value>box: (75.075,63.21;75.235,63.37)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (74.525,64.02;74.685,64.18)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16791,7 +14477,7 @@
    <image/>
    <values>
     <value>box: (70.675,63.585;70.835,63.745)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16804,7 +14490,7 @@
    <image/>
    <values>
     <value>box: (71.775,63.585;71.935,63.745)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16817,7 +14503,7 @@
    <image/>
    <values>
     <value>box: (70.675,64.34;70.835,64.5)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16830,7 +14516,7 @@
    <image/>
    <values>
     <value>box: (71.775,64.34;71.935,64.5)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16843,7 +14529,7 @@
    <image/>
    <values>
     <value>box: (72.875,64.34;73.035,64.5)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16856,7 +14542,7 @@
    <image/>
    <values>
     <value>box: (73.975,64.34;74.135,64.5)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16869,7 +14555,59 @@
    <image/>
    <values>
     <value>box: (72.875,63.585;73.035,63.745)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (71.225,64.395;71.385,64.555)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (72.325,64.395;72.485,64.555)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (73.425,64.395;73.585,64.555)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'unresolved (screen fails)'</category>
+   <cell>vco_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>box: (74.525,64.395;74.685,64.555)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16882,7 +14620,7 @@
    <image/>
    <values>
     <value>box: (73.975,63.585;74.135,63.745)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
   <item>
@@ -16894,346 +14632,8 @@
    <comment/>
    <image/>
    <values>
-    <value>box: (70.675,64.715;70.835,64.875)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (71.775,64.715;71.935,64.875)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (72.875,64.715;73.035,64.875)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (73.975,64.715;74.135,64.875)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (70.675,65.09;70.835,65.25)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (71.775,65.09;71.935,65.25)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (72.875,65.09;73.035,65.25)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (73.975,65.09;74.135,65.25)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (70.675,63.96;70.835,64.12)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (71.775,63.96;71.935,64.12)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (72.875,63.96;73.035,64.12)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (73.975,63.96;74.135,64.12)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (70.675,63.21;70.835,63.37)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (71.775,63.21;71.935,63.37)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (72.875,63.21;73.035,63.37)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (73.975,63.21;74.135,63.37)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (70.675,62.455;70.835,62.615)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (71.775,62.455;71.935,62.615)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (72.875,62.455;73.035,62.615)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (73.975,62.455;74.135,62.615)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (70.675,62.08;70.835,62.24)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (71.775,62.08;71.935,62.24)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (72.875,62.08;73.035,62.24)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (73.975,62.08;74.135,62.24)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (75.075,62.455;75.235,62.615)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (75.075,62.08;75.235,62.24)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'unresolved (screen fails)'</category>
-   <cell>vco_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>box: (70.675,55.235;70.835,55.395)</value>
-    <value>text: 'net LB,rf_n, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
+    <value>box: (71.225,65.15;71.385,65.31)</value>
+    <value>text: 'net LA,LB,LC,rf_n,rf_p,vdd_core, one Cont, I 14.5745 mA, limit - mA, ratio -'</value>
    </values>
   </item>
  </items>
