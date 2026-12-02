@@ -1,7 +1,8 @@
-Current density of vco_top in layout/vco_top.gds (PDK ihp-sg13cmos5l, 0.3 s)
+Current density of vco_top in layout/vco_top.gds (PDK ihp-sg13cmos5l, 2.2 s)
 Limits: SG13CMOS5L Process Specification Rev. 0.2, section 3.5 (11 years at 105 C), resistance: sg13cmos5l_tech.lef (RPERSQ and RESISTANCE)
 Currents: final/current/vco_top.yaml, vco_top.yaml state default: testbenches/xschem/vco_top_tb_tran.sch with sim_corners.py: average VDD current of the start-up transient at mos_ff, res_bcs, 105 C and 1.65 V, the higher of vtune 0 and 1.5 V, VSS returns it
 Floor: 0.300 mA (one Cont), a net below it passes without geometry
+[WARNING] 16 nets stay unresolved, so their wiring is not checked, since the current of each device is not known: among them the nets with a pin current, VDD 14.575 mA, VSS 14.575 mA (a budget that gives the cells their currents solves them)
 
 | Net | I (mA) | Verdict | Stage | Worst ratio | Source of I |
 |---|---|---|---|---|---|
