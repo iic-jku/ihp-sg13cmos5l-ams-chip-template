@@ -1,4 +1,4 @@
-Current density of chip_top_logo_fill in layout/chip_top_logo_fill.gds.gz (PDK ihp-sg13cmos5l, 559.6 s)
+Current density of chip_top_logo_fill in layout/chip_top_logo_fill.gds.gz (PDK ihp-sg13cmos5l, 633.7 s)
 Limits: SG13CMOS5L Process Specification Rev. 0.2, section 3.5 (11 years at 105 C), resistance: sg13cmos5l_tech.lef (RPERSQ and RESISTANCE)
 Currents: flow/current_density/chip_top.yaml
 Black boxes: RM_IHPSG13_* sg13cmos5l_[a-z]* sealring counter_top inverter_top, kept: sg13cmos5l_io_* sg13cmos5l_ip__*
@@ -6,36 +6,36 @@ Floor: 0.300 mA (one Cont), a net below it passes without geometry
 
 | Net | I (mA) | Verdict | Stage | Worst ratio | Source of I |
 |---|---|---|---|---|---|
-| VDD | 10.7734 | pass | solve (1.040 um pixels, 736126 nodes) | 0.39 | counter_top.yaml state default: sim-gl-power-cocotb with sg13cmos5l_stdcell_fast_1p65V_m40C.lib.gz: OpenSTA total power over 1.65 V, VSS returns it; inverter_top.yaml state default: testbenches/xschem/inverter_top_tb_current.sch: operating point at mos_ff, 1.65 V and 105 C, inputs at VDD/2; stapostpnr_nom_fast_1p65V_m40C_power.rpt: logic groups less the clock leakage, 12.2 uW over 1.65 V; stapostpnr_nom_fast_1p65V_m40C_power.rpt: clock leakage (the decap cells), 491.1 uW over 1.65 V; sim_gl_power_cocotb.rpt: i_chip_core.sram_0 with the fast library of the SRAM, 3.098 mW over 1.65 V |
-| VSS | 10.7734 | pass | solve (1.067 um pixels, 637204 nodes) | 0.39 | counter_top.yaml state default: sim-gl-power-cocotb with sg13cmos5l_stdcell_fast_1p65V_m40C.lib.gz: OpenSTA total power over 1.65 V, VSS returns it; inverter_top.yaml state default: testbenches/xschem/inverter_top_tb_current.sch: operating point at mos_ff, 1.65 V and 105 C, inputs at VDD/2; stapostpnr_nom_fast_1p65V_m40C_power.rpt: logic groups less the clock leakage, 12.2 uW over 1.65 V; stapostpnr_nom_fast_1p65V_m40C_power.rpt: clock leakage (the decap cells), 491.1 uW over 1.65 V; sim_gl_power_cocotb.rpt: i_chip_core.sram_0 with the fast library of the SRAM, 3.098 mW over 1.65 V |
+| VDD | 11.8294 | pass | solve (1.040 um pixels, 736126 nodes) | 0.39 | counter_top.yaml state default: sim-gl-power-cocotb with sg13cmos5l_stdcell_fast_1p65V_m40C.lib.gz: OpenSTA total power over 1.65 V, VSS returns it; inverter_top.yaml state default: testbenches/xschem/inverter_top_tb_current.sch: operating point at mos_ff, 1.65 V and 105 C, inputs at VDD/2; stapostpnr_nom_fast_1p65V_m40C_power.rpt: logic groups less the clock leakage, 12.2 uW over 1.65 V; stapostpnr_nom_fast_1p65V_m40C_power.rpt: clock leakage (the decap cells), 491.1 uW over 1.65 V; sim_gl_power_cocotb.rpt: i_chip_core.sram_0, 3.098 mW with the fast library of the SRAM, over its 1.32 V and scaled by 1.65 / 1.32 |
+| VSS | 11.8294 | pass | solve (1.067 um pixels, 637204 nodes) | 0.39 | counter_top.yaml state default: sim-gl-power-cocotb with sg13cmos5l_stdcell_fast_1p65V_m40C.lib.gz: OpenSTA total power over 1.65 V, VSS returns it; inverter_top.yaml state default: testbenches/xschem/inverter_top_tb_current.sch: operating point at mos_ff, 1.65 V and 105 C, inputs at VDD/2; stapostpnr_nom_fast_1p65V_m40C_power.rpt: logic groups less the clock leakage, 12.2 uW over 1.65 V; stapostpnr_nom_fast_1p65V_m40C_power.rpt: clock leakage (the decap cells), 491.1 uW over 1.65 V; sim_gl_power_cocotb.rpt: i_chip_core.sram_0, 3.098 mW with the fast library of the SRAM, over its 1.32 V and scaled by 1.65 / 1.32 |
 
 Worst element per net and layer:
 | Net | Layer | W (um) | Cuts | I avg (mA) | Limit (mA) | Ratio | At (um) |
 |---|---|---|---|---|---|---|---|
-| VDD | TopVia1 | - | 2 | 0.5391 | 1.4000 | 0.39 | (1128.88, 676.66) |
-| VDD | Metal4 | 15.800 | - | 4.5577 | 31.6000 | 0.14 | (287.90, 681.20) |
-| VDD | Via3 | - | 92 | 0.0394 | 0.4000 | 0.10 | (300.10, 609.00) |
-| VDD | Metal2 | 0.700 | - | 0.1239 | 1.4000 | 0.09 | (300.35, 630.24) |
-| VDD | Metal1 | 0.440 | - | 0.0229 | 0.4400 | 0.05 | (630.24, 846.72) |
-| VDD | Metal3 | 18.000 | - | 1.5790 | 36.0000 | 0.04 | (309.00, 655.20) |
-| VDD | TopMetal1 | 2.000 | - | 1.0103 | 30.0000 | 0.03 | (1075.36, 676.66) |
-| VDD | Via1 | - | 2 | 0.0060 | 0.4000 | 0.01 | (375.28, 846.72) |
-| VDD | Via2 | - | 2 | 0.0059 | 0.4000 | 0.01 | (375.28, 846.72) |
-| VSS | TopVia1 | - | 2 | 0.5410 | 1.4000 | 0.39 | (1081.10, 682.66) |
-| VSS | Metal3 | 1.530 | - | 0.9283 | 3.0600 | 0.30 | (137.64, 549.24) |
-| VSS | Via3 | - | 92 | 0.0644 | 0.4000 | 0.16 | (297.90, 535.00) |
-| VSS | Metal2 | 1.260 | - | 0.3627 | 2.5200 | 0.14 | (183.52, 484.04) |
-| VSS | Metal1 | 1.260 | - | 0.1459 | 1.2600 | 0.12 | (164.32, 484.04) |
-| VSS | Metal4 | 1.000 | - | 0.1927 | 2.0000 | 0.10 | (1078.28, 681.81) |
-| VSS | Via2 | - | 858 | 0.0184 | 0.4000 | 0.05 | (141.50, 515.00) |
-| VSS | TopMetal1 | 2.000 | - | 1.1044 | 30.0000 | 0.04 | (1078.74, 682.66) |
-| VSS | Via1 | - | 2 | 0.0057 | 0.4000 | 0.01 | (1078.28, 948.78) |
+| VDD | TopVia1 | - | 2 | 0.5404 | 1.4000 | 0.39 | (1128.88, 676.66) |
+| VDD | Metal4 | 15.800 | - | 5.0094 | 31.6000 | 0.16 | (287.90, 683.28) |
+| VDD | Via3 | - | 92 | 0.0430 | 0.4000 | 0.11 | (300.10, 609.00) |
+| VDD | Metal2 | 0.700 | - | 0.1353 | 1.4000 | 0.10 | (300.35, 630.24) |
+| VDD | Metal1 | 0.440 | - | 0.0238 | 0.4400 | 0.05 | (680.16, 846.72) |
+| VDD | Metal3 | 18.000 | - | 1.7252 | 36.0000 | 0.05 | (309.00, 653.12) |
+| VDD | TopMetal1 | 3.330 | - | 1.7786 | 49.9500 | 0.04 | (296.40, 560.00) |
+| VDD | Via1 | - | 2 | 0.0061 | 0.4000 | 0.02 | (375.28, 846.72) |
+| VDD | Via2 | - | 2 | 0.0061 | 0.4000 | 0.02 | (375.28, 846.72) |
+| VSS | TopVia1 | - | 2 | 0.5395 | 1.4000 | 0.39 | (1133.08, 682.66) |
+| VSS | Metal3 | 1.530 | - | 1.0194 | 3.0600 | 0.33 | (137.64, 549.24) |
+| VSS | Via3 | - | 92 | 0.0709 | 0.4000 | 0.18 | (297.90, 535.00) |
+| VSS | Metal2 | 1.260 | - | 0.3982 | 2.5200 | 0.16 | (183.52, 484.04) |
+| VSS | Metal1 | 1.260 | - | 0.1602 | 1.2600 | 0.13 | (164.32, 484.04) |
+| VSS | Metal4 | 1.000 | - | 0.1937 | 2.0000 | 0.10 | (1078.28, 681.81) |
+| VSS | Via2 | - | 858 | 0.0202 | 0.4000 | 0.05 | (141.50, 515.00) |
+| VSS | TopMetal1 | 2.000 | - | 1.1777 | 30.0000 | 0.04 | (435.34, 532.66) |
+| VSS | Via1 | - | 171 | 0.0061 | 0.4000 | 0.02 | (164.19, 484.04) |
 
 Pads of the solved nets (current from the solve, drop: the largest IR drop between its opening and the far side of its IO cell, limit: the pad's current when the worst element there reaches its limit):
 | Net | Pad at (um) | IO cell | I (mA) | Drop (mV) | Worst from opening to cell | Ratio | Limit (mA) |
 |---|---|---|---|---|---|---|---|
-| VDD | (105.00, 629.00) | sg13cmos5l_IOPadVdd | 10.7734 | 2.00 | Metal4 at (287.90, 660.40) | 0.14 | 74.7 |
-| VSS | (105.00, 515.00) | sg13cmos5l_IOPadVss | 10.7734 | 5.63 | Metal3 at (137.64, 549.24) | 0.30 | 35.5 |
+| VDD | (105.00, 629.00) | sg13cmos5l_IOPadVdd | 11.8294 | 2.19 | Metal4 at (287.90, 662.48) | 0.16 | 74.6 |
+| VSS | (105.00, 515.00) | sg13cmos5l_IOPadVss | 11.8294 | 6.19 | Metal3 at (137.64, 549.24) | 0.33 | 35.5 |
 
 IO cell pins with a published rating (sg13cmos5l_io.v, cell_description of sg13cmos5l_IOPadAnalog):
 | Pin | At (um) | Net | I (mA) | Rating (mA) | Ratio |
@@ -57,34 +57,34 @@ Note on VSS: 12534 cuts to device layers (contacts) fail the screen and are not 
 IR drop against the limits (at the worst load instance, the drop on the supply plus the rise on the ground):
 | Supply | Ground | Cells | Worst at | Supply (mV) | Ground (mV) | Sum (mV) | Limit (mV) | Ratio | Verdict | Source of the limit |
 |---|---|---|---|---|---|---|---|---|---|---|
-| VDD | VSS | all | inverter_top at (1107.09, 894.82) | 10.33 | 14.36 | 24.69 | 75.00 | 0.33 | pass | doc/specifications.md: 5 % of the 1.5 V core supply |
+| VDD | VSS | all | inverter_top at (1107.09, 894.82) | 10.77 | 15.15 | 25.92 | 75.00 | 0.35 | pass | doc/specifications.md: 5 % of the 1.5 V core supply |
 
 Static IR drop at the loads (mV, from the sources of the net):
-  VSS inverter_top/VSS: 14.36
-  VSS sg13cmos5l_decap_8/VSS: 11.20
-  VSS sg13cmos5l_decap_4/VSS: 11.17
-  VSS sg13cmos5l_tielo/VSS: 10.77
-  VDD inverter_top/VDD: 10.33
-  VSS sg13cmos5l_buf_16/VSS: 10.09
-  VSS counter_top/VSS: 9.97
-  VSS sg13cmos5l_inv_1/VSS: 9.88
-  VSS RM_IHPSG13_1P_1024x32_c2_bm_bist/VSS!: 9.82
-  VSS sg13cmos5l_dlygate4sd3_1/VSS: 9.45
-  VSS sg13cmos5l_antennanp/VSS: 9.24
-  VSS sg13cmos5l_xnor2_1/VSS: 7.79
-  VSS sg13cmos5l_xor2_1/VSS: 7.70
-  VDD sg13cmos5l_decap_8/VDD: 7.28
-  VDD sg13cmos5l_decap_4/VDD: 7.25
-  VSS sg13cmos5l_tiehi/VSS: 7.25
-  VDD sg13cmos5l_tielo/VDD: 7.04
-  VDD sg13cmos5l_buf_16/VDD: 6.16
-  VDD RM_IHPSG13_1P_1024x32_c2_bm_bist/VDD!+VDDARRAY!: 6.09
-  VDD sg13cmos5l_inv_1/VDD: 5.84
-  VDD counter_top/VDD: 5.80
-  VDD sg13cmos5l_dlygate4sd3_1/VDD: 5.51
-  VDD sg13cmos5l_antennanp/VDD: 5.10
-  VDD sg13cmos5l_xnor2_1/VDD: 4.62
-  VDD sg13cmos5l_xor2_1/VDD: 4.53
-  VDD sg13cmos5l_tiehi/VDD: 4.15
+  VSS inverter_top/VSS: 15.15
+  VSS sg13cmos5l_decap_8/VSS: 12.01
+  VSS sg13cmos5l_decap_4/VSS: 11.97
+  VSS sg13cmos5l_tielo/VSS: 11.64
+  VSS sg13cmos5l_buf_16/VSS: 10.88
+  VSS RM_IHPSG13_1P_1024x32_c2_bm_bist/VSS!: 10.81
+  VDD inverter_top/VDD: 10.77
+  VSS counter_top/VSS: 10.74
+  VSS sg13cmos5l_inv_1/VSS: 10.66
+  VSS sg13cmos5l_dlygate4sd3_1/VSS: 10.22
+  VSS sg13cmos5l_antennanp/VSS: 9.99
+  VSS sg13cmos5l_xnor2_1/VSS: 8.50
+  VSS sg13cmos5l_xor2_1/VSS: 8.41
+  VSS sg13cmos5l_tiehi/VSS: 7.92
+  VDD sg13cmos5l_decap_8/VDD: 7.73
+  VDD sg13cmos5l_decap_4/VDD: 7.70
+  VDD sg13cmos5l_tielo/VDD: 7.53
+  VDD RM_IHPSG13_1P_1024x32_c2_bm_bist/VDD!+VDDARRAY!: 6.68
+  VDD sg13cmos5l_buf_16/VDD: 6.59
+  VDD counter_top/VDD: 6.27
+  VDD sg13cmos5l_inv_1/VDD: 6.24
+  VDD sg13cmos5l_dlygate4sd3_1/VDD: 5.90
+  VDD sg13cmos5l_antennanp/VDD: 5.47
+  VDD sg13cmos5l_xnor2_1/VDD: 5.00
+  VDD sg13cmos5l_xor2_1/VDD: 4.91
+  VDD sg13cmos5l_tiehi/VDD: 4.51
 
 Pad nets without a current in the budget (not checked): IOVDD, IOVSS, analog_PAD[0], analog_PAD[1], analog_PAD[2], analog_PAD[3], bidir_PAD[0], bidir_PAD[1], bidir_PAD[2], bidir_PAD[3], clk_PAD, input_PAD, output_PAD[0], output_PAD[10], output_PAD[11], output_PAD[12], output_PAD[13], output_PAD[14], output_PAD[15], output_PAD[16], output_PAD[1], output_PAD[2], output_PAD[3], output_PAD[4], output_PAD[5], output_PAD[6], output_PAD[7], output_PAD[8], output_PAD[9], rst_n_PAD
