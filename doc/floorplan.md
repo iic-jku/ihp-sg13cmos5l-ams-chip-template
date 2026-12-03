@@ -33,12 +33,12 @@ Five hard macros are placed inside the core:
 | Macro instance              | Cell                                  | Size (W × H)       | Lower-left (x, y) | Upper-right (x, y) | Orientation |
 | --------------------------- | ------------------------------------- | ------------------ | ----------------- | ------------------ | ----------- |
 | `i_chip_core.sram_0`        | `RM_IHPSG13_1P_1024x32_c2_bm_bist`    | 416.64 × 336.46 µm | (435, 493)        | (851.64, 829.46)   | N           |
-| `i_chip_core.counter1`      | `counter_top`                         | 200 × 100 µm       | (700, 997)        | (900, 1097)        | N           |
-| `i_chip_core.counter2`      | `counter_top`                         | 200 × 100 µm       | (935, 498)        | (1135, 598)        | FS          |
+| `i_chip_core.counter1`      | `counter_top`                         | 200 × 100 µm       | (699.84, 997.08)  | (899.84, 1097.08)  | N           |
+| `i_chip_core.counter2`      | `counter_top`                         | 200 × 100 µm       | (935.04, 498.08)  | (1135.04, 598.08)  | FS          |
 | `i_chip_core.inverter1`     | `inverter_top`                        | 54.18 × 81.92 µm   | (1080.00, 853.86) | (1134.18, 935.78)  | N           |
 | `i_chip_core.inverter2`     | `inverter_top`                        | 54.18 × 81.92 µm   | (1080.00, 658.14) | (1134.18, 740.06)  | N           |
 
-The values are kept in the `instances` blocks of [config.yaml](../flow/librelane/config.yaml). The `inverter_top` coordinates are tied to the routing grid: `X` is a multiple of 0.48 µm, the Metal2 / Metal4 track pitch that carries the `vin1..vin4` pin face, and `Y` is a multiple of 0.42 µm, the Metal1 / Metal3 track pitch that carries the `vout1..vout4` pin face. See the [LibreLane cheatsheet](librelane/librelane_cheatsheet.md) for the track pitches of the whole stack and for the meaning of the orientation codes.
+The values are kept in the `instances` blocks of [config.yaml](../flow/librelane/config.yaml). The `counter_top` and `inverter_top` coordinates are tied to the routing grid: `X` is a multiple of 0.48 µm, the Metal2 / Metal4 track pitch that carries the counter outputs and the `vin1..vin4` pin face, and `Y` is a multiple of 0.42 µm, the Metal1 / Metal3 track pitch that carries the counter inputs and the `vout1..vout4` pin face (for the mirrored `counter2` its top edge). The counter pins lie on the counter's own routing grid, so this puts each of them on a chip track. An off-track pin made the router land beside it, in a 0.19 µm Metal2 notch against the counter's own wiring. See the [LibreLane cheatsheet](librelane/librelane_cheatsheet.md) for the track pitches of the whole stack and for the meaning of the orientation codes.
 
 
 ## Macro placement (top view)
@@ -49,7 +49,8 @@ With the current `CORE_AREA` `[365,365,1235,1235]`, the SRAM and `counter2` sit 
 y=1235 ┌───────────────────────────────────────────────┐
        │                                               │
        │                 ┌─counter1─┐                  │
- 1097  │                 │(700,997) │                  │
+ 1097  │                 │(699.84,  │                  │
+       │                 │ 997.08)  │                  │
        │                 └──────────┘                  │
        │                                               │
   936  │                                   ┌inv1────┐  │
@@ -62,7 +63,8 @@ y=1235 ┌───────────────────────�
        │ ┌─sram_0───────────────────────┐  └────────┘  │
        │ │ (435,493) → (851.64, 829.46) │              │
   598  │ │                              │ ┌counter2──┐ │
-       │ │                              │ │(935,498) │ │
+       │ │                              │ │(935.04,  │ │
+       │ │                              │ │ 498.08)  │ │
   493  │ └──────────────────────────────┘ └──────────┘ │
        │                                               │
 y= 365 └───────────────────────────────────────────────┘
@@ -120,7 +122,7 @@ For every macro `M` placed at `(X, Y)` with size `W × H`:
 
 1. **Inside the core:** `X ≥ 365`, `Y ≥ 365`, `X + W ≤ 1235`, `Y + H ≤ 1235`.
 2. **No overlap** with any other macro rectangle (RePlAce will diverge with `[GPL-0305]` otherwise).
-3. **Aligned to the routing grid:** the `inverter_top` macro additionally requires `X` to be a multiple of 0.48 µm and `Y` a multiple of 0.42 µm.
+3. **Aligned to the routing grid:** the `counter_top` and `inverter_top` macros additionally require `X` to be a multiple of 0.48 µm and `Y` a multiple of 0.42 µm (for the mirrored `counter2` its top edge).
 4. **Clear of the IO ring:** routing inside the bondpad area is reserved for the padframe.
 5. **Rows cut at `VSS` rails:** the macro and its 10 µm halo (`FP_MACRO_VERTICAL_HALO`) start on a row with `VSS` at the bottom (`N`, `y = 366.66 + k · 7.56` µm) and cover an even number of 3.78 µm rows. A cut at a `VDD` rail leaves the NWell of the cut row and of the full row beside it with a concave corner 0.24 µm from the well ties of the decap cells, and KLayout reports `NW.d` on each tie. For the counters and the SRAM the legal `Y` window is about 1 µm wide, so check the first and the last cut row in the DEF after a move.
 5. **Keep a macro supply ring off one of the two PDN layers.** A ring that occupies Metal4 *and* TopMetal1 blocks both top-level stripe directions at once. `inverter_top` keeps its ring on Metal3 and Metal4, so TopMetal1 stays free.
