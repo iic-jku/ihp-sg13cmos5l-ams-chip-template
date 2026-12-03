@@ -273,12 +273,10 @@ module chip_top (clk_PAD,
  wire clknet_1_1__leaf_clk_PAD2CORE;
  wire net159;
  wire net160;
+ wire net161;
 
  sg13cmos5l_antennanp ANTENNA_1 (.A(\i_chip_core.input_in[0] ));
- sg13cmos5l_antennanp ANTENNA_2 (.A(\i_chip_core.input_in[0] ));
- sg13cmos5l_antennanp ANTENNA_3 (.A(\i_chip_core.input_in[0] ));
- sg13cmos5l_antennanp ANTENNA_4 (.A(\i_chip_core.input_in[0] ));
- sg13cmos5l_antennanp ANTENNA_5 (.A(\i_chip_core.rst_n ));
+ sg13cmos5l_antennanp ANTENNA_2 (.A(\i_chip_core.rst_n ));
  sg13cmos5l_decap_8 FILLER_0_0 ();
  sg13cmos5l_decap_8 FILLER_0_1001 ();
  sg13cmos5l_decap_8 FILLER_0_1008 ();
@@ -15261,67 +15259,66 @@ module chip_top (clk_PAD,
  sg13cmos5l_decap_8 FILLER_166_273 ();
  sg13cmos5l_decap_8 FILLER_166_28 ();
  sg13cmos5l_decap_8 FILLER_166_280 ();
- sg13cmos5l_decap_8 FILLER_166_287 ();
- sg13cmos5l_decap_8 FILLER_166_294 ();
- sg13cmos5l_decap_8 FILLER_166_301 ();
- sg13cmos5l_decap_8 FILLER_166_308 ();
- sg13cmos5l_decap_8 FILLER_166_315 ();
- sg13cmos5l_decap_8 FILLER_166_322 ();
- sg13cmos5l_decap_8 FILLER_166_329 ();
- sg13cmos5l_decap_8 FILLER_166_336 ();
- sg13cmos5l_decap_8 FILLER_166_343 ();
+ sg13cmos5l_decap_4 FILLER_166_287 ();
+ sg13cmos5l_fill_2 FILLER_166_291 ();
+ sg13cmos5l_decap_8 FILLER_166_305 ();
+ sg13cmos5l_decap_8 FILLER_166_312 ();
+ sg13cmos5l_decap_8 FILLER_166_319 ();
+ sg13cmos5l_decap_8 FILLER_166_326 ();
+ sg13cmos5l_decap_8 FILLER_166_333 ();
+ sg13cmos5l_decap_8 FILLER_166_340 ();
+ sg13cmos5l_decap_8 FILLER_166_347 ();
  sg13cmos5l_decap_8 FILLER_166_35 ();
- sg13cmos5l_decap_8 FILLER_166_350 ();
- sg13cmos5l_decap_8 FILLER_166_357 ();
- sg13cmos5l_decap_8 FILLER_166_364 ();
- sg13cmos5l_decap_8 FILLER_166_371 ();
- sg13cmos5l_decap_8 FILLER_166_378 ();
- sg13cmos5l_decap_8 FILLER_166_385 ();
- sg13cmos5l_decap_8 FILLER_166_392 ();
- sg13cmos5l_decap_8 FILLER_166_399 ();
- sg13cmos5l_decap_8 FILLER_166_406 ();
- sg13cmos5l_decap_8 FILLER_166_413 ();
+ sg13cmos5l_decap_8 FILLER_166_354 ();
+ sg13cmos5l_decap_8 FILLER_166_361 ();
+ sg13cmos5l_decap_8 FILLER_166_368 ();
+ sg13cmos5l_decap_8 FILLER_166_375 ();
+ sg13cmos5l_decap_8 FILLER_166_382 ();
+ sg13cmos5l_decap_8 FILLER_166_389 ();
+ sg13cmos5l_decap_8 FILLER_166_396 ();
+ sg13cmos5l_decap_8 FILLER_166_403 ();
+ sg13cmos5l_decap_8 FILLER_166_410 ();
+ sg13cmos5l_decap_8 FILLER_166_417 ();
  sg13cmos5l_decap_8 FILLER_166_42 ();
- sg13cmos5l_decap_8 FILLER_166_420 ();
- sg13cmos5l_decap_8 FILLER_166_427 ();
- sg13cmos5l_decap_8 FILLER_166_434 ();
- sg13cmos5l_decap_8 FILLER_166_441 ();
- sg13cmos5l_decap_8 FILLER_166_448 ();
- sg13cmos5l_decap_8 FILLER_166_455 ();
- sg13cmos5l_decap_8 FILLER_166_462 ();
- sg13cmos5l_decap_8 FILLER_166_469 ();
- sg13cmos5l_decap_8 FILLER_166_476 ();
- sg13cmos5l_decap_8 FILLER_166_483 ();
+ sg13cmos5l_decap_8 FILLER_166_424 ();
+ sg13cmos5l_decap_8 FILLER_166_431 ();
+ sg13cmos5l_decap_8 FILLER_166_438 ();
+ sg13cmos5l_decap_8 FILLER_166_445 ();
+ sg13cmos5l_decap_8 FILLER_166_452 ();
+ sg13cmos5l_decap_8 FILLER_166_459 ();
+ sg13cmos5l_decap_8 FILLER_166_466 ();
+ sg13cmos5l_decap_8 FILLER_166_473 ();
+ sg13cmos5l_decap_8 FILLER_166_480 ();
+ sg13cmos5l_decap_8 FILLER_166_487 ();
  sg13cmos5l_decap_8 FILLER_166_49 ();
- sg13cmos5l_decap_8 FILLER_166_490 ();
- sg13cmos5l_decap_8 FILLER_166_497 ();
- sg13cmos5l_decap_8 FILLER_166_504 ();
- sg13cmos5l_decap_8 FILLER_166_511 ();
- sg13cmos5l_decap_8 FILLER_166_518 ();
- sg13cmos5l_decap_8 FILLER_166_525 ();
- sg13cmos5l_decap_8 FILLER_166_532 ();
- sg13cmos5l_decap_8 FILLER_166_539 ();
- sg13cmos5l_decap_8 FILLER_166_546 ();
- sg13cmos5l_decap_8 FILLER_166_553 ();
+ sg13cmos5l_decap_8 FILLER_166_494 ();
+ sg13cmos5l_decap_8 FILLER_166_501 ();
+ sg13cmos5l_decap_8 FILLER_166_508 ();
+ sg13cmos5l_decap_8 FILLER_166_515 ();
+ sg13cmos5l_decap_8 FILLER_166_522 ();
+ sg13cmos5l_decap_8 FILLER_166_529 ();
+ sg13cmos5l_decap_8 FILLER_166_536 ();
+ sg13cmos5l_decap_8 FILLER_166_543 ();
+ sg13cmos5l_decap_8 FILLER_166_550 ();
+ sg13cmos5l_decap_8 FILLER_166_557 ();
  sg13cmos5l_decap_8 FILLER_166_56 ();
- sg13cmos5l_decap_8 FILLER_166_560 ();
- sg13cmos5l_decap_8 FILLER_166_567 ();
- sg13cmos5l_decap_8 FILLER_166_574 ();
- sg13cmos5l_decap_8 FILLER_166_581 ();
- sg13cmos5l_decap_8 FILLER_166_588 ();
- sg13cmos5l_decap_8 FILLER_166_595 ();
- sg13cmos5l_decap_8 FILLER_166_602 ();
- sg13cmos5l_decap_8 FILLER_166_609 ();
- sg13cmos5l_decap_8 FILLER_166_616 ();
- sg13cmos5l_decap_8 FILLER_166_623 ();
+ sg13cmos5l_decap_8 FILLER_166_564 ();
+ sg13cmos5l_decap_8 FILLER_166_571 ();
+ sg13cmos5l_decap_8 FILLER_166_578 ();
+ sg13cmos5l_decap_8 FILLER_166_585 ();
+ sg13cmos5l_decap_8 FILLER_166_592 ();
+ sg13cmos5l_decap_8 FILLER_166_599 ();
+ sg13cmos5l_decap_8 FILLER_166_606 ();
+ sg13cmos5l_decap_8 FILLER_166_613 ();
+ sg13cmos5l_decap_8 FILLER_166_620 ();
+ sg13cmos5l_decap_8 FILLER_166_627 ();
  sg13cmos5l_decap_8 FILLER_166_63 ();
- sg13cmos5l_decap_8 FILLER_166_630 ();
- sg13cmos5l_decap_8 FILLER_166_637 ();
- sg13cmos5l_decap_8 FILLER_166_644 ();
- sg13cmos5l_decap_8 FILLER_166_651 ();
- sg13cmos5l_decap_8 FILLER_166_658 ();
- sg13cmos5l_decap_8 FILLER_166_665 ();
- sg13cmos5l_decap_4 FILLER_166_672 ();
+ sg13cmos5l_decap_8 FILLER_166_634 ();
+ sg13cmos5l_decap_8 FILLER_166_641 ();
+ sg13cmos5l_decap_8 FILLER_166_648 ();
+ sg13cmos5l_decap_8 FILLER_166_655 ();
+ sg13cmos5l_decap_8 FILLER_166_662 ();
+ sg13cmos5l_decap_8 FILLER_166_669 ();
  sg13cmos5l_decap_8 FILLER_166_7 ();
  sg13cmos5l_decap_8 FILLER_166_70 ();
  sg13cmos5l_decap_8 FILLER_166_77 ();
@@ -16550,8 +16547,8 @@ module chip_top (clk_PAD,
  sg13cmos5l_decap_8 FILLER_171_644 ();
  sg13cmos5l_decap_8 FILLER_171_651 ();
  sg13cmos5l_decap_8 FILLER_171_658 ();
- sg13cmos5l_decap_4 FILLER_171_665 ();
- sg13cmos5l_fill_1 FILLER_171_669 ();
+ sg13cmos5l_decap_8 FILLER_171_665 ();
+ sg13cmos5l_decap_4 FILLER_171_672 ();
  sg13cmos5l_decap_8 FILLER_171_7 ();
  sg13cmos5l_decap_8 FILLER_171_70 ();
  sg13cmos5l_decap_8 FILLER_171_77 ();
@@ -36118,8 +36115,9 @@ module chip_top (clk_PAD,
  sg13cmos5l_decap_8 FILLER_57_1133 ();
  sg13cmos5l_decap_8 FILLER_57_1140 ();
  sg13cmos5l_decap_8 FILLER_57_1147 ();
- sg13cmos5l_decap_4 FILLER_57_1154 ();
- sg13cmos5l_fill_2 FILLER_57_1158 ();
+ sg13cmos5l_decap_8 FILLER_57_1154 ();
+ sg13cmos5l_decap_4 FILLER_57_1161 ();
+ sg13cmos5l_fill_1 FILLER_57_1165 ();
  sg13cmos5l_decap_4 FILLER_57_119 ();
  sg13cmos5l_fill_1 FILLER_57_123 ();
  sg13cmos5l_decap_8 FILLER_57_14 ();
@@ -42374,8 +42372,10 @@ module chip_top (clk_PAD,
     .X(net159));
  sg13cmos5l_dlygate4sd3_1 hold161 (.A(\i_chip_core.rst_n ),
     .X(net160));
+ sg13cmos5l_dlygate4sd3_1 hold162 (.A(\i_chip_core.input_in[0] ),
+    .X(net161));
  counter_top \i_chip_core.counter1  (.clock_i(clknet_1_1__leaf_clk_PAD2CORE),
-    .enable_i(\i_chip_core.input_in[0] ),
+    .enable_i(net161),
     .reset_n_i(net159),
     .counter_value_o({\i_chip_core.counter1_value[7] ,
     \i_chip_core.counter1_value[6] ,
@@ -42386,7 +42386,7 @@ module chip_top (clk_PAD,
     \i_chip_core.counter1_value[1] ,
     \i_chip_core.counter1_value[0] }));
  counter_top \i_chip_core.counter2  (.clock_i(clknet_1_0__leaf_clk_PAD2CORE),
-    .enable_i(\i_chip_core.input_in[0] ),
+    .enable_i(net161),
     .reset_n_i(net159),
     .counter_value_o({\i_chip_core.counter2_value[7] ,
     \i_chip_core.counter2_value[6] ,

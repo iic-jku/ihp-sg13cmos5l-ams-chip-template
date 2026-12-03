@@ -1,0 +1,11 @@
+# Current view of counter_top: the average current into each pin (mA) per state.
+# Written by sak-current-density.py view, do not edit, write it again instead.
+cell: counter_top
+gds: ../gds/counter_top.gds
+gds_digest: 99a1ad6531b63fb8203ddd458d5dfca2fba6f9137b82f711db7a042e3413db1e
+states:
+  default:
+    source: 'sim-gl-power-cocotb with sg13cmos5l_stdcell_fast_1p65V_m40C.lib.gz: OpenSTA total power over 1.65 V, VSS returns it'
+    pins_ma:
+      VDD: 0.085697
+      VSS: -0.085697
