@@ -38,12 +38,12 @@ Five hard macros are placed inside the core:
 | `i_chip_core.inverter1`     | `inverter_top`                        | 54.18 × 81.92 µm   | (1080.00, 853.86) | (1134.18, 935.78)  | N           |
 | `i_chip_core.inverter2`     | `inverter_top`                        | 54.18 × 81.92 µm   | (1080.00, 658.14) | (1134.18, 740.06)  | N           |
 
-The values are kept in the `instances` blocks of [config.yaml](../flow/librelane/config.yaml). The `counter_top` and `inverter_top` coordinates are tied to the routing grid: `X` is a multiple of 0.48 µm, the Metal2 / Metal4 track pitch that carries the counter outputs and the `vin1..vin4` pin face, and `Y` is a multiple of 0.42 µm, the Metal1 / Metal3 track pitch that carries the counter inputs and the `vout1..vout4` pin face (for the mirrored `counter2` its top edge). The counter pins lie on the counter's own routing grid, so this puts each of them on a chip track. An off-track pin made the router land beside it, in a 0.19 µm Metal2 notch against the counter's own wiring. See the [LibreLane cheatsheet](librelane/librelane_cheatsheet.md) for the track pitches of the whole stack and for the meaning of the orientation codes.
+The values are kept in the `instances` blocks of [config.yaml](../flow/librelane/config.yaml). The `counter_top` and `inverter_top` coordinates are tied to the routing grid: `X` is a multiple of 0.48 µm, the Metal2 / Metal4 track pitch that carries the counter outputs and the `vin1..vin4` pin face, and `Y` is a multiple of 0.42 µm, the Metal1 / Metal3 track pitch that carries the counter inputs and the `vout1..vout4` pin face (for the mirrored `counter2` its top edge). The counter pins lie on the counter's own routing grid, so this puts each of them on a chip track, and the router lands in the middle of the pin. The counter LEF does not show the counter's own wiring within 0.21 µm of a pin, so a wire landing off the pin center can form a Metal2 notch with that wiring, which only the DRC of the chip GDS finds. See the [LibreLane cheatsheet](librelane/librelane_cheatsheet.md) for the track pitches of the whole stack and for the meaning of the orientation codes.
 
 
 ## Macro placement (top view)
 
-With the current `CORE_AREA` `[365,365,1235,1235]`, the SRAM and `counter2` sit in the lower half of the core, `counter1` is x-centered on the die in the upper half, and both inverter instances sit on the right. [prep-ic/chip_top.json](prep-ic/chip_top.json) holds the same floorplan as a PREP-IC project.
+With the current `CORE_AREA` `[365,365,1235,1235]`, the SRAM and `counter2` sit in the lower half of the core, `counter1` is about x-centered on the die in the upper half, and both inverter instances sit on the right. [prep-ic/chip_top.json](prep-ic/chip_top.json) holds the same floorplan as a PREP-IC project.
 
 ```text
 y=1235 ┌───────────────────────────────────────────────┐
