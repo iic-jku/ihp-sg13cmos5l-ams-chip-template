@@ -1,6 +1,5 @@
 
-Cell sg13cmos5l_decap_8 (0) disconnected node: VDD
-Cell sg13cmos5l_decap_8 (0) disconnected node: VSS
+Circuit 1 cell sg13cmos5l_decap_8 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13cmos5l_decap_8              |Circuit 2: sg13cmos5l_decap_8              
@@ -15,7 +14,9 @@ Cell sg13cmos5l_Filler2000 (0) disconnected node: iovdd
 Cell sg13cmos5l_Filler2000 (0) disconnected node: iovss
 Cell sg13cmos5l_Filler2000 (0) disconnected node: vdd
 Cell sg13cmos5l_Filler2000 (0) disconnected node: vss
+Cell sg13cmos5l_Filler2000 (1) disconnected node: vss
 Cell sg13cmos5l_Filler2000 (1) disconnected node: vdd
+Cell sg13cmos5l_Filler2000 (1) disconnected node: iovss
 Cell sg13cmos5l_Filler2000 (1) disconnected node: iovdd
 
 Subcircuit pins:
@@ -29,8 +30,7 @@ vss                                        |vss
 Cell pin lists are equivalent.
 Device classes sg13cmos5l_Filler2000 and sg13cmos5l_Filler2000 are equivalent.
 
-Cell sg13cmos5l_decap_4 (0) disconnected node: VDD
-Cell sg13cmos5l_decap_4 (0) disconnected node: VSS
+Circuit 1 cell sg13cmos5l_decap_4 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13cmos5l_decap_4              |Circuit 2: sg13cmos5l_decap_4              
@@ -45,7 +45,9 @@ Cell sg13cmos5l_Filler400 (0) disconnected node: iovdd
 Cell sg13cmos5l_Filler400 (0) disconnected node: iovss
 Cell sg13cmos5l_Filler400 (0) disconnected node: vdd
 Cell sg13cmos5l_Filler400 (0) disconnected node: vss
+Cell sg13cmos5l_Filler400 (1) disconnected node: vss
 Cell sg13cmos5l_Filler400 (1) disconnected node: vdd
+Cell sg13cmos5l_Filler400 (1) disconnected node: iovss
 Cell sg13cmos5l_Filler400 (1) disconnected node: iovdd
 
 Subcircuit pins:
@@ -73,11 +75,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13cmos5l_fill_2 and sg13cmos5l_fill_2 are equivalent.
 
-Cell sg13cmos5l_xnor2_1 (0) disconnected node: Y
-Cell sg13cmos5l_xnor2_1 (0) disconnected node: A
-Cell sg13cmos5l_xnor2_1 (0) disconnected node: B
-Cell sg13cmos5l_xnor2_1 (0) disconnected node: VDD
-Cell sg13cmos5l_xnor2_1 (0) disconnected node: VSS
+Circuit 1 cell sg13cmos5l_xnor2_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13cmos5l_xnor2_1              |Circuit 2: sg13cmos5l_xnor2_1              
@@ -95,7 +93,9 @@ Cell sg13cmos5l_Filler4000 (0) disconnected node: iovdd
 Cell sg13cmos5l_Filler4000 (0) disconnected node: iovss
 Cell sg13cmos5l_Filler4000 (0) disconnected node: vdd
 Cell sg13cmos5l_Filler4000 (0) disconnected node: vss
+Cell sg13cmos5l_Filler4000 (1) disconnected node: vss
 Cell sg13cmos5l_Filler4000 (1) disconnected node: vdd
+Cell sg13cmos5l_Filler4000 (1) disconnected node: iovss
 Cell sg13cmos5l_Filler4000 (1) disconnected node: iovdd
 
 Subcircuit pins:
@@ -123,24 +123,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13cmos5l_fill_1 and sg13cmos5l_fill_1 are equivalent.
 
-Cell sg13cmos5l_antennanp (0) disconnected node: A
-Cell sg13cmos5l_antennanp (0) disconnected node: VDD
-Cell sg13cmos5l_antennanp (0) disconnected node: VSS
-
-Subcircuit pins:
-Circuit 1: sg13cmos5l_antennanp            |Circuit 2: sg13cmos5l_antennanp            
--------------------------------------------|-------------------------------------------
-A                                          |A                                          
-VDD                                        |VDD                                        
-VSS                                        |VSS                                        
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Device classes sg13cmos5l_antennanp and sg13cmos5l_antennanp are equivalent.
-
-Cell sg13cmos5l_dlygate4sd3_1 (0) disconnected node: X
-Cell sg13cmos5l_dlygate4sd3_1 (0) disconnected node: A
-Cell sg13cmos5l_dlygate4sd3_1 (0) disconnected node: VDD
-Cell sg13cmos5l_dlygate4sd3_1 (0) disconnected node: VSS
+Circuit 1 cell sg13cmos5l_dlygate4sd3_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13cmos5l_dlygate4sd3_1        |Circuit 2: sg13cmos5l_dlygate4sd3_1        
@@ -153,9 +136,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13cmos5l_dlygate4sd3_1 and sg13cmos5l_dlygate4sd3_1 are equivalent.
 
-Cell sg13cmos5l_tielo (0) disconnected node: L_LO
-Cell sg13cmos5l_tielo (0) disconnected node: VDD
-Cell sg13cmos5l_tielo (0) disconnected node: VSS
+Circuit 1 cell sg13cmos5l_tielo is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13cmos5l_tielo                |Circuit 2: sg13cmos5l_tielo                
@@ -171,7 +152,9 @@ Cell sg13cmos5l_Filler200 (0) disconnected node: iovdd
 Cell sg13cmos5l_Filler200 (0) disconnected node: iovss
 Cell sg13cmos5l_Filler200 (0) disconnected node: vdd
 Cell sg13cmos5l_Filler200 (0) disconnected node: vss
+Cell sg13cmos5l_Filler200 (1) disconnected node: vss
 Cell sg13cmos5l_Filler200 (1) disconnected node: vdd
+Cell sg13cmos5l_Filler200 (1) disconnected node: iovss
 Cell sg13cmos5l_Filler200 (1) disconnected node: iovdd
 
 Subcircuit pins:
@@ -184,19 +167,8 @@ vss                                        |vss
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes sg13cmos5l_Filler200 and sg13cmos5l_Filler200 are equivalent.
-Flattening unmatched subcell sg13cmos5l_GateLevelUpInv in circuit sg13cmos5l_IOPadOut30mA (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_LevelUpInv in circuit sg13cmos5l_IOPadOut30mA (1)(2 instances)
-Flattening unmatched subcell sg13cmos5l_Clamp_P15N15D in circuit sg13cmos5l_IOPadOut30mA (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_Clamp_N15N15D in circuit sg13cmos5l_IOPadOut30mA (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_DCNDiode in circuit sg13cmos5l_IOPadOut30mA (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_DCPDiode in circuit sg13cmos5l_IOPadOut30mA (1)(1 instance)
 
-Cell sg13cmos5l_IOPadOut30mA (0) disconnected node: c2p
-Cell sg13cmos5l_IOPadOut30mA (0) disconnected node: iovdd
-Cell sg13cmos5l_IOPadOut30mA (0) disconnected node: iovss
-Cell sg13cmos5l_IOPadOut30mA (0) disconnected node: pad
-Cell sg13cmos5l_IOPadOut30mA (0) disconnected node: vdd
-Cell sg13cmos5l_IOPadOut30mA (0) disconnected node: vss
+Circuit 1 cell sg13cmos5l_IOPadOut30mA is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13cmos5l_IOPadOut30mA         |Circuit 2: sg13cmos5l_IOPadOut30mA         
@@ -211,10 +183,7 @@ vss                                        |vss
 Cell pin lists are equivalent.
 Device classes sg13cmos5l_IOPadOut30mA and sg13cmos5l_IOPadOut30mA are equivalent.
 
-Cell sg13cmos5l_inv_1 (0) disconnected node: Y
-Cell sg13cmos5l_inv_1 (0) disconnected node: A
-Cell sg13cmos5l_inv_1 (0) disconnected node: VDD
-Cell sg13cmos5l_inv_1 (0) disconnected node: VSS
+Circuit 1 cell sg13cmos5l_inv_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13cmos5l_inv_1                |Circuit 2: sg13cmos5l_inv_1                
@@ -226,14 +195,8 @@ VSS                                        |VSS
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes sg13cmos5l_inv_1 and sg13cmos5l_inv_1 are equivalent.
-Flattening unmatched subcell sg13cmos5l_DCNDiode in circuit sg13cmos5l_IOPadVss (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_DCPDiode in circuit sg13cmos5l_IOPadVss (1)(1 instance)
 
-Cell sg13cmos5l_IOPadVss (0) disconnected node: iovdd
-Cell sg13cmos5l_IOPadVss (0) disconnected node: iovss
-Cell sg13cmos5l_IOPadVss (0) disconnected node: vdd
-Cell sg13cmos5l_IOPadVss (0) disconnected node: vss
-Cell sg13cmos5l_IOPadVss (1) disconnected node: vdd
+Circuit 1 cell sg13cmos5l_IOPadVss is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13cmos5l_IOPadVss             |Circuit 2: sg13cmos5l_IOPadVss             
@@ -260,8 +223,8 @@ Cell inverter_top (0) disconnected node: vin1
 Cell inverter_top (0) disconnected node: vin2
 Cell inverter_top (0) disconnected node: vin3
 Cell inverter_top (0) disconnected node: vin4
-Cell inverter_top (0) disconnected node: VDD
 Cell inverter_top (0) disconnected node: VSS
+Cell inverter_top (0) disconnected node: VDD
 Cell inverter_top (0) disconnected node: vout1
 Cell inverter_top (0) disconnected node: vout2
 Cell inverter_top (0) disconnected node: vout3
@@ -274,8 +237,8 @@ vin1                                       |vin1
 vin2                                       |vin2                                       
 vin3                                       |vin3                                       
 vin4                                       |vin4                                       
-VDD                                        |VDD                                        
 VSS                                        |VSS                                        
+VDD                                        |VDD                                        
 vout1                                      |vout1                                      
 vout2                                      |vout2                                      
 vout3                                      |vout3                                      
@@ -288,7 +251,9 @@ Cell sg13cmos5l_Corner (0) disconnected node: iovdd
 Cell sg13cmos5l_Corner (0) disconnected node: iovss
 Cell sg13cmos5l_Corner (0) disconnected node: vdd
 Cell sg13cmos5l_Corner (0) disconnected node: vss
+Cell sg13cmos5l_Corner (1) disconnected node: vss
 Cell sg13cmos5l_Corner (1) disconnected node: vdd
+Cell sg13cmos5l_Corner (1) disconnected node: iovss
 Cell sg13cmos5l_Corner (1) disconnected node: iovdd
 
 Subcircuit pins:
@@ -302,9 +267,7 @@ vss                                        |vss
 Cell pin lists are equivalent.
 Device classes sg13cmos5l_Corner and sg13cmos5l_Corner are equivalent.
 
-Cell sg13cmos5l_tiehi (0) disconnected node: L_HI
-Cell sg13cmos5l_tiehi (0) disconnected node: VDD
-Cell sg13cmos5l_tiehi (0) disconnected node: VSS
+Circuit 1 cell sg13cmos5l_tiehi is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13cmos5l_tiehi                |Circuit 2: sg13cmos5l_tiehi                
@@ -316,11 +279,7 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13cmos5l_tiehi and sg13cmos5l_tiehi are equivalent.
 
-Cell sg13cmos5l_xor2_1 (0) disconnected node: X
-Cell sg13cmos5l_xor2_1 (0) disconnected node: A
-Cell sg13cmos5l_xor2_1 (0) disconnected node: B
-Cell sg13cmos5l_xor2_1 (0) disconnected node: VDD
-Cell sg13cmos5l_xor2_1 (0) disconnected node: VSS
+Circuit 1 cell sg13cmos5l_xor2_1 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13cmos5l_xor2_1               |Circuit 2: sg13cmos5l_xor2_1               
@@ -333,14 +292,8 @@ VSS                                        |VSS
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes sg13cmos5l_xor2_1 and sg13cmos5l_xor2_1 are equivalent.
-Flattening unmatched subcell sg13cmos5l_DCNDiode in circuit sg13cmos5l_IOPadIOVss (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_DCPDiode in circuit sg13cmos5l_IOPadIOVss (1)(1 instance)
 
-Cell sg13cmos5l_IOPadIOVss (0) disconnected node: iovdd
-Cell sg13cmos5l_IOPadIOVss (0) disconnected node: iovss
-Cell sg13cmos5l_IOPadIOVss (0) disconnected node: vdd
-Cell sg13cmos5l_IOPadIOVss (0) disconnected node: vss
-Cell sg13cmos5l_IOPadIOVss (1) disconnected node: vdd
+Circuit 1 cell sg13cmos5l_IOPadIOVss is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13cmos5l_IOPadIOVss           |Circuit 2: sg13cmos5l_IOPadIOVss           
@@ -352,15 +305,8 @@ vss                                        |vss
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes sg13cmos5l_IOPadIOVss and sg13cmos5l_IOPadIOVss are equivalent.
-Flattening unmatched subcell sg13cmos5l_Clamp_N43N43D4R in circuit sg13cmos5l_IOPadIOVdd (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_RCClampResistor in circuit sg13cmos5l_IOPadIOVdd (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_RCClampInverter in circuit sg13cmos5l_IOPadIOVdd (1)(1 instance)
 
-Cell sg13cmos5l_IOPadIOVdd (0) disconnected node: iovdd
-Cell sg13cmos5l_IOPadIOVdd (0) disconnected node: iovss
-Cell sg13cmos5l_IOPadIOVdd (0) disconnected node: vdd
-Cell sg13cmos5l_IOPadIOVdd (0) disconnected node: vss
-Cell sg13cmos5l_IOPadIOVdd (1) disconnected node: vdd
+Circuit 1 cell sg13cmos5l_IOPadIOVdd is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13cmos5l_IOPadIOVdd           |Circuit 2: sg13cmos5l_IOPadIOVdd           
@@ -381,20 +327,8 @@ Circuit 1: sg13cmos5l_ip__jku              |Circuit 2: sg13cmos5l_ip__jku
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes sg13cmos5l_ip__jku and sg13cmos5l_ip__jku are equivalent.
-Flattening unmatched subcell sg13cmos5l_Clamp_P20N0D in circuit sg13cmos5l_IOPadAnalog (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_DCNDiode in circuit sg13cmos5l_IOPadAnalog (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_DCPDiode in circuit sg13cmos5l_IOPadAnalog (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_SecondaryProtection in circuit sg13cmos5l_IOPadAnalog (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_Clamp_N20N0D in circuit sg13cmos5l_IOPadAnalog (1)(1 instance)
 
-Cell sg13cmos5l_IOPadAnalog (0) disconnected node: iovdd
-Cell sg13cmos5l_IOPadAnalog (0) disconnected node: iovss
-Cell sg13cmos5l_IOPadAnalog (0) disconnected node: pad
-Cell sg13cmos5l_IOPadAnalog (0) disconnected node: padbare
-Cell sg13cmos5l_IOPadAnalog (0) disconnected node: padres
-Cell sg13cmos5l_IOPadAnalog (0) disconnected node: vdd
-Cell sg13cmos5l_IOPadAnalog (0) disconnected node: vss
-Cell sg13cmos5l_IOPadAnalog (1) disconnected node: vdd
+Circuit 1 cell sg13cmos5l_IOPadAnalog is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13cmos5l_IOPadAnalog          |Circuit 2: sg13cmos5l_IOPadAnalog          
@@ -402,24 +336,15 @@ Circuit 1: sg13cmos5l_IOPadAnalog          |Circuit 2: sg13cmos5l_IOPadAnalog
 iovdd                                      |iovdd                                      
 iovss                                      |iovss                                      
 pad                                        |pad                                        
+padbare                                    |padbare                                    
 padres                                     |padres                                     
 vdd                                        |vdd                                        
 vss                                        |vss                                        
-padbare                                    |(no matching pin)                          
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes sg13cmos5l_IOPadAnalog and sg13cmos5l_IOPadAnalog are equivalent.
-Flattening unmatched subcell sg13cmos5l_LevelDown in circuit sg13cmos5l_IOPadIn (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_SecondaryProtection in circuit sg13cmos5l_IOPadIn (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_DCNDiode in circuit sg13cmos5l_IOPadIn (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_DCPDiode in circuit sg13cmos5l_IOPadIn (1)(1 instance)
 
-Cell sg13cmos5l_IOPadIn (0) disconnected node: iovdd
-Cell sg13cmos5l_IOPadIn (0) disconnected node: iovss
-Cell sg13cmos5l_IOPadIn (0) disconnected node: p2c
-Cell sg13cmos5l_IOPadIn (0) disconnected node: pad
-Cell sg13cmos5l_IOPadIn (0) disconnected node: vdd
-Cell sg13cmos5l_IOPadIn (0) disconnected node: vss
+Circuit 1 cell sg13cmos5l_IOPadIn is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13cmos5l_IOPadIn              |Circuit 2: sg13cmos5l_IOPadIn              
@@ -870,15 +795,8 @@ Circuit 1: sg13cmos5l_ip__jku_names        |Circuit 2: sg13cmos5l_ip__jku_names
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes sg13cmos5l_ip__jku_names and sg13cmos5l_ip__jku_names are equivalent.
-Flattening unmatched subcell sg13cmos5l_Clamp_N43N43D4R in circuit sg13cmos5l_IOPadVdd (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_RCClampResistor in circuit sg13cmos5l_IOPadVdd (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_RCClampInverter in circuit sg13cmos5l_IOPadVdd (1)(1 instance)
 
-Cell sg13cmos5l_IOPadVdd (0) disconnected node: iovdd
-Cell sg13cmos5l_IOPadVdd (0) disconnected node: iovss
-Cell sg13cmos5l_IOPadVdd (0) disconnected node: vdd
-Cell sg13cmos5l_IOPadVdd (0) disconnected node: vss
-Cell sg13cmos5l_IOPadVdd (1) disconnected node: iovdd
+Circuit 1 cell sg13cmos5l_IOPadVdd is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13cmos5l_IOPadVdd             |Circuit 2: sg13cmos5l_IOPadVdd             
@@ -900,10 +818,7 @@ Circuit 1: sg13cmos5l_ip__template_name    |Circuit 2: sg13cmos5l_ip__template_n
 Cell pin lists are equivalent.
 Device classes sg13cmos5l_ip__template_name and sg13cmos5l_ip__template_name are equivalent.
 
-Cell sg13cmos5l_buf_16 (0) disconnected node: X
-Cell sg13cmos5l_buf_16 (0) disconnected node: A
-Cell sg13cmos5l_buf_16 (0) disconnected node: VDD
-Cell sg13cmos5l_buf_16 (0) disconnected node: VSS
+Circuit 1 cell sg13cmos5l_buf_16 is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13cmos5l_buf_16               |Circuit 2: sg13cmos5l_buf_16               
@@ -915,27 +830,8 @@ VSS                                        |VSS
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes sg13cmos5l_buf_16 and sg13cmos5l_buf_16 are equivalent.
-Flattening unmatched subcell sg13cmos5l_LevelDown in circuit sg13cmos5l_IOPadInOut30mA (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_SecondaryProtection in circuit sg13cmos5l_IOPadInOut30mA (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_DCPDiode in circuit sg13cmos5l_IOPadInOut30mA (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_Clamp_P15N15D in circuit sg13cmos5l_IOPadInOut30mA (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_DCNDiode in circuit sg13cmos5l_IOPadInOut30mA (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_Clamp_N15N15D in circuit sg13cmos5l_IOPadInOut30mA (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_GateDecode in circuit sg13cmos5l_IOPadInOut30mA (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_io_inv_x1 in circuit sg13cmos5l_IOPadInOut30mA (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_LevelUp in circuit sg13cmos5l_IOPadInOut30mA (1)(2 instances)
-Flattening unmatched subcell sg13cmos5l_io_nor2_x1 in circuit sg13cmos5l_IOPadInOut30mA (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_io_tie in circuit sg13cmos5l_IOPadInOut30mA (1)(1 instance)
-Flattening unmatched subcell sg13cmos5l_io_nand2_x1 in circuit sg13cmos5l_IOPadInOut30mA (1)(1 instance)
 
-Cell sg13cmos5l_IOPadInOut30mA (0) disconnected node: c2p
-Cell sg13cmos5l_IOPadInOut30mA (0) disconnected node: c2p_en
-Cell sg13cmos5l_IOPadInOut30mA (0) disconnected node: iovdd
-Cell sg13cmos5l_IOPadInOut30mA (0) disconnected node: iovss
-Cell sg13cmos5l_IOPadInOut30mA (0) disconnected node: p2c
-Cell sg13cmos5l_IOPadInOut30mA (0) disconnected node: pad
-Cell sg13cmos5l_IOPadInOut30mA (0) disconnected node: vdd
-Cell sg13cmos5l_IOPadInOut30mA (0) disconnected node: vss
+Circuit 1 cell sg13cmos5l_IOPadInOut30mA is a black box; will not flatten Circuit 2
 
 Subcircuit pins:
 Circuit 1: sg13cmos5l_IOPadInOut30mA       |Circuit 2: sg13cmos5l_IOPadInOut30mA       
@@ -951,6 +847,18 @@ vss                                        |vss
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes sg13cmos5l_IOPadInOut30mA and sg13cmos5l_IOPadInOut30mA are equivalent.
+
+Circuit 1 cell sg13cmos5l_antennanp is a black box; will not flatten Circuit 2
+
+Subcircuit pins:
+Circuit 1: sg13cmos5l_antennanp            |Circuit 2: sg13cmos5l_antennanp            
+-------------------------------------------|-------------------------------------------
+A                                          |A                                          
+VDD                                        |VDD                                        
+VSS                                        |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sg13cmos5l_antennanp and sg13cmos5l_antennanp are equivalent.
 
 Cell chip_top (0) disconnected node: sg13cmos5l_ip__jku:jku_logo/(no pins)
 Cell chip_top (0) disconnected node: sg13cmos5l_ip__jku_names:jku_names/(no pins)
@@ -977,8 +885,7 @@ sg13cmos5l_fill_2 (175->1)                 |sg13cmos5l_fill_2 (175->1)
 sg13cmos5l_xnor2_1 (28)                    |sg13cmos5l_xnor2_1 (28)                    
 sg13cmos5l_Filler4000 (44)                 |sg13cmos5l_Filler4000 (44)                 
 sg13cmos5l_fill_1 (282->1)                 |sg13cmos5l_fill_1 (282->1)                 
-sg13cmos5l_antennanp (5)                   |sg13cmos5l_antennanp (5)                   
-sg13cmos5l_dlygate4sd3_1 (2)               |sg13cmos5l_dlygate4sd3_1 (2)               
+sg13cmos5l_dlygate4sd3_1 (3)               |sg13cmos5l_dlygate4sd3_1 (3)               
 sg13cmos5l_tielo (156)                     |sg13cmos5l_tielo (156)                     
 sg13cmos5l_Filler200 (8)                   |sg13cmos5l_Filler200 (8)                   
 sg13cmos5l_IOPadOut30mA (17)               |sg13cmos5l_IOPadOut30mA (17)               
@@ -1001,13 +908,14 @@ sg13cmos5l_IOPadVdd (1)                    |sg13cmos5l_IOPadVdd (1)
 sg13cmos5l_ip__template_name (1)           |sg13cmos5l_ip__template_name (1)           
 sg13cmos5l_buf_16 (3)                      |sg13cmos5l_buf_16 (3)                      
 sg13cmos5l_IOPadInOut30mA (4)              |sg13cmos5l_IOPadInOut30mA (4)              
-Number of devices: 417                     |Number of devices: 417                     
-Number of nets: 295                        |Number of nets: 295                        
+sg13cmos5l_antennanp (2)                   |sg13cmos5l_antennanp (2)                   
+Number of devices: 415                     |Number of devices: 415                     
+Number of nets: 298                        |Number of nets: 298                        
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
 Resolving symmetries by pin name.
 Resolving symmetries by net name.
-Netlists match with 6 symmetries.
+Netlists match with 5 symmetries.
 
 Subcircuit pins:
 Circuit 1: chip_top                        |Circuit 2: chip_top                        
@@ -1015,8 +923,8 @@ Circuit 1: chip_top                        |Circuit 2: chip_top
 clk_PAD                                    |clk_PAD                                    
 analog_PAD[1]                              |analog_PAD[1]                              
 analog_PAD[0]                              |analog_PAD[0]                              
-analog_PAD[2]                              |analog_PAD[2]                              
 analog_PAD[3]                              |analog_PAD[3]                              
+analog_PAD[2]                              |analog_PAD[2]                              
 bidir_PAD[0]                               |bidir_PAD[0]                               
 bidir_PAD[1]                               |bidir_PAD[1]                               
 bidir_PAD[2]                               |bidir_PAD[2]                               
@@ -1047,6 +955,10 @@ VDD                                        |VDD
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes chip_top and chip_top are equivalent.
+
+The following subcircuits were treated as black boxes,
+and their contents were not compared:
+  Circuit (1): sg13cmos5l_decap_8 sg13cmos5l_decap_4 sg13cmos5l_xnor2_1 sg13cmos5l_dlygate4sd3_1 sg13cmos5l_tielo sg13cmos5l_IOPadOut30mA sg13cmos5l_inv_1 sg13cmos5l_IOPadVss sg13cmos5l_tiehi sg13cmos5l_xor2_1 sg13cmos5l_IOPadIOVss sg13cmos5l_IOPadIOVdd sg13cmos5l_IOPadAnalog sg13cmos5l_IOPadIn sg13cmos5l_IOPadVdd sg13cmos5l_buf_16 sg13cmos5l_IOPadInOut30mA sg13cmos5l_antennanp
 
 Final result: Circuits match uniquely.
 .
