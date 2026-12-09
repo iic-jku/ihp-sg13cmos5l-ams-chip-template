@@ -125,7 +125,6 @@ Measurements of the fabricated chip go into [measurements/](measurements/), one 
 │  └─ 📁 logo/
 │     └─ chip_logo_mono.png
 ├─ 📁 ip/
-│  ├─ 📁 sg13cmos5l_io_custom/
 │  ├─ 📁 sg13cmos5l_ip__bondpad_70x70/
 │  │  ├─ 📁 final/
 │  │  ├─ 📁 script/
