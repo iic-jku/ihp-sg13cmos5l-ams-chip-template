@@ -136,9 +136,9 @@ The `sg13cmos5l_IOPadAnalog` cell exposes two internal nodes per pad:
 
 `inverter2.vin1/vin2` are connected to `analog_PADRES[0:1]` (through the resistor) and `inverter2.vout1/vout2` are driven onto `analog_PADBARE[2:3]` (direct connection). In [chip_core.sv](../rtl/chip_core.sv), these appear as the corresponding core nets `analog_padres[0:1]` and `analog_padbare[2:3]`.
 
-Two details of the pad cell are specific to this PDK instance:
+Two details of the pad cell matter for the flow:
 
-- `padbare` is not part of the IHP `sg13cmos5l_io` release. It is added by the repo's own copy of the library in [ip/sg13cmos5l_io_custom/](../ip/sg13cmos5l_io_custom/): a LEF pin, a Verilog port and a Liberty pin block in all seven `.lib` files. `PAD_LEFS` and `PAD_VERILOG_MODELS` in [config.yaml](../flow/librelane/config.yaml) point the flow at that copy rather than at the PDK.
-- `padres` and `padbare` are exposed on **Metal3 only**, at the top edge of the 80 × 180 µm pad cell. The `pad` pin itself is drawn on Metal2, Metal3, Metal4 and TopMetal1.
+- `padbare` is the core-side end of the pad metal. The PDK's `sg13cmos5l_io` carries it as a LEF pin, a Liberty pin in all seven Liberty files, a Verilog port and, in the SPICE view, a 1 mOhm resistor `Rpadbare` to `pad`. The GDS and the CDL have no `padbare`, there it is the `pad` metal itself.
+- `padres` and `padbare` are exposed on Metal2 and Metal3 at the top edge of the 80 × 180 µm pad cell. The `pad` pin itself is drawn on Metal2, Metal3, Metal4 and TopMetal1.
 
 The four analog nets are protected on the way from the pad to the macro: they are listed in `RSZ_DONT_TOUCH_LIST` so the resizer leaves them alone, and `DRT_ASSIGN_NDR` applies the `NDR_analog` non-default rule (0.5 µm width and spacing on Metal1 to Metal4) during detailed routing. `DRT_DISABLE_AUTO_TAPER` keeps this width all the way into the pins. There is no Metal5 entry in that rule because this stack has no Metal5.

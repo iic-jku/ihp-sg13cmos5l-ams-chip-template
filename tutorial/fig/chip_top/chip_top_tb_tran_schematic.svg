@@ -5485,8 +5485,6 @@ AKwI9QgBAAAAAAAAAAAAq0M9QgAAAAAAAAAAAMBaUI8QAAAAAAAAAAAAsEbUIwQAAAAAAAAAAACsiCiK
 <path class="l4" d="M314.815 1444.81L318.519 1448.52"/>
 <path class="l4" d="M288.889 813.333L288.889 828.148"/>
 <path class="l4" d="M281.481 813.333L296.296 813.333"/>
-<path class="l4" d="M1066.67 57.7778L1118.52 57.7778"/>
-<path class="l4" d="M1066.67 57.7778L1066.67 72.5926"/>
 <path class="l4" d="M438.889 122.593L442.593 122.593"/>
 <path class="l4" d="M440.741 120.741L440.741 124.444"/>
 <path class="l4" d="M437.037 117.037L437.037 161.481"/>
@@ -5651,7 +5649,7 @@ AKwI9QgBAAAAAAAAAAAAq0M9QgAAAAAAAAAAAMBaUI8QAAAAAAAAAAAAsEbUIwQAAAAAAAAAAACsiCiK
 <text fill="#222222"  xml:space="preserve" font-size="11.5556" style="font-family:Monospace;" transform="translate(1448.15, 211.154)" >.lib cornerMOSlv.lib mos_tt</text>
 <text fill="#222222"  xml:space="preserve" font-size="11.5556" style="font-family:Monospace;" transform="translate(1448.15, 224.408)" >.lib cornerMOShv.lib mos_tt</text>
 <text fill="#222222"  xml:space="preserve" font-size="11.5556" style="font-family:Monospace;" transform="translate(1448.15, 237.663)" >.lib cornerRES.lib res_typ</text>
-<text fill="#222222"  xml:space="preserve" font-size="11.5556" style="font-family:Monospace;" transform="translate(1448.15, 250.917)" >.lib ../models/cornerDIO_custom.lib dio_tt</text>
+<text fill="#222222"  xml:space="preserve" font-size="11.5556" style="font-family:Monospace;" transform="translate(1448.15, 250.917)" >.lib cornerDIO.lib dio_tt</text>
 <text fill="#222222"  xml:space="preserve" font-size="7.7037" transform="translate(303.704, 132.365)" >VDD</text>
 <text fill="#222222"  xml:space="preserve" font-size="7.7037" transform="translate(303.704, 150.884)" >{VDD}</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="7.7037" transform="translate(294.444, 201.81)" >GND</text>
@@ -5669,12 +5667,6 @@ AKwI9QgBAAAAAAAAAAAAq0M9QgAAAAAAAAAAAMBaUI8QAAAAAAAAAAAAsEbUIwQAAAAAAAAAAACsiCiK
 <text fill="#0099cc"  xml:space="preserve" font-size="7.7037" transform="translate(324.074, 1446.25)" >GND</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="7.7037" transform="translate(279.63, 809.217)" >VDD</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="10.4" transform="translate(403.996, 826.296) rotate(270)" >counter1_value0</text>
-<text fill="#222222"  xml:space="preserve" font-size="11.5556" transform="translate(1070.37, 53.4554)" >PAD_MODELS</text>
-<text fill="#222222"  xml:space="preserve" font-size="11.5556" style="font-family:Monospace;" transform="translate(1077.78, 85.2281)" >* Repo copy of the pad netlist, the one LibreLane and cocotb use.</text>
-<text fill="#222222"  xml:space="preserve" font-size="11.5556" style="font-family:Monospace;" transform="translate(1077.78, 98.4824)" >* On SG13CMOS5L it equals the PDK sg13cmos5l_io.spi, and its</text>
-<text fill="#222222"  xml:space="preserve" font-size="11.5556" style="font-family:Monospace;" transform="translate(1077.78, 111.737)" >* subcircuit pin order matches the PDK Xschem pad symbols</text>
-<text fill="#222222"  xml:space="preserve" font-size="11.5556" style="font-family:Monospace;" transform="translate(1077.78, 124.991)" >* (vss vdd iovss iovdd ...).</text>
-<text fill="#222222"  xml:space="preserve" font-size="11.5556" style="font-family:Monospace;" transform="translate(1077.78, 138.245)" >.include ../../../ip/sg13cmos5l_io_custom/spice/sg13cmos5l_io.spi</text>
 <text fill="#222222"  xml:space="preserve" font-size="7.7037" transform="translate(451.852, 132.365)" >VIO</text>
 <text fill="#222222"  xml:space="preserve" font-size="7.7037" transform="translate(451.852, 150.884)" >{IOVDD}</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="7.7037" transform="translate(442.593, 201.81)" >GND</text>

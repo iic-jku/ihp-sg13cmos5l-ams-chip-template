@@ -317,8 +317,8 @@ def chip_top_runner():
         # Bondpad stub
         root_path / "ip/sg13cmos5l_ip__bondpad_70x70/final/vh/sg13cmos5l_ip__bondpad_70x70.vh",
 
-        # Custom IO pad models
-        root_path / "ip/sg13cmos5l_io_custom/verilog/sg13cmos5l_io.v",
+        # IO pad models (shipped with the IHP Open-PDK)
+        Path(pdk_root) / pdk / "libs.ref/sg13cmos5l_io/verilog/sg13cmos5l_io.v",
 
         # Logo IPs
         root_path / "ip/sg13cmos5l_ip__jku/final/vh/sg13cmos5l_ip__jku.vh",

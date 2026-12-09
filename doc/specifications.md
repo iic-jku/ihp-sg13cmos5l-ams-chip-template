@@ -37,7 +37,7 @@ Related documents:
 | STA corners         | nom_fast_1p32V_m40C · nom_fast_1p65V_m40C · nom_slow_1p08V_125C · nom_slow_1p35V_125C · nom_typ_1p20V_25C · nom_typ_1p50V_25C |
 | Default STA corner  | `nom_typ_1p50V_25C`                                                                                              |
 
-The six corner names are the same as on the SG13G2 sibling of this template, and they resolve to `sg13cmos5l_stdcell` Liberty files plus the IO Liberty files from [ip/sg13cmos5l_io_custom/lib/](../ip/sg13cmos5l_io_custom/lib/).
+The six corner names are the same as on the SG13G2 sibling of this template, and they resolve to `sg13cmos5l_stdcell` Liberty files plus the IO Liberty files of the PDK's `sg13cmos5l_io` library.
 
 
 ## Padframe layout (8 × 8 = 32 pads)
