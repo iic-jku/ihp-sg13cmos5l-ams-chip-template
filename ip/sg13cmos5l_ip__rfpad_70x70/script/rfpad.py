@@ -14,6 +14,7 @@ The output leaves the plate through a teardrop and runs on TopMetal1 through a c
 The script checks its own geometry and connectivity before it writes anything, because DRC and LVS both miss a pad shorted to a rail.
 
 Must be executed inside KLayout's batch mode (``klayout -zz``) because it relies on the KLayout PCell engine and the SG13_dev library.
+``PDK_ROOT`` and ``PDK`` must be set (``sak-pdk ihp-sg13cmos5l`` does it), the rail bands come from the PDK's IO LEF.
 
 Command-line arguments are passed with ``-rd key=value``, at least one of them is required:
     gds_output   Output path for the GDS file.
@@ -26,6 +27,7 @@ Example (single-line, copy-paste friendly):
 """
 # pylint: disable=import-error
 import math
+import os
 import pathlib
 import re
 import sys
@@ -51,8 +53,8 @@ def write_gds(layout, path):
 # ---------------------------------------------------------------------------
 
 RF_CELL = 'sg13cmos5l_ip__rfpad_70x70'
-# The rail bands the cell abuts are read from this LEF, never written down here.
-IO_LEF = pathlib.Path(__file__).resolve().parents[2] / 'sg13cmos5l_io_custom' / 'lef' / 'sg13cmos5l_io.lef'
+# The rail bands the cell abuts are read from the PDK's IO LEF, never written down here.
+IO_LEF = pathlib.Path(os.environ['PDK_ROOT']) / os.environ['PDK'] / 'libs.ref' / 'sg13cmos5l_io' / 'lef' / 'sg13cmos5l_io.lef'
 IO_CELL = 'sg13cmos5l_IOPadAnalog'
 RF_SITE = 'sg13cmos5l_ioSite'
 # Metal capacitance on the pad node plus both junctions at 0.6 V reverse, written into the Liberty for the resizer.
