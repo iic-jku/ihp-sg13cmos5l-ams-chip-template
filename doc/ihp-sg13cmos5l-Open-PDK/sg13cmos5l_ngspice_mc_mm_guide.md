@@ -334,10 +334,10 @@ The corner block of this template's chip-level testbench, [chip_top_tb_tran.sch]
 .lib cornerMOSlv.lib mos_tt
 .lib cornerMOShv.lib mos_tt
 .lib cornerRES.lib   res_typ
-.lib ../models/cornerDIO_custom.lib dio_tt
+.lib cornerDIO.lib   dio_tt
 ```
 
-Compared with the SG13G2 template it drops the `cornerHBT.lib hbt_typ` and `cornerCAP.lib cap_typ` lines, because neither family exists here in the SG13G2 sense. `cornerDIO_custom.lib` is a project-local deck in [testbenches/xschem/models/](../../testbenches/xschem/models/) that mirrors the PDK's `cornerDIO.lib` but swaps in convergence-tuned antenna diode models. It loads `sg13g2_esd.lib` unchanged from the PDK. For the same reason the inverter macro's CACE datasheet parameterises `corner_mos` and `corner_r` and has no capacitor corner.
+Compared with the SG13G2 template it drops the `cornerHBT.lib hbt_typ` and `cornerCAP.lib cap_typ` lines, because neither family exists here in the SG13G2 sense. For the same reason the inverter macro's CACE datasheet parameterises `corner_mos` and `corner_r` and has no capacitor corner.
 
 Random values are redrawn when the circuit is re-parsed. A typical ngspice control loop therefore reloads or resets between runs. The PDK ships working examples in `libs.tech/xschem/tests/`:
 

@@ -5649,7 +5649,7 @@ AKwI9QgBAAAAAAAAAAAAq0M9QgAAAAAAAAAAAMBaUI8QAAAAAAAAAAAAsEbUIwQAAAAAAAAAAACsiCiK
 <text fill="#222222"  xml:space="preserve" font-size="11.5556" style="font-family:Monospace;" transform="translate(1448.15, 211.154)" >.lib cornerMOSlv.lib mos_tt</text>
 <text fill="#222222"  xml:space="preserve" font-size="11.5556" style="font-family:Monospace;" transform="translate(1448.15, 224.408)" >.lib cornerMOShv.lib mos_tt</text>
 <text fill="#222222"  xml:space="preserve" font-size="11.5556" style="font-family:Monospace;" transform="translate(1448.15, 237.663)" >.lib cornerRES.lib res_typ</text>
-<text fill="#222222"  xml:space="preserve" font-size="11.5556" style="font-family:Monospace;" transform="translate(1448.15, 250.917)" >.lib ../models/cornerDIO_custom.lib dio_tt</text>
+<text fill="#222222"  xml:space="preserve" font-size="11.5556" style="font-family:Monospace;" transform="translate(1448.15, 250.917)" >.lib cornerDIO.lib dio_tt</text>
 <text fill="#222222"  xml:space="preserve" font-size="7.7037" transform="translate(303.704, 132.365)" >VDD</text>
 <text fill="#222222"  xml:space="preserve" font-size="7.7037" transform="translate(303.704, 150.884)" >{VDD}</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="7.7037" transform="translate(294.444, 201.81)" >GND</text>
