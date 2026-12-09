@@ -398,7 +398,7 @@ Solid arrows are direct `$(MAKE) <target>` calls within a single Makefile. Dashe
 At the top level, `make all` runs four steps in this order:
 
 1. `build-all` initialises the submodules and builds every component by calling its own `all` target: bondpad, RF pad, logos, digital macro, analog macro, and finally the chip assembly with `build-top` (LibreLane, copy-back of all artifacts, logo and fill insertion, final GDS render).
-2. `klayout-drc-regular` (the sign-off deck) and `gdscheck-drc-regular` run the DRC of the final `chip_top_logo_fill` GDS. A violation stops `make all` (see [Design Rule Check (DRC)](#design-rule-check-drc)). `magic-drc` is left out until IHP's IO pads and SRAM are clean in Magic.
+2. `klayout-drc-regular` (the sign-off deck) and `gdscheck-drc-regular` run the DRC of the final `chip_top_logo_fill` GDS. A violation stops `make all` (see [Design Rule Check (DRC)](#design-rule-check-drc)). `magic-drc` is left out until its findings on the chip are resolved.
 3. `sim-all` runs the top-level RTL and gate-level simulations on the netlists produced by this build.
 4. `bondplan` generates the bonding diagram, the bondwires, and the pin table.
 
@@ -845,7 +845,7 @@ make klayout-drc CELL=chip_top
 make klayout-drc CELL=chip_top DRC_LEVEL=regular
 ```
 
-**Magic DRC** runs Magic's full DRC on the layout (`sak-drc.sh -m`), hierarchically and without flattening any cell:
+**Magic DRC** runs Magic's full DRC on the layout (`sak-drc.sh -m -p`), hierarchically except for the cells whose names match the IO and SRAM lists of the PDK (`libs.tech/magic/read_*_gds.tcl`). Read hierarchically, those cells report false errors, so Magic flattens them, as LibreLane's `Magic.DRC` does with `MAGIC_GDS_FLATGLOB`:
 
 ```sh
 make magic-drc
@@ -876,10 +876,10 @@ make gdscheck-drc CELL=chip_top_logo_fill GDSCHECK_DECKS=metal1,via1
 ```
 
 > [!NOTE]
-> KLayout is the sign-off DRC. Magic and gdscheck give a second and a third opinion. The inverter and the IP cells pass all three at `macro`, but read hierarchically, Magic reports violations in IHP's own cells on the chip that the KLayout deck passes:
+> KLayout is the sign-off DRC. Magic and gdscheck give a second and a third opinion. The inverter and the IP cells pass all three at `macro`, but Magic reports violations in IHP's own cells on the chip that the KLayout deck passes:
 >
-> - "This layer can't abut or partially overlap between subcells" and `CntB.h1` in the IO pads.
-> - Overlap and `M2.d` errors in the SRAM macro, which flattening the SRAM's subcells removes ([IHP-Open-PDK#794](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/794)).
+> - `CntB.h1` in the IO pads, and "This layer can't abut or partially overlap between subcells" when they are read hierarchically, which `magic-drc` avoids by flattening the subcells the PDK lists ([iic-jku/IHP-Open-PDK#89](https://github.com/iic-jku/IHP-Open-PDK/pull/89)).
+> - `Cnt.c` in the SRAM macro ([IHP-Open-PDK#1024](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1024)), and overlap and `M2.d` errors when it is read hierarchically, which flattening the subcells the PDK lists removes ([IHP-Open-PDK#794](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/794)).
 >
 > A flow stops on a violation of any engine it calls, so the flows leave the Magic DRC out until the fixes are in the container: its lines are commented out in `magic-verify`, in the IP `all` and in `make all`, and `magic-drc` still runs it on its own. Upstream calls gdscheck experimental, so a clean gdscheck run is no sign-off on its own.
 
