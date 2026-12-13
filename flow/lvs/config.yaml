@@ -51,7 +51,7 @@ flatten:
     - sg13cmos5l_DCNDiode
     - sg13cmos5l_DCPDiode
     - sg13cmos5l_RCClampResistor
-    # sg13cmos5l_LevelDown places this cell as sg13g2_SecondaryProtection, a name the reference cannot pair.
+    # The chip GDS predates IHP-GmbH/IHP-Open-PDK#1408: its sg13cmos5l_LevelDown places this cell as sg13g2_SecondaryProtection, a name the reference cannot pair.
     - sg13cmos5l_SecondaryProtection
     # The iovdd of these pads is two pieces that only the chip top joins.
     - sg13cmos5l_IOPadAnalog
