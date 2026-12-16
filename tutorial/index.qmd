@@ -3306,13 +3306,13 @@ Repeat the hardening of @sec-digital on another library and measure what it chan
 ::: {.callout-tip}
 ## Bonus for advanced designers
 
-The clock tree of IHP LV uses `sg13cmos5l_buf_8` as root buffer, far more than eight flip-flops need. Set `CTS_ROOT_BUFFER` and `CTS_CLK_BUFFERS` to smaller cells in both libraries, for example `sg13cmos5l_buf_4` and `BUFX12`, and repeat the power comparison. Then measure the supply current at transistor level, the only way to get a dynamic power number for IHP HV: `make copy-final` and `make magic-pex EXT_MODE=2` write `netlist/pex/counter_top_magic_pex_2.spice`. Include it in an ngspice deck with the nominal supply, 6 fF on each output and a 50 MHz clock, and average `i(vdd)` over 16 counting cycles with `meas tran`. A run takes 15 to 45 minutes, so it is not part of the routine flow.
+The clock tree of IHP LV uses `sg13cmos5l_buf_16` as root buffer, far more than eight flip-flops need. Set `CTS_ROOT_BUFFER` and `CTS_CLK_BUFFERS` to smaller cells in both libraries, for example `sg13cmos5l_buf_4` and `BUFX12`, and repeat the power comparison. Then measure the supply current at transistor level, the only way to get a dynamic power number for IHP HV: `make copy-final` and `make magic-pex EXT_MODE=2` write `netlist/pex/counter_top_magic_pex_2.spice`. Include it in an ngspice deck with the nominal supply, 6 fF on each output and a 50 MHz clock, and average `i(vdd)` over 16 counting cycles with `meas tran`. A run takes 15 to 45 minutes, so it is not part of the routine flow.
 :::
 
 ::: {.callout-note collapse="true"}
 ## Reference results
 
-These are the results for the 200 µm × 100 µm die, `SYNTH_STRATEGY: DELAY 4` and the configurations of @sec-hardening-libraries in image tag `2026.10`, with the typical corner at 1.2 V for IHP LV and ETH LV and at 3.3 V for IHP HV.
+These are the results for the 200 µm × 100 µm die, `SYNTH_STRATEGY: DELAY 4` and the configurations of @sec-hardening-libraries in image tag `2026.10`, where the root buffer of IHP LV was still `sg13cmos5l_buf_8`, with the typical corner at 1.2 V for IHP LV and ETH LV and at 3.3 V for IHP HV.
 
 | | IHP LV | IHP HV | ETH LV |
 | ------------------ | ---------------------------- | ---------------------------- | -------------------------- |
