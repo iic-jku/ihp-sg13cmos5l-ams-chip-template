@@ -510,9 +510,9 @@ The report [`verification/sim_gl_power_cocotb.rpt`](https://github.com/iic-jku/i
 | Group | LibreLane `power.rpt` | `sim_gl_power_cocotb.rpt` |
 | --- | ---: | ---: |
 | `Clock`, the clock tree | 48.0 µW | 48.0 µW |
-| `Sequential`, the flip-flops | 34.4 µW | 42.4 µW |
-| `Combinational`, the logic | 4.6 µW | 16.4 µW |
-| Total | 86.9 µW | 106.8 µW |
+| `Sequential`, the flip-flops | 34.4 µW | 42.3 µW |
+| `Combinational`, the logic | 4.6 µW | 16.3 µW |
+| Total | 86.9 µW | 106.7 µW |
 
 : Power of `counter_top` at `nom_typ_1p50V_25C` and 50 MHz, without and with the activity of the gate-level simulation. {#tbl-counter-power}
 
@@ -2959,15 +2959,15 @@ The chip netlist, SPEF and SDC come from [`netlist/`](https://github.com/iic-jku
 
 | Part | Power | Share |
 | --- | ---: | ---: |
-| IO cells (`Pad`) | 6.23 mW | 64.2 % |
-| SRAM `sram_0` (`Macro`) | 3.10 mW | 31.9 % |
-| `counter1` and `counter2` | 89 and 92 µW | 1.9 % |
+| IO cells (`Pad`) | 6.24 mW | 63.9 % |
+| SRAM `sram_0` (`Macro`) | 3.10 mW | 31.7 % |
+| `counter1` and `counter2` | 111 and 114 µW | 2.3 % |
 | Rest of the core | 0.20 mW | 2.0 % |
-| Total | 9.71 mW | 100 % |
+| Total | 9.76 mW | 100 % |
 
 : Power of `chip_top` at `nom_typ_1p50V_25C` and 50 MHz from the gate-level simulation. {#tbl-chip-power}
 
-The two counters take 89 and 92 µW, less than the 107 µW of the macro alone under its own testbench. The rest of the core is mostly the leakage of the decap cells that fill the empty core, which the report counts under `Clock`. The IO cells take most of the power, above all the output pads of the counter bits. Each toggle of a pad costs far more energy than a toggle in the core, so the pads of bit 0 of the two counters take 1.47 mW each, since bit 0 toggles in almost every cycle, and each higher bit takes half as much as the bit below. The IO cells cost 34 times as much as the two counters.
+Each counter takes close to the 107 µW of the macro alone under its own testbench. The rest of the core is mostly the leakage of the decap cells that fill the empty core, which the report counts under `Clock`. The IO cells take most of the power, above all the output pads of the counter bits. Each toggle of a pad costs far more energy than a toggle in the core, so the pads of bit 0 of the two counters take 1.47 mW each, since bit 0 toggles in almost every cycle, and each higher bit takes half as much as the bit below. The IO cells cost 28 times as much as the two counters.
 
 The limits of @sec-gl-power hold here too. In addition, the inverters count with 0 W, each pad drives the 6 fF of `OUTPUT_CAP_LOAD` instead of a board, and the SRAM model belongs to another corner than the standard cells.
 
