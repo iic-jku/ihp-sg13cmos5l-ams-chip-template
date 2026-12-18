@@ -1,4 +1,4 @@
-+ analyze_power_grid -net VDD -voltage_file /tmp/re/c5_new/flow/librelane/runs/RUN_2026-12-13_21-51-19/55-openroad-irdropreport/net-VDD.csv
++ analyze_power_grid -net VDD -voltage_file /foss/designs/ihp-sg13cmos5l-ams-chip-template/flow/librelane/runs/RUN_2026-12-16_12-44-13/55-openroad-irdropreport/net-VDD.csv
 [INFO PSM-0040] All shapes on net VDD are connected.
 ########## IR report #################
 Net              : VDD
@@ -7,11 +7,11 @@ Total power      : 1.35e-03 W
 Supply voltage   : 1.50e+00 V
 Worstcase voltage: 1.50e+00 V
 Average voltage  : 1.50e+00 V
-Average IR drop  : 3.76e-04 V
-Worstcase IR drop: 5.28e-04 V
+Average IR drop  : 3.77e-04 V
+Worstcase IR drop: 5.29e-04 V
 Percentage drop  : 0.04 %
 ######################################
-+ analyze_power_grid -net VSS -voltage_file /tmp/re/c5_new/flow/librelane/runs/RUN_2026-12-13_21-51-19/55-openroad-irdropreport/net-VSS.csv
++ analyze_power_grid -net VSS -voltage_file /foss/designs/ihp-sg13cmos5l-ams-chip-template/flow/librelane/runs/RUN_2026-12-16_12-44-13/55-openroad-irdropreport/net-VSS.csv
 [INFO PSM-0040] All shapes on net VSS are connected.
 ########## IR report #################
 Net              : VSS
