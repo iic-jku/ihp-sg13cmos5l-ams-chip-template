@@ -1,4 +1,4 @@
-Via redundancy of counter_top in final/gds/counter_top.gds (PDK ihp-sg13cmos5l, 0.1 s)
+Via redundancy of counter_top in final/gds/counter_top.gds (PDK ihp-sg13cmos5l, 0.2 s)
 Black boxes: sg13cmos5l_*
 Nets checked: 83, cuts: 812, black-box instances: 1027
 Net-opening single cuts: 356 (0 with room for a second cut, 356 without)

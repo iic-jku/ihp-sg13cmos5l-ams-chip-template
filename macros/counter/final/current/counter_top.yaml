@@ -7,5 +7,5 @@ states:
   default:
     source: 'sim-gl-power-cocotb with sg13cmos5l_stdcell_fast_1p65V_m40C.lib.gz: OpenSTA total power over 1.65 V, VSS returns it'
     pins_ma:
-      VDD: 0.085697
-      VSS: -0.085697
+      VDD: 0.0855758
+      VSS: -0.0855758
