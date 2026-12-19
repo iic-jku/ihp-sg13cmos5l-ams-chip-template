@@ -76,7 +76,7 @@ Every target except `help` and `clean` needs the `ihp-sg13cmos5l` PDK. The conta
 | y (µm, 0 is the die edge) | Content |
 | --- | --- |
 | 0 to 70 | The `bondpad` PCell: octagon, 70 µm, `bottomMetal` `3`, with its Metal4 ring and TopVia1 redrawn to meet `Pad.gR`, over a solid Metal1 shield on `vss` with a 3 µm collar |
-| 70 to 250 | The rail bands of `sg13cmos5l_IOPadAnalog` shifted by 70 µm, read from the LEF in `ip/sg13cmos5l_io_custom`, the ESD pair, the supply clamp and the RF line |
+| 70 to 250 | The rail bands of `sg13cmos5l_IOPadAnalog` shifted by 70 µm, read from the PDK's IO LEF, the ESD pair, the supply clamp and the RF line |
 
 **Ports.** `vss`, `vdd`, `iovss`, `iovdd`, `pad` and `padbare`. `pad` is the plate and `padbare` the inner end of the same TopMetal1 conductor, with no series resistor between them. There is no `padres`. `padbare` is 1.64 µm wide on TopMetal1 at y 240 to 250. It is a LEF and Verilog alias, the schematic has no such node.
 
@@ -134,8 +134,8 @@ A chip instantiates it like `sg13cmos5l_IOPadAnalog`, with `.pad` and `.padbare`
 
 | Variable | Entry |
 | --- | --- |
-| `PAD_LEFS` | `final/lef/sg13cmos5l_ip__rfpad_70x70.lef`, next to the IO library's LEF |
-| `PAD_VERILOG_MODELS` | `final/vh/sg13cmos5l_ip__rfpad_70x70.vh`, next to the IO library's Verilog |
+| `PAD_LEFS` | `pdk_dir::libs.ref/sg13cmos5l_io/lef/sg13cmos5l_io.lef` and `final/lef/sg13cmos5l_ip__rfpad_70x70.lef`. The list replaces the PDK default, so it names the IO LEF too |
+| `PAD_VERILOG_MODELS` | `pdk_dir::libs.ref/sg13cmos5l_io/verilog/sg13cmos5l_io.v` and `final/vh/sg13cmos5l_ip__rfpad_70x70.vh`, for the same reason |
 | `EXTRA_GDS` | `final/gds/sg13cmos5l_ip__rfpad_70x70.gds` |
 | `LIB` | `final/lib/sg13cmos5l_ip__rfpad_70x70.lib`, in every corner. `EXTRA_LIBS` does not work, Yosys then replaces the Verilog blackbox and the power ports are gone |
 | `PAD_PLACE_IO_TERMINALS` | `sg13cmos5l_ip__rfpad_70x70/pad`. `place_bondpad` is what creates a pad's top-level terminal, and this cell gets no bondpad |
