@@ -1,0 +1,11 @@
+# Current view of inverter_top: the average current into each pin (mA) per state.
+# Written by sak-current-density.py view, do not edit, write it again instead.
+cell: inverter_top
+gds: ../../layout/inverter_top.gds
+gds_digest: 046dd6dfb95e69d46712fc500c891c875130757b45af604b9021f87200722a1d
+states:
+  default:
+    source: 'testbenches/xschem/inverter_top_tb_current.sch: operating point at mos_ff, 1.65 V and 105 C, inputs at VDD/2'
+    pins_ma:
+      VDD: 4.20949
+      VSS: -4.20949
