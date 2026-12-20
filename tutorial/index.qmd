@@ -3106,9 +3106,9 @@ Every change is printed and written into the header of the reference netlist, to
 *   469948b39f67905d46a06c8b125b82bf $PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_io/cdl/sg13cmos5l_io.cdl
 *   eae6cc25600e1a8204cb6f6aa412c1d5 $PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_sram/cdl/RM_IHPSG13_1P_1024x32_c2_bm_bist.cdl
 *   9f379207b7b930af9f37b29225f62c1c macros/inverter/netlist/schematic/inverter_top_klayout.cdl
-*   8d469c7c4234fbd004e3cc845e1e16d6 netlist/pnl/chip_top.pnl.v
-*   b5703e4bc397bf62548b55d2f3cb3a7e macros/counter/final/pnl/counter_top.pnl.v
-*   73f5cec2ea3140aeb472c0fac85c992f layout/chip_top_logo_fill.gds.gz
+*   1f73892ccacbf3969c191f1a4d9bf13b netlist/pnl/chip_top.pnl.v
+*   3104fac5e113986258c973b340c7db30 macros/counter/final/pnl/counter_top.pnl.v
+*   46fe969c6de6a8101e9f839a263fa402 layout/chip_top_logo_fill.gds.gz
 * Changes against the inputs:
 *   card edit: R0 in RM_IHPSG13_1024x32_c2_1P_BITKIT_CELL: w=2.6e-07 -> w=2e-07
 *   ...
@@ -3137,18 +3137,16 @@ The verdict of the PDK deck is not the verdict here: the deck fails the comparis
 
 ```text
 top-level LVS of chip_top_logo_fill, klayout: PASS
-verdict of sak-lvs.sh -k -J VSS,IOVSS -W: exit code 0
-circuit pairs: 88 Match
-port mismatches inside matched pairs: 341, all accepted by sak-lvs.sh
-devices in the reference, counted flat: 400823
+verdict of sak-lvs.sh -k -J VSS,IOVSS: exit code 0
+circuit pairs: 90 Match
+port mismatches inside matched pairs: 1, all accepted by sak-lvs.sh
+devices in the reference, counted flat: 400803
 ```
 
-`sak-lvs.sh` itself prints which port mismatches it accepted, here on the wrapper:
+`sak-lvs.sh` itself prints which port mismatches it accepted:
 
 ```text
-[INFO] KLayout: 29 accepted port mismatches, pad nets the wrapper names <instance>.<label>, with the label of the netlist.
-[INFO] KLayout: 312 accepted port mismatches, unnamed nets in the wrapper.
-[WARNING] KLayout: with -W the labels of unnamed nets are not compared, so a missing pad label passes. Run the design cell itself without -W to check the labels.
+[INFO] KLayout: 1 accepted port mismatches, nets joined by -J VSS,IOVSS.
 [INFO] KLayout LVS is OK, schematic/netlist and layout match!
 ```
 
@@ -3179,6 +3177,8 @@ One planted defect per kind of cell, with the KLayout result on `chip_top`:
 | `A_DIN<0>` and `A_ADDR<0>` of the SRAM swapped | PASS |
 
 The last line is no hole in the check. The chip ties every unused SRAM input with a tie cell of its own, so two tied inputs are interchangeable: the netlist with the swap is the same graph as the one without it. LVS compares connectivity, not names, and so cannot tell such pins apart. A planted defect only proves something if it swaps two nets that the chip treats differently.
+
+The pad labels are checked on the delivery GDS itself, with a defect planted in the labels of its top cell. Each of three fails both engines: `clk_PAD` and `rst_n_PAD` swapped, `VSS` and `IOVDD` swapped, and the `clk_PAD` label deleted. KLayout reports a port mismatch such as `'clk_PAD' vs. 'RST_N_PAD'`, Netgen ends with `Top level cell failed pin matching.`
 
 With Magic + Netgen (`lvs_top.py netlist --engine magic --plant ...`, then `sak-lvs.sh -m` with the options of `lvs_top.py sak-args --engine magic` on that file), the flip-flop swap fails too, the swapped pad labels fail pin matching, and the two SRAM swaps end as with KLayout: the `A_CLK` swap fails, the `A_DIN<0>` swap passes. The changed W is subtler: Netgen still ends with `Circuits match uniquely.` and reports the difference only as a property error, which is why `sak-lvs.sh` fails a run on property errors as well.
 
