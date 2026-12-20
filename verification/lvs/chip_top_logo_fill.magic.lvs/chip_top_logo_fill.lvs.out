@@ -1346,26 +1346,26 @@ VSS                                        |VSS
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes sg13cmos5l_dlygate4sd3_1 and sg13cmos5l_dlygate4sd3_1 are equivalent.
-Flattening unmatched subcell sg13cmos5l_IOPadAnalog in circuit chip_top (0)(4 instances)
-Flattening unmatched subcell sg13cmos5l_DCPDiode in circuit chip_top (0)(4 instances)
-Flattening unmatched subcell sg13cmos5l_Clamp_P20N0D in circuit chip_top (0)(4 instances)
-Flattening unmatched subcell sg13cmos5l_DCNDiode in circuit chip_top (0)(4 instances)
-Flattening unmatched subcell sg13cmos5l_Clamp_N20N0D in circuit chip_top (0)(4 instances)
-Flattening unmatched subcell sg13cmos5l_IOPadOut30mA in circuit chip_top (0)(17 instances)
-Flattening unmatched subcell sg13cmos5l_Clamp_N15N15D in circuit chip_top (0)(17 instances)
-Flattening unmatched subcell sg13cmos5l_DCPDiode in circuit chip_top (0)(17 instances)
-Flattening unmatched subcell sg13cmos5l_Clamp_P15N15D in circuit chip_top (0)(17 instances)
-Flattening unmatched subcell sg13cmos5l_DCNDiode in circuit chip_top (0)(17 instances)
-Flattening unmatched subcell sg13cmos5l_IOPadInOut30mA in circuit chip_top (0)(4 instances)
-Flattening unmatched subcell sg13cmos5l_Clamp_N15N15D in circuit chip_top (0)(4 instances)
-Flattening unmatched subcell sg13cmos5l_DCPDiode in circuit chip_top (0)(4 instances)
-Flattening unmatched subcell sg13cmos5l_Clamp_P15N15D in circuit chip_top (0)(4 instances)
-Flattening unmatched subcell sg13cmos5l_DCNDiode in circuit chip_top (0)(4 instances)
+Flattening unmatched subcell sg13cmos5l_IOPadAnalog in circuit chip_top_logo_fill (0)(4 instances)
+Flattening unmatched subcell sg13cmos5l_DCPDiode in circuit chip_top_logo_fill (0)(4 instances)
+Flattening unmatched subcell sg13cmos5l_Clamp_P20N0D in circuit chip_top_logo_fill (0)(4 instances)
+Flattening unmatched subcell sg13cmos5l_DCNDiode in circuit chip_top_logo_fill (0)(4 instances)
+Flattening unmatched subcell sg13cmos5l_Clamp_N20N0D in circuit chip_top_logo_fill (0)(4 instances)
+Flattening unmatched subcell sg13cmos5l_IOPadOut30mA in circuit chip_top_logo_fill (0)(17 instances)
+Flattening unmatched subcell sg13cmos5l_Clamp_N15N15D in circuit chip_top_logo_fill (0)(17 instances)
+Flattening unmatched subcell sg13cmos5l_DCPDiode in circuit chip_top_logo_fill (0)(17 instances)
+Flattening unmatched subcell sg13cmos5l_Clamp_P15N15D in circuit chip_top_logo_fill (0)(17 instances)
+Flattening unmatched subcell sg13cmos5l_DCNDiode in circuit chip_top_logo_fill (0)(17 instances)
+Flattening unmatched subcell sg13cmos5l_IOPadInOut30mA in circuit chip_top_logo_fill (0)(4 instances)
+Flattening unmatched subcell sg13cmos5l_Clamp_N15N15D in circuit chip_top_logo_fill (0)(4 instances)
+Flattening unmatched subcell sg13cmos5l_DCPDiode in circuit chip_top_logo_fill (0)(4 instances)
+Flattening unmatched subcell sg13cmos5l_Clamp_P15N15D in circuit chip_top_logo_fill (0)(4 instances)
+Flattening unmatched subcell sg13cmos5l_DCNDiode in circuit chip_top_logo_fill (0)(4 instances)
 
-Class chip_top (0):  Merged 42473 parallel devices.
-Class chip_top (1):  Merged 41363 parallel devices.
+Class chip_top_logo_fill (0):  Merged 42473 parallel devices.
+Class chip_top_logo_fill (1):  Merged 41363 parallel devices.
 Subcircuit summary:
-Circuit 1: chip_top                        |Circuit 2: chip_top                        
+Circuit 1: chip_top_logo_fill              |Circuit 2: chip_top_logo_fill              
 -------------------------------------------|-------------------------------------------
 sg13cmos5l_decap_8 (40803->1)              |sg13cmos5l_decap_8 (40803->1)              
 sg13cmos5l_decap_4 (487->1)                |sg13cmos5l_decap_4 (487->1)                
@@ -1401,7 +1401,7 @@ Number of nets: 344                        |Number of nets: 344
 Netlists match uniquely.
 
 Subcircuit pins:
-Circuit 1: chip_top                        |Circuit 2: chip_top                        
+Circuit 1: chip_top_logo_fill              |Circuit 2: chip_top_logo_fill              
 -------------------------------------------|-------------------------------------------
 output_PAD[10]                             |output_PAD[10]                             
 output_PAD[11]                             |output_PAD[11]                             
@@ -1423,9 +1423,9 @@ output_PAD[9]                              |output_PAD[9]
 analog_PAD[0]                              |analog_PAD[0]                              
 analog_PAD[1]                              |analog_PAD[1]                              
 bidir_PAD[3]                               |bidir_PAD[3]                               
-bidir_PAD[2]                               |bidir_PAD[2]                               
 bidir_PAD[0]                               |bidir_PAD[0]                               
 bidir_PAD[1]                               |bidir_PAD[1]                               
+bidir_PAD[2]                               |bidir_PAD[2]                               
 IOVDD                                      |IOVDD                                      
 analog_PAD[2]                              |analog_PAD[2]                              
 analog_PAD[3]                              |analog_PAD[3]                              
@@ -1434,23 +1434,6 @@ input_PAD                                  |input_PAD
 rst_n_PAD                                  |rst_n_PAD                                  
 VDD                                        |VDD                                        
 VSS                                        |VSS                                        
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Device classes chip_top and chip_top are equivalent.
-
-Subcircuit summary:
-Circuit 1: chip_top_logo_fill              |Circuit 2: chip_top_logo_fill              
--------------------------------------------|-------------------------------------------
-chip_top (1)                               |chip_top (1)                               
-Number of devices: 1                       |Number of devices: 1                       
-Number of nets: 31                         |Number of nets: 31                         
----------------------------------------------------------------------------------------
-Netlists match uniquely.
-
-Subcircuit pins:
-Circuit 1: chip_top_logo_fill              |Circuit 2: chip_top_logo_fill              
--------------------------------------------|-------------------------------------------
-(no pins)                                  |(no pins)                                  
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes chip_top_logo_fill and chip_top_logo_fill are equivalent.
