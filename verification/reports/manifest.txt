@@ -1,0 +1,5 @@
+image: 2026.12
+pdk: ihp-sg13cmos5l 141fa84d3efdc1e6e65236e1896f7f1b0ed2bc02
+librelane: 3.1.0.dev8
+git: b7165d33da8d9a7247cdbb6d5a81ad49569ab5f7
+sources: committed
