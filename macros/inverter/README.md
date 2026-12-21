@@ -312,6 +312,7 @@ Results are saved to:
 > A `Ctrl`-click on its `SimulatePARALLEL` launcher runs `ngspice_parallel_sweep.py` from the same folder, which simulates every combination of the parameters swept in the `SWEEP_SETTINGS` code block on `nr_workers` parallel ngspice processes, writes the results to `simulations/results/` and plots them with Matplotlib.
 > The script reads the netlist from `./simulations/` and the PDK folder is read-only, so copy the testbench into `testbenches/xschem/` and start Xschem there. In the copy, replace `$\{PDK\}` in the launcher's script path with `ihp-sg13g2`, since only the `ihp-sg13g2` PDK has the script. Set `nr_workers` to the number of CPU cores of your machine, the example sets 50.
 > The sweep runs only from the GUI, no Makefile target calls it.
+> To size a circuit across corners, the container ships [PyOPUS](https://codeberg.org/arpadbuermen/PyOPUS) with an `ihp-sg13g2` example, a Miller OTA simulated with VACASK, in `$TOOLS/pyopus/demo/design/miller-vacask-ihp/`. The LV MOS models of `ihp-sg13cmos5l` are those of `ihp-sg13g2`, so it runs here once its `miller.inc` includes `sg13cmos5l_vacask_common.lib` in place of `sg13g2_vacask_common.lib`. Copy that folder with `cp -r` to a folder of its own, make that change and run `mpirun -n 4 python3 02-nominal-design.py` there, which sizes the OTA in the typical corner in minutes, or `03-corner-based-design.py`, which sizes it in 17 corners in about an hour.
 
 
 ### Simulate All
