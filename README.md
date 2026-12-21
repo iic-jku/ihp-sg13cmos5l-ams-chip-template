@@ -295,6 +295,8 @@ Measurements of the fabricated chip go into [measurements/](measurements/), one 
 │     ├─ irdrop.rpt
 │     ├─ lvs.netgen.rpt
 │     ├─ manufacturability.rpt
+│     ├─ metrics.csv
+│     ├─ metrics.json
 │     ├─ sim_gl_power_cocotb.rpt
 │     ├─ stapostpnr_*.rpt
 │     ├─ stat.rpt
@@ -637,7 +639,7 @@ These commands are also available for the digital macros.
 
 ### Copy Important Reports
 
-To copy the Yosys synthesis checks, antenna reports, post-PnR timing summary, per-corner power reports, IR-drop report, LVS report, and manufacturability report from the latest LibreLane run into `verification/reports/`, run:
+To copy the Yosys synthesis checks, antenna reports, post-PnR timing summary, per-corner power reports, IR-drop report, LVS report, manufacturability report, and the metrics of the run (`metrics.json` and `metrics.csv`, every count, slack and area the flow measured) from the latest LibreLane run into `verification/reports/`, run:
 
 ```sh
 make copy-reports
