@@ -149,6 +149,9 @@
 │  ├─ drc.klayout.json
 │  ├─ lvs.netgen.rpt
 │  ├─ manufacturability.rpt
+│  ├─ metrics.csv
+│  ├─ metrics.json
+│  ├─ run_summary.txt
 │  ├─ sim_gl_power_cocotb.rpt
 │  ├─ stat.rpt
 │  ├─ yosys_post_dff.rpt
@@ -182,7 +185,7 @@ $ make librelane
 Makefile:23: *** PDK is "ihp-sg13g2", but this macro needs "ihp-sg13cmos5l". Run `sak-pdk ihp-sg13cmos5l` in this shell and retry, or pass REQUIRED_PDK= to skip this check.  Stop.
 ```
 
-The check is a parse-time conditional at the top of the Makefile, not a prerequisite of each target, so it costs nothing and cannot be forgotten when a target is added. `help` and `clean` are exempt, so the usage text and the cleanup still work under any PDK. `open` is not exempt: it launches Xschem, KLayout and Magic, which all read the selected PDK.
+The check is a parse-time conditional at the top of the Makefile, not a prerequisite of each target, so it costs nothing and cannot be forgotten when a target is added. `help` and `clean` are exempt, so the usage text and the cleanup still work under any PDK, and so is `run-summary`, which reads only the LibreLane run. `open` is not exempt: it launches Xschem, KLayout and Magic, which all read the selected PDK.
 
 Switch the PDK with `sak-pdk ihp-sg13cmos5l`, which also sets `PDKPATH`, `KLAYOUT_PATH`, `SPICE_USERINIT_DIR` and `STD_CELL_LIBRARY`. To run a single target against another PDK anyway, pass an empty `REQUIRED_PDK`:
 
@@ -341,6 +344,8 @@ Every delay in the SDF file is a `min:typ:max` triple, and `SDF_TRIPLE` selects 
 
 A clean log does not prove that the delays arrived. Open the waveform `testbenches/cocotb/sim_build/counter_top_sdf.fst` with `gtkwave` or `surfer` (`make sim-view-cocotb` opens `counter_top.fst`) and check one path: the time from an edge of `clock_i` to the pin `CLK` of a flip-flop equals the sum of the `IOPATH` and `INTERCONNECT` delays along its clock path in the SDF file, each rounded to the 10 ps of the cell models (`` `timescale 1ns/10ps ``).
 
+`make sim-gl-sdf-cocotb-overclock` checks without a waveform that the cell delays arrived. It does not see the wire delays of `-ginterconnect`: the cell delays alone fail the timed run at that period, so it also passes without them. At a clock period of `OVERCLOCK_PERIOD_NS` (0.5 ns), far below the delays of the netlist, the netlist without delays has to pass the testbench and the timed simulation has to fail it, with a failed test in `sim_build/results.xml`. A timed run whose SDF file was not annotated passes at any period, so the target fails on it. The timed simulation of `counter_top` passes at 2 ns and fails from 1 ns on at the typical corner, and at 0.5 ns at the typical, fast and slow corners. `sim-all` runs it before `sim-gl-sdf-cocotb`, so the waveform `counter_top_sdf.fst` it leaves behind is the one of the regular timed run.
+
 In the netlist the clock tree delays the clock at every flip-flop, and an output follows the clock edge only after its clock-to-output delay. An input that changes at the rising edge of `clock_i` can reach a flip-flop before its clock does and be captured one cycle early, and an output sampled shortly after the edge can still show its old value, which the RTL never shows. The testbench therefore changes the inputs and samples the outputs at the falling edge.
 
 #### Gate-Level Power Estimation
@@ -369,7 +374,7 @@ make sim-rtl-xschem TB_RTL=<tb>     # run another testbench (default: <CELL>_tb_
 make build-rtl-xschem [SIM=...]     # only compile the RTL and write its d_cosim model
 ```
 
-The target runs `build-rtl-xschem`, netlists the testbench and runs `ngspice -b` on it, like `sim-gl-xschem`. `build-rtl-xschem` compiles the RTL (`MODULES_SIM`, or `constants.sv` and the cell for another `CELL`) into `testbenches/xschem/simulations/` and writes the matching model to `simulations/<CELL>_rtl.model`, `.model <CELL>_rtl d_cosim simulation="ivlng" sim_args=["<CELL>.vvp"]` for Icarus Verilog or `.model <CELL>_rtl d_cosim simulation="./<CELL>.so"` for Verilator. The RTL has no `` `timescale ``, and without one Icarus Verilog counts in seconds, so the Icarus build passes `+timescale+1ns/1ps` in the command file `simulations/timescale.f`. The Verilator build runs `ngspice -- vlnggen` (the `--` ends the options of ngspice) and renames the library to `<CELL>.so`, since `vlnggen` names it after the first source ending in `.v`, or `.so` without one. Both simulators give the same results on this testbench. Icarus Verilog stays the default, because in a reduced test deck ngspice 47 dropped one output change of a Verilator counter.
+The target runs `build-rtl-xschem`, netlists the testbench and runs `ngspice -b` on it, like `sim-gl-xschem`. `build-rtl-xschem` compiles the RTL (`MODULES_SIM`, or `constants.sv` and the cell for another `CELL`) into `testbenches/xschem/simulations/` and writes the matching model to `simulations/<CELL>_rtl.model`, `.model <CELL>_rtl d_cosim simulation="ivlng" sim_args=["<CELL>.vvp"]` for Icarus Verilog or `.model <CELL>_rtl d_cosim simulation="./<CELL>.so"` for Verilator. It runs `symbol-check-rtl` first, which compiles the RTL with Icarus Verilog for the port check, also with `SIM=verilator`. The RTL has no `` `timescale ``, and without one Icarus Verilog counts in seconds, so the Icarus build passes `+timescale+1ns/1ps` in the command file `simulations/timescale.f`. The Verilator build runs `ngspice -- vlnggen` (the `--` ends the options of ngspice) and renames the library to `<CELL>.so`, since `vlnggen` names it after the first source ending in `.v`, or `.so` without one. Both simulators give the same results on this testbench. Icarus Verilog stays the default, because in a reduced test deck ngspice 47 dropped one output change of a Verilator counter.
 
 The DUT is the symbol `schematic/xschem/counter_top_rtl.sym`. Its `format` writes the instance as `A1 [ <inputs> ] [ <outputs> ] counter_top_rtl`, with the ports in the order of the module header and each vector MSB first, so the pin is `counter_value_o[7..0]` and the testbench bus `b[7..0]`. Ngspice only warns about a pin count that does not match the port and runs on, so `build-rtl-xschem` starts with `symbol-check-rtl` and stops when the symbol does not match the RTL, see [RTL Symbol](#rtl-symbol). Its `device_model` is `.include counter_top_rtl.model`, so the last build decides the simulator. The `d_cosim` ports are digital, so Ngspice inserts an `adc_bridge` or `dac_bridge` wherever one meets an analog net. The two `pre_set` lines at the top of the testbench's `.control` block set their models: one input threshold at 0.75 V, because a bridge sends `X` between `in_low` and `in_high` and Icarus Verilog counts 0 to `X` and `X` to 1 as two rising clock edges, and outputs from 0 to 1.5 V.
 
@@ -431,9 +436,10 @@ This executes the following targets in order:
 2. `sim-rtl-cocotb` (default: `counter_top`)
 3. `sim-rtl-xschem` (default: `counter_top`)
 4. `sim-gl-cocotb` (default: `counter_top`)
-5. `sim-gl-sdf-cocotb` (default: `counter_top`)
-6. `sim-gl-power-cocotb` (`counter_top`)
-7. `sim-gl-xschem` (default: `counter_top`)
+5. `sim-gl-sdf-cocotb-overclock` (default: `counter_top`)
+6. `sim-gl-sdf-cocotb` (default: `counter_top`)
+7. `sim-gl-power-cocotb` (`counter_top`)
+8. `sim-gl-xschem` (default: `counter_top`)
 
 > [!NOTE]
 > The `sim-view-verilog` and `sim-view-cocotb` targets are intentionally **not** called by `sim-all`.
@@ -454,8 +460,9 @@ Additional targets are available for different DRC configurations:
 - `make librelane-nodrc` – run LibreLane without DRC checks
 - `make librelane-magicdrc` – run LibreLane with only Magic DRC checks
 - `make librelane-klayoutdrc` – run LibreLane with only KLayout DRC checks
+- `make librelane-synth` – run LibreLane up to synthesis and its checks (Verilator lint, Yosys, unmapped cells), which takes seconds and finds RTL that does not synthesize before a full run
 
-After the LibreLane flow completes successfully, the generated views are saved under `flow/final/`. `flow/final/` is included in `.gitignore`.
+After the LibreLane flow completes successfully, the generated views are saved under `flow/final/`. `flow/final/` is included in `.gitignore`. `librelane-synth` saves none, so run the full flow again before the copy targets: `copy-reports` reads the last run and fails on a synthesis-only one after it has deleted `verification/`, and `copy-final` and `copy-netlist` would copy the views of an older run from `flow/final/`.
 
 To harden the macro on another standard cell library, see [Standard Cell Libraries](#standard-cell-libraries).
 
@@ -477,13 +484,24 @@ make librelane-klayout
 
 ### Copy Important Reports
 
-To copy the Yosys synthesis checks, antenna reports, post-PnR timing summary, per-corner power reports, IR-drop report, Magic/KLayout DRC results, LVS report, and manufacturability report from the latest run into `verification/`, run:
+To copy the Yosys synthesis checks, antenna reports, post-PnR timing summary, per-corner power reports, IR-drop report, Magic/KLayout DRC results, LVS report, manufacturability report, and the metrics of the run (`metrics.json` and `metrics.csv`, every count, slack and area the flow measured) from the latest run into `verification/`, run:
 
 ```sh
 make copy-reports
 ```
 
 This only works if at least one LibreLane run exists in `flow/librelane/runs/` and the latest run completed without errors.
+
+
+### Summarize the Run
+
+To summarize the latest LibreLane run with `sak-run-summary.py` in `verification/run_summary.txt` (setup and hold slack per corner, the DRC, LVS, antenna and routing counts, the area, the slowest steps and the final views), run:
+
+```sh
+make run-summary
+```
+
+It fails on a non-zero count, on a setup or hold violation and on a run that wrote no final metrics. A `-` instead of a count means that the run skipped that check (`librelane-magicdrc` skips the KLayout DRC), so a run that LibreLane's `--to` stopped early can pass. `make build-top` runs it last, on the complete run it has just made, so the outputs of a failing run are copied before it stops. `make copy-reports` deletes `verification/` first, so run `run-summary` after it. `--max 0` lists every step, so the slowest steps are those of the whole run and not of its first 20.
 
 
 ### Copy the Final Folders
@@ -562,7 +580,7 @@ make -C fpga BOARD=ulx3s all            # the whole flow on another board
 
 ### Build Top
 
-To build the macro with LibreLane, copy its reports, copy final folders, copy netlists, generate the XSPICE model, copy the render, and render the final GDS, run:
+To build the macro with LibreLane, copy its reports, copy final folders, copy netlists, generate the XSPICE model, copy the render, render the final GDS, and summarize the run, run:
 
 ```sh
 make build-top

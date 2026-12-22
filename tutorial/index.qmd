@@ -232,16 +232,16 @@ Each macro under [`macros/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-
 
 The colour scheme groups targets by the final deliverable they produce, so beginners can follow one colour from `make all` to the generated outputs:
 
-- **Orange (top chip / main)**: This branch includes `make all` and all targets that contribute to the top-level chip GDS. In the `build-top` chain of the [top-level Makefile](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/Makefile), these are `librelane-nodrc` (with the logo and fill steps), `copy-*`, and `render-gds`.
+- **Orange (top chip / main)**: This branch includes `make all` and all targets that contribute to the top-level chip GDS. In the `build-top` chain of the [top-level Makefile](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/Makefile), these are `librelane-nodrc` (with the logo and fill steps), `copy-*`, `manifest`, `render-gds` and `run-summary`.
 - **Yellow (bondpad IP)**: This branch includes `build-bondpad` and all targets inside [`ip/sg13cmos5l_ip__bondpad_70x70/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/ip/sg13cmos5l_ip__bondpad_70x70/).
 - **Teal (RF pad IP)**: This branch includes `build-rfpad` and all targets inside [`ip/sg13cmos5l_ip__rfpad_70x70/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/ip/sg13cmos5l_ip__rfpad_70x70/).
 - **Purple (logos IP)**: This branch includes `build-logos` and the three sub-Makefiles under [`ip/sg13cmos5l_ip__jku/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/ip/sg13cmos5l_ip__jku/), [`ip/sg13cmos5l_ip__jku_names/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/ip/sg13cmos5l_ip__jku_names/) and [`ip/sg13cmos5l_ip__template_name/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/ip/sg13cmos5l_ip__template_name/).
 - **Blue (digital macro)**: This branch includes `build-counter` and the [`macros/counter/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/counter/) Makefile.
 - **Green (analog macro)**: This branch includes `build-inverter` and the [`macros/inverter/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/inverter/) Makefile.
 - **Red (packaging)**: This branch includes `bondplan` and the automated bondplan flow in [`packaging/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/packaging/) (see @sec-packaging).
-- **Grey (simulation and verification)**: This branch includes intermediate targets that feed the coloured deliverables (`sim-all`, `build-all`, `build-macros`, `init-submodules`, `sim-*-cocotb`).
+- **Grey (simulation and verification)**: This branch includes the intermediate targets that feed the coloured deliverables (`build-all`, `build-macros`, `init-submodules`) and the steps of `make all` that check or simulate the chip (`lint-verilog`, `lec`, `check-macro-xor`, the DRC, via redundancy, current density and LVS targets, and `sim-all` with its `sim-*` targets).
 
-Solid arrows represent direct `$(MAKE) <target>` calls within a single Makefile. Dashed arrows represent calls that descend into a subdirectory: recursive `$(MAKE) -C <dir> all` calls into a sub-Makefile (one per coloured deliverable), or the Python bondplan flow in `packaging/`. The numbers on the second level indicate the execution order of `make all` (build, verify, simulate, package), and the vertical order inside the coloured boxes reflects the execution order of each sub-Makefile's `all` target.
+Solid arrows represent direct `$(MAKE) <target>` calls within a single Makefile. Dashed arrows represent calls that descend into a subdirectory: recursive `$(MAKE) -C <dir> all` calls into a sub-Makefile (one per macro or IP folder), or the Python bondplan flow in `packaging/`. The numbers indicate the execution order of `make all` (build, lint, verify, simulate, package): `sim-all` and `build-all`, which call further targets, sit under `make all`, the other steps form the column on the right. The vertical order inside the coloured boxes reflects the execution order of each sub-Makefile's `all` target.
 
 ![Overview of the Makefile targets that `make all` resolves to. Every coloured branch corresponds to one deliverable (top chip, bondpad, RF pad, logos, digital macro, analog macro, packaging). The grey targets connect `make all` to those branches.](fig/targets_overview/targets_overview.svg){#fig-targets-overview}
 
@@ -254,17 +254,23 @@ The [top-level Makefile](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-temp
 | `make help`         | Print the help banner and list every target with its description.                                     |
 | `make open`         | Open the design files of this folder in the `sak-open.py` file browser (needs the VNC/X11 desktop).    |
 | `make init-submodules` | Initialise and update git submodules (for example the ArtistIC logo flow).                         |
+| `make lint-verilog` | Lint the chip RTL with Verilator against the IO cells, the SRAM model and the macro stubs. |
 | `make sim-rtl-cocotb` / `sim-gl-cocotb` | Run the RTL / gate-level (GL) cocotb testbench for the top-level.                       |
 | `make sim-gl-power-cocotb` | Estimate the power of the chip with OpenSTA from the switching activity of the GL cocotb simulation. |
 | `make sim-gl-xschem` | Run the gate-level Xschem testbench in batch mode (`TB` defaults to `<CELL>_tb_tran`). Part of `sim-all`, but it may take a long time depending on the hardware used. |
 | `make sim-view-cocotb` | Open the latest cocotb waveform in GTKWave (or Surfer with `WAVEFORM_VIEWER=surfer`).              |
 | `make librelane` / `librelane-nodrc` | Run the LibreLane flow for the top-level (with / without DRC steps).                  |
+| `make librelane-synth` | Run LibreLane up to synthesis and its checks, a quick check of the RTL before a full run. |
 | `make copy-reports` / `copy-gds` / `copy-netlist` / `copy-render` | Copy the latest LibreLane artifacts back into the source tree. |
+| `make manifest` | Record the image tag, the PDK commit, the LibreLane version and the git commit of the chip run in `verification/reports/manifest.txt`. |
+| `make run-summary` | Summarize the last LibreLane run in `verification/reports/run_summary.txt`, and fail on a check or timing violation. Last step of `build-top`. |
 | `make build-bondpad` / `build-rfpad` / `build-logos` | Build the bondpad, the RF pad and the logos under `ip/`.         |
 | `make build-counter` / `build-inverter` / `build-macros` | Build the digital and analog macros individually or together. |
 | `make build-top`    | Run LibreLane on the top-level with logos and fill structures, copy back all artifacts, and render the final GDS. |
 | `make build-all`    | Init submodules, build bondpad, build RF pad, build logos, build macros, and build top-level.             |
 | `make klayout-verify` / `magic-verify` | Run DRC, LVS, and PEX with KLayout, or LVS and PEX with Magic, for a given cell.   |
+| `make lec` | Prove the chip netlist equivalent to the RTL with EQY, the macros, the SRAM and the IO cells as black boxes. |
+| `make check-macro-xor` | XOR each macro and IP block in the chip GDS against the GDS it comes from. |
 | `make klayout-lvs` / `magic-lvs` (`CELL=chip_top_logo_fill`) | Run the top-level LVS of the chip GDS against the transistor-level reference netlist that `scripts/lvs_top.py` builds (see @sec-top-lvs). |
 | `make gdscheck-drc` (`DRC_LEVEL=<precheck|macro|regular>`, `GDSCHECK_SUITE=<suite>` or `GDSCHECK_DECKS=<decks>`) | Run the standalone gdscheck DRC for a given cell. |
 | `make check-via-redundancy` | Report the single cuts whose failure opens a net in the chip's wiring (see @sec-top-reliability).  |
@@ -288,10 +294,12 @@ The [counter Makefile](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-templa
 | `make sim-rtl-verilog`                            | Run the testbench with Icarus Verilog (`<CELL>_tb.sv`, falling back to `<CELL>_tb.v`). |
 | `make sim-rtl-cocotb` / `sim-gl-cocotb`           | Run the cocotb RTL / gate-level simulation.                                 |
 | `make sim-gl-sdf-cocotb`                          | Run the cocotb gate-level simulation with the SDF delays of the layout.     |
+| `make sim-gl-sdf-cocotb-overclock`                | Check that the timed simulation gets the cell delays: at 0.5 ns it has to fail where the netlist without delays passes. |
 | `make sim-gl-power-cocotb`                        | Estimate the power of the final netlist with OpenSTA from the switching activity of the gate-level simulation. |
 | `make build-rtl-xschem` / `sim-rtl-xschem`        | Compile the RTL with Icarus Verilog or Verilator (`SIM`), and run the Xschem testbench with the RTL inside ngspice (batch mode, no LibreLane run needed). `TB_RTL` defaults to `<CELL>_tb_tran_rtl`. |
 | `make sim-view-verilog` / `sim-view-cocotb`       | Open the latest waveform in GTKWave or Surfer.                              |
 | `make librelane` (and `-nodrc`, `-magicdrc`, …)   | Run the LibreLane flow for the counter macro.                               |
+| `make librelane-synth`                            | Run LibreLane up to synthesis and its checks, a quick check of the RTL.     |
 | `make symbol-gl` (`FORCE=1`)                      | Scaffold the Xschem symbol `<CELL>.sym` from the ports of `netlist/pnl/<CELL>.pnl.v`. For a new macro, refuses to overwrite an existing symbol. |
 | `make symbol-check-gl`                            | Check that `<CELL>.sym` still describes those ports. Runs automatically before every XSPICE conversion. |
 | `make symbol-rtl` (`FORCE=1`) / `symbol-check-rtl` | The same for `<CELL>_rtl.sym`, from the ports of the RTL. The check runs automatically in `make build-rtl-xschem`. |
@@ -299,6 +307,7 @@ The [counter Makefile](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-templa
 | `make sim-gl-xschem` / `sim-view-xschem`          | Run the mixed-signal XSPICE simulation in Xschem (batch mode) and plot the results. `TB` defaults to `<CELL>_tb_tran` and `SCRIPT` to `plot_<CELL>`. |
 | `make build-fpga`                                 | Run the full FPGA flow: lint, synthesis, P&R, and bitstream generation. The board is selected with `BOARD=` and defaults to the pico-ice. |
 | `make build-top`                                  | Run LibreLane, copy reports, netlists, and final views, generate the XSPICE model, and render the final GDS. |
+| `make run-summary`                                | Summarize the last LibreLane run in `verification/run_summary.txt`, and fail on a check or timing violation. Last step of `build-top`. |
 | `make lec` / `lec-mutant`                         | Prove the final netlist equivalent to the RTL with EQY (`LEC_NETLIST` selects another netlist), and check that the proof can fail. |
 | `make symbol-pex`                                 | Build the Xschem PEX symbol `<CELL>_pex.sym` from `<CELL>.sym`. Runs automatically before every extraction. |
 | `make klayout-pex` / `magic-pex` (`EXT_MODE=<1|2|3>`) | Extract the parasitics of the hardened macro from `final/gds/` into `netlist/pex/`. |
@@ -378,7 +387,7 @@ The counter design files are located in [`macros/counter/`](https://github.com/i
 | [`netlist/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/counter/netlist/)     | `nl/`, `pnl/`, `spice/` and `xspice/` netlists (see [LibreLane cheatsheet](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/doc/librelane/librelane_cheatsheet.md#3-netlists--circuit-views) for more details). |
 | [`schematic/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/counter/schematic/) | Xschem symbol of the macro for use in mixed-signal Xschem testbenches.                                       |
 | [`scripts/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/counter/scripts/)     | Helper scripts (XSPICE conversion, plotting, layout rendering).                        |
-| [`verification/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/counter/verification/) | Yosys, antenna, STA, IR-drop, DRC, LVS, and manufacturability reports.            |
+| [`verification/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/counter/verification/) | Yosys, antenna, STA, IR-drop, DRC, LVS, and manufacturability reports, and the metrics of the run. |
 | [`render/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/counter/render/)       | Macro renders for documentation.                                                       |
 
 ::: {.callout-tip}
@@ -1001,7 +1010,7 @@ The full lint, build, verification, and simulation chain is run with the followi
 make all
 ```
 
-This calls `lint-verilog-all`, `build-fpga`, `build-top`, `lec`, `lec-mutant`, `magic-pex`, and `sim-all` in sequence. The simulations run after the build, so the gate-level simulations run on the netlists, the XSPICE model and the extracted netlist produced by this build. `klayout-pex` is commented out in the recipe, since it is a second full extraction that nothing in the flow consumes. DRC and LVS are already covered by the LibreLane verification steps, so `lec` and `lec-mutant` are the only extra verification targets of the digital macro.
+This calls `lint-verilog-all`, `build-fpga`, `build-top`, `lec`, `lec-mutant`, `magic-pex`, `sim-all`, `check-via-redundancy`, `current-view` and `check-current-density` in sequence. The simulations run after the build, so the gate-level simulations run on the netlists, the XSPICE model and the extracted netlist produced by this build. `klayout-pex` is commented out in the recipe, since it is a second full extraction that nothing in the flow consumes. DRC and LVS are already covered by the LibreLane verification steps, so the extra verification targets of the digital macro are `lec`, `lec-mutant` and the via redundancy and current density checks.
 
 # Analog Macro Implementation {#sec-analog}
 
@@ -1868,7 +1877,7 @@ The [Makefile](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/
 
 : Flow steps of the `vco` and their Makefile targets. {#tbl-rf-flow tbl-colwidths="[16,16,22,46]"}
 
-`make all` runs `klayout-script-all`, `klayout-verify-all`, `gdscheck-drc-all`, `magic-verify-all`, `build-top` and `sim-all`, in about 27 minutes on a compute host, but stops at `gdscheck-drc-all` until gdscheck passes the varactor (@sec-rf-verify). It leaves out the EM simulations of the coil and the MoM caps, which take hours, the corners, and the two long runs: the power-up transient and the transient noise take hours each. Their results are committed, so `make all` simulates with the coil model of the last EM run.
+`make all` runs `klayout-script-all`, `klayout-verify-all`, `gdscheck-drc-all`, `magic-verify-all`, `build-top` and `sim-all`, in about 27 minutes on a compute host, and then `check-via-redundancy`, `current-view` and `check-current-density`. It leaves out the EM simulations of the coil and the MoM caps, which take hours, the corners, and the two long runs: the power-up transient and the transient noise take hours each. Their results are committed, so `make all` simulates with the coil model of the last EM run.
 
 ## Layout Generation {#sec-rf-layout}
 
@@ -3017,10 +3026,10 @@ To re-run only the top-level flow (for example after a change in [`config.yaml`]
 make build-top
 ```
 
-Internally, `build-top` runs `librelane-nodrc` (which also adds the chip logo and the fill structures), `copy-reports`, `copy-gds`, `copy-netlist`, `copy-render`, and
-`render-gds`. The final GDS is written to [`layout/chip_top_logo_fill.gds.gz`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/layout/chip_top_logo_fill.gds.gz).
+Internally, `build-top` runs `librelane-nodrc` (which also adds the chip logo and the fill structures), `copy-reports`, `manifest`, `copy-gds`, `copy-netlist`, `copy-render`,
+`render-gds` and `run-summary`. The final GDS is written to [`layout/chip_top_logo_fill.gds.gz`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/layout/chip_top_logo_fill.gds.gz).
 
-The renders generated by `sak-render.py`, which runs during the `render-gds` step, are located in [`render/img/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/render/img/). The verification reports (Yosys, antenna, STA, IR-drop, LVS, manufacturability) from the top-level LibreLane flow can be found in [`verification/reports/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/verification/reports/). The netlists are located in [`netlist/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/netlist/).
+The renders generated by `sak-render.py`, which runs during the `render-gds` step, are located in [`render/img/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/render/img/). The verification reports (Yosys, antenna, STA, IR-drop, LVS, manufacturability) and the metrics of the run (`metrics.json`, `metrics.csv`) from the top-level LibreLane flow can be found in [`verification/reports/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/verification/reports/). The netlists are located in [`netlist/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/netlist/).
 
 ::: {.callout-note}
 The LibreLane flow adds the chip logo (PNG → GDS) and the fill structures with two steps of its own, `ChipFinish.Logo` and `ChipFinish.Fill` from the plugin [`librelane_plugin_chip_finish.py`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/flow/librelane/plugins/librelane_plugin_chip_finish.py), which replace LibreLane's `KLayout.Filler` step. They write `chip_top_logo_fill.gds` next to the unfilled `chip_top.gds`, and `copy-gds` copies both into `layout/`. `ChipFinish.Logo` merges the top cell of `chip_top` into the new top cell `chip_top_logo_fill`, so that the delivery GDS carries the chip's pins and labels on its top cell, where the top-level LVS compares them (@sec-top-lvs). `FILLER` selects the fill tool: `klayout` (the default), `magic` or `gdsfill`. To redo only the logo and the fill on the last LibreLane run, for example with another fill tool, run:
@@ -3039,7 +3048,7 @@ The difference between `chip_top.gds.gz` and `chip_top_logo_fill.gds.gz` is that
 
 A finished `make build-top` is not yet a correct chip. Go through the following points after every run. The run folder is the newest one in `flow/librelane/runs/`, and `make copy-reports` copies its main reports to [`verification/reports/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/verification/reports/).
 
-1. **The flow ran to the end.** A failed check, for example setup violations or routing DRC errors, makes LibreLane end with an error that names the check, and `build-top` stops there.
+1. **The flow ran to the end.** A failed check, for example setup violations or routing DRC errors, makes LibreLane end with an error that names the check, and `build-top` stops there. Its last step, `run-summary`, stops it on the counts and violations of [`run_summary.txt`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/verification/reports/run_summary.txt) as well, including the antenna count of OpenROAD, on which LibreLane does not stop.
 2. **Warnings.** Read `warning.log` in the run folder and compare it with the one of the previous run. A warning that a change brings in is the one to understand. An `STA-0101` warning such as `object 'analog_PADBARE\[2]' not found` means that a name in `RSZ_DONT_TOUCH_LIST` matches no net, so the resizer is free to buffer that analog net.
 3. **Timing.** [`stapostpnr_summary.rpt`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/verification/reports/stapostpnr_summary.rpt) lists the worst setup and hold slack and the violation counts of all six corners, and both slacks have to be positive in every corner. The committed report of this chip has 2.23 ns of setup slack at `nom_slow_1p08V_125C` and 0.084 ns of hold slack at `nom_fast_1p65V_m40C`.
 4. **Slew and capacitance.** The last two columns of the same report count the `max cap` and `max slew` violations, and `checks.rpt` in each corner folder of `*-openroad-stapostpnr/` lists their pins. Neither check stops the flow, since `MAX_SLEW_VIOLATION_CORNERS` and `MAX_CAP_VIOLATION_CORNERS` name no corner. A violation on a net that a standard cell drives is what the repair steps of the flow are for, so look at each one. A violation at the `pad` pin of an IO cell is the output slew of the IO cell itself, from its Liberty file, which no repair step changes. All `max slew` violations of this chip are of this kind: on the 4 analog pads in every corner, since `sg13cmos5l_IOPadAnalog` has only a placeholder timing arc from `pad` to `pad` with a 200 ns transition, and in `nom_slow_1p08V_125C` also on the 4 bidirectional pads.
@@ -3336,7 +3345,7 @@ The comprehensive simulation, build, and DRC pass for the complete chip is run w
 make all
 ```
 
-This calls `build-all` first, then the regular KLayout and gdscheck DRC of `chip_top_logo_fill`, which stops the flow on a violation (see the DRC section above), then `check-via-redundancy` and `check-current-density` (@sec-top-reliability), then the top-level LVS (@sec-top-lvs) of `chip_top_logo_fill` with KLayout and with Magic + Netgen, then `sim-all` (RTL and gate-level cocotb, the gate-level power estimate and the gate-level Xschem run), and finally `bondplan`. The simulations therefore run on the netlists that this build has just produced. Depending on the hardware used, `make all` can take a while.
+This calls `build-all` first, then `lint-verilog`, the logic equivalence check `lec` of the chip netlist and `check-macro-xor`, then the regular KLayout and gdscheck DRC of `chip_top_logo_fill`, which stops the flow on a violation (see the DRC section above), then `check-via-redundancy` and `check-current-density` (@sec-top-reliability), then the top-level LVS (@sec-top-lvs) of `chip_top_logo_fill` with KLayout and with Magic + Netgen, then `sim-all` (RTL and gate-level cocotb, the gate-level power estimate and the gate-level Xschem run), and finally `bondplan`. The simulations therefore run on the netlists that this build has just produced. Depending on the hardware used, `make all` can take a while.
 
 ## Releasing for Tapeout
 

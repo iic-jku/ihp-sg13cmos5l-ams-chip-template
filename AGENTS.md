@@ -31,17 +31,19 @@ This repo is the ihp-sg13cmos5l AMS template or a chip started from it. Items ma
 - Run every target inside the IIC-OSIC-TOOLS container, tag `2026.12` or later (`check-via-redundancy` and `check-current-density` need its SAK scripts). CI uses `hpretl/iic-osic-tools:latest`.
 - The PDK is `ihp-sg13cmos5l`. A fresh container starts on `ihp-sg13g2`, so select the PDK before any target runs.
 - `sak-pdk ihp-sg13cmos5l` selects it for the current shell only. `.designinit` exports the same variables (`PDK`, `PDKPATH`, `STD_CELL_LIBRARY`, `SPICE_USERINIT_DIR`, `KLAYOUT_PATH`), and copied into the container's `designs/` folder it selects the PDK at every start. In a shell that does not keep state between commands, select the PDK in the same command line as `make`.
-- PDK guard: the top-level, `macros/`, macro and IP Makefiles compare `$PDK` with `REQUIRED_PDK` (default `ihp-sg13cmos5l`) when parsed and stop with an error that names the `sak-pdk` call to run. Exempt goals are `help` and `clean` (`macros/Makefile`: `help` only), plus `clean-all` at the top level. Fix the PDK instead of passing `REQUIRED_PDK=`: a wrong PDK runs the wrong rule decks, LEFs and cells, and the results still look valid.
+- PDK guard: the top-level, `macros/`, macro and IP Makefiles compare `$PDK` with `REQUIRED_PDK` (default `ihp-sg13cmos5l`) when parsed and stop with an error that names the `sak-pdk` call to run. Exempt goals are `help` and `clean` (`macros/Makefile`: `help` only), plus `clean-all` at the top level and `run-summary` at the top level and in the counter. Fix the PDK instead of passing `REQUIRED_PDK=`: a wrong PDK runs the wrong rule decks, LEFs and cells, and the results still look valid.
 - `open`, `sim-view-cocotb`, `librelane-openroad` and `librelane-klayout` open a GUI and block until it closes, so they need the container desktop. `sim-view-xschem` opens windows only when a display is available, headless it just writes the figures.
 
 ## Build, simulate, verify
 
 ```sh
 make help                          # targets and variables
-make all                           # build-all, regular KLayout and gdscheck DRC of chip_top_logo_fill, via redundancy, current density, top-level LVS, sim-all, bondplan
+make all                           # build-all, lint-verilog, lec, check-macro-xor, regular KLayout and gdscheck DRC of chip_top_logo_fill, via redundancy, current density, top-level LVS, sim-all, bondplan
 make build-all                     # submodules, bondpad, RF pad, logos, macros, build-top
-make build-top                     # librelane-nodrc with logo and fill, copy reports/both GDS/netlists/render, render-gds
+make build-top                     # librelane-nodrc with logo and fill, copy reports, manifest, copy both GDS/netlists/render, render-gds, run-summary
 make add-logo-fill FILLER=gdsfill  # redo only logo and fill on the last LibreLane run (FILLER: klayout, magic or gdsfill)
+make lint-verilog                  # Verilator lint of the chip RTL against the IO cells, the SRAM model and the macro stubs
+make lec                           # EQY proof of the chip netlist against the RTL (macros, SRAM, IO cells as black boxes)
 make sim-rtl-cocotb                # chip RTL simulation (cocotb on Icarus Verilog)
 make sim-all                       # RTL and gate-level cocotb, gate-level power, gate-level Xschem/ngspice
 make sim-gl-power-cocotb           # OpenSTA power of the chip from the gate-level cocotb waveform
@@ -51,6 +53,7 @@ make magic-lvs CELL=<cell>         # the same with Magic + Netgen
 make klayout-verify CELL=<cell>    # KLayout DRC and LVS of layout/<cell>.gds.gz (no PEX, see below)
 make magic-verify CELL=<cell>      # Magic/Netgen LVS and Magic PEX, its DRC is commented out
 make gdscheck-drc CELL=<cell>      # gdscheck DRC of layout/<cell>.gds.gz
+make check-macro-xor               # XOR of each macro and IP block in the chip GDS against its own GDS
 make check-via-redundancy          # single cuts that open a net in the chip's wiring, a report that never fails
 make check-current-density         # DC current of every wire and cut against the PDK limits, from the current budget
 make regression                    # the CI smoke test
@@ -77,7 +80,10 @@ make -C macros/inverter all                 # KLayout DRC/LVS, gdscheck DRC, Mag
 
 ## Conventions
 
-- Makefile targets carry a `## <description>` comment on the rule line (that is what `make help` prints) and a `.PHONY:` line. Overridable variables use `?=` with a `# Override with: make <target> VAR=<value>` comment above them.
+- Makefile targets carry a `## <description>` comment on the rule line (that is what `make help` prints) and a `.PHONY:` line, and no comment above the rule line: what a target does and why goes into the `README.md` of its folder. A recipe line that looks wrong without its reason (a commented-out line, a `-` that ignores an exit status) carries one short comment right above it. Section headers and a one-line description above a variable stay. Overridable variables use `?=` with a `# Override with: make <target> VAR=<value>` comment above them.
+<!-- template-only -->
+- In the template, such an explanation can also go into `tutorial/index.qmd`.
+<!-- /template-only -->
 - A new target that does not read the PDK goes into `PDK_FREE_GOALS`, every other target inherits the guard.
 - Verification and simulation targets take `CELL=<cell>` (default `TOP`) to work on a subcell.
 - New macro: run `make macro FROM=<macro> NAME=<name>` in `macros/` (`NAME` is a lowercase identifier), then register it in every place listed under "Register the Macro at the Chip Top-Level" in `macros/README.md`. There is no central macro list. `.gitignore` and `REUSE.toml` already cover `macros/*/`.

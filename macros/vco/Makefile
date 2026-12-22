@@ -224,8 +224,6 @@ TB ?= $(CELL)_tb_tran
 # Override with: make <target> SCRIPT=<scriptname>
 SCRIPT ?= plot_$(CELL)
 
-# A testbench whose name contains _vacask is netlisted in the Spectre format and run with VACASK, any other one with ngspice.
-# VACASK runs the postprocess script at the end of the testbench's control block, which exports the results to plot_simulations/data/.
 netlist-xschem: ## Netlist TB with Xschem in batch mode without simulating it (usage: make netlist-xschem [TB=<testbenchname>])
 	mkdir -p $(XSCHEM_TB_DIR)/simulations
 	mkdir -p $(SIM_PLOT_DIR)/data
@@ -280,9 +278,6 @@ sim-all: ## Simulate the macro
 	$(MAKE) sim-xschem TB=vco_top_tb_tran_lpe
 .PHONY: sim-all
 
-# sim_corners.py rewrites the netlist of a start-up transient testbench (vco_top_tb_tran or vco_top_tb_tran_lpe) once
-# per corner pair, temperature, VDD and vtune value, runs ngspice on them in parallel and fails when a run does not
-# oscillate or a tank node peaks above VPEAK_MAX.
 sim-corners: ## Run a start-up transient over MOS and resistor corners, temperatures, VDD and vtune (usage: make sim-corners [TB=<vco_top_tb_tran|vco_top_tb_tran_lpe>] [CORNERS=<corners>] [RES_CORNERS=<corners>] [TEMPS=<C>] [VDDS=<V>] [VTUNE=<V>] [VPEAK_MAX=<V>])
 	$(MAKE) sim-xschem TB=$(TB)
 	python3 $(SCRIPTS_DIR)/sim_corners.py $(XSCHEM_TB_DIR)/simulations/$(TB).spice \
@@ -290,7 +285,6 @@ sim-corners: ## Run a start-up transient over MOS and resistor corners, temperat
 		--csv $(SIM_PLOT_DIR)/figures/$(TB)_corners.csv
 .PHONY: sim-corners
 
-# The post-layout tuning curve: vco_top_tb_tran_lpe at the tuning voltages of vco_top_tb_tune_vacask, at TT, 27 C, res_typ and 1.5 V
 sim-tune-lpe: ## Run the post-layout tuning curve, one ngspice transient per tuning voltage at TT and 27 C
 	$(MAKE) netlist-xschem TB=vco_top_tb_tran_lpe
 	python3 $(SCRIPTS_DIR)/sim_corners.py $(XSCHEM_TB_DIR)/simulations/vco_top_tb_tran_lpe.spice 		--corners mos_tt --temps 27 --vtune 0 0.25 0.5 0.75 1 1.25 1.5 --vpeak-max 1.5 		--csv $(SIM_PLOT_DIR)/figures/vco_top_tb_tune_lpe_corners.csv
@@ -321,8 +315,6 @@ klayout-script-all: ## Generate every layout with its KLayout Python script, sub
 
 
 # EM Simulation Targets
-# palace_<EM>.py builds the EM layout verification/em/layout/<EM>.gds from layout/<EM>.gds and the Palace model in
-# verification/em/palace_model/<EM>_data/. combine_extend_snp.py of the PDK collects the port results into Touchstone files.
 sim-em: ## Run the EM simulation of the EM structure with AWS Palace (usage: make sim-em [EM=<structure>] [NP=<processes>])
 	@if [ ! -f "$(LAY_DIR)/$(EM).gds" ]; then \
 		echo "ERROR: $(LAY_DIR)/$(EM).gds not found. Run make klayout-script CELL=$(EM) first."; \
@@ -349,9 +341,6 @@ em-model: ## Run sim-em, copy-sparam, snp2le and the ACSP testbench of the EM st
 	$(MAKE) sim-xschem TB=$(EM)_tb_acsp_vacask
 .PHONY: em-model
 
-# The cap_cmomf model is a capacitance only. palace_momf.py builds three EM fixtures per geometry of LEADS_CUT_GEOS (the
-# cap with its feeds, the feeds alone, the cap replaced by solid metal), and momf_parasitics.py de-embeds the leads and the
-# feeds from their solves into the series resistance and inductance of LEADS_PARASITICS, which klayout-pex-leads reads.
 sim-em-momf: ## Run the EM simulation of the MoM cap geometries of LEADS_CUT_GEOS and write their parasitics table (usage: make sim-em-momf [NP=<processes>])
 	rm -rf $(EM_MODEL_DIR)/momf_*_data $(EM_DIR)/layout/momf_*.gds
 	for geo in $(LEADS_CUT_GEOS); do \
@@ -400,7 +389,6 @@ check-boundary: ## Check that the TOP cell layout carries the PR boundary box on
 	python3 $(SCRIPTS_DIR)/check_boundary.py $(LAY_DIR)/$(TOP).gds $(TOP)
 .PHONY: check-boundary
 
-# No LVS sees the coil's center tap, and the LVS deck compares neither the size nor the metal stack of a MoM cap
 check-coil-tap: ## Check on the GDS that the coil's center tap lands on its electrical center and feeds vdd_core into it
 	python3 $(SCRIPTS_DIR)/check_coil_tap.py $(LAY_DIR)/vco_ind.gds --self-test
 	python3 $(SCRIPTS_DIR)/check_coil_tap.py $(LAY_DIR)/vco_top.gds --feed vdd_core
@@ -515,10 +503,10 @@ magic-drc: ## Run Magic DRC of the CELL cell (usage: make magic-drc [CELL=<celln
 	sak-drc.sh -d -m -w $(DRC_RPT_DIR) $(LAY_DIR)/$(CELL).$(_GDS_EXT)
 .PHONY: magic-drc
 
-# sak-drc.sh exits with an error on the density rules of any macro without fill, so the check decides.
 klayout-drc-regular: ## Run KLayout DRC of the CELL cell at regular level, only the density rules the chip's fill resolves may fail (usage: make klayout-drc-regular [CELL=<cellname>] [DRC_JOBS=<n>])
 	mkdir -p $(DRC_RPT_DIR)/regular
 	rm -rf $(DRC_RPT_DIR)/regular/$(CELL).klayout.drc
+# The - ignores sak-drc.sh failing on the density rules of a macro without fill, check_drc_regular.py decides
 	-sak-drc.sh -d -k -l regular $(_DRC_JOBS_OPT) -w $(DRC_RPT_DIR)/regular $(LAY_DIR)/$(CELL).$(_GDS_EXT)
 	python3 $(SCRIPTS_DIR)/check_drc_regular.py $(DRC_RPT_DIR)/regular/$(CELL).klayout.drc
 .PHONY: klayout-drc-regular
@@ -577,8 +565,7 @@ magic-lvs-netlist: ## Export SPICE schematic netlist from Xschem for Magic + Net
 	' $(XSCHEM_SCH_DIR)/$(CELL).sch
 .PHONY: magic-lvs-netlist
 
-# Magic extracts no device for cap_cmomf, so for the buffer and the bias, Netgen reruns on the kept extraction with
-# scripts/netgen_setup.tcl, which leaves the MoM caps out. KLayout LVS and check-mom cover them.
+# Cells whose cap_cmomf Magic does not extract, so Netgen reruns on them with scripts/netgen_setup.tcl
 MOM_CELLS := vco_buf vco_bias
 magic-lvs: ## Run Magic + Netgen LVS of the CELL cell (usage: make magic-lvs [CELL=<cellname>])
 	mkdir -p $(LVS_RPT_DIR)
@@ -745,7 +732,6 @@ check-via-redundancy: ## Report the single cuts whose failure opens a net of the
 	sak-via-redundancy.py -w $(VIA_RPT_DIR) $(LAY_DIR)/$(CELL).$(_GDS_EXT)
 .PHONY: check-via-redundancy
 
-# sim_corners.py writes the average VDD current per run, the view takes the higher one of the two tuning ends
 current-view: ## Write the current view final/current/<CELL>.yaml from the start-up transient of CURRENT_TB at mos_ff, res_bcs, 105 C and 1.65 V (usage: make current-view [CELL=<cellname>])
 	$(MAKE) netlist-xschem TB=$(CURRENT_TB)
 	python3 $(SCRIPTS_DIR)/sim_corners.py $(XSCHEM_TB_DIR)/simulations/$(CURRENT_TB).spice \
