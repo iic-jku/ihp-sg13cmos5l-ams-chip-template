@@ -78,8 +78,8 @@ def extract_caps(ly, top, mk, work, comb):
     gds = os.path.join(work, "momf_cs.gds")
     em.write(gds)
     spice = os.path.join(work, "momf_cs.spice")
-    subprocess.run(["kpex", "--pdk", os.environ["PDK"], "--cell", "momf_cs", "--gds", gds, "--magic", "--magic_mode", "CC",
-                    "--out_dir", work, "--out_spice", spice], check=True, capture_output=True)
+    subprocess.run(["kpex", "extract", "--pdk", os.environ["PDK"], "--cell", "momf_cs", "--layout", gds, "--magic",
+                    "--magic-mode", "CC", "--out-dir", work, "--out-netlist", spice], check=True, capture_output=True)
     caps = {"A": 0.0, "B": 0.0}
     mult = {"a": 1e-18, "f": 1e-15, "p": 1e-12}
     for line in open(spice, encoding="utf-8"):
