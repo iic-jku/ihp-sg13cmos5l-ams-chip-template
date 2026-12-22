@@ -1,163 +1,163 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2500" height="1512" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2460" height="1340" version="1.1">
 <style type="text/css">
 .l0{
   fill: #ffffff;
   stroke: #ffffff;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 1.38037;
+  stroke-width: 1.35;
 }
 .l1{
   fill: #0099cc;
   stroke: #0099cc;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 1.38037;
+  stroke-width: 1.35;
 }
 .l2{
   fill: #aaaaaa; fill-opacity: 0.2;
   stroke: #aaaaaa;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 1.38037;
+  stroke-width: 1.35;
 }
 .l3{
   fill: #222222; fill-opacity: 0.5;
   stroke: #222222;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 1.38037;
+  stroke-width: 1.35;
 }
 .l4{
   fill: #229900;
   stroke: #229900;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 1.38037;
+  stroke-width: 1.35;
 }
 .l5{
   fill: #bb2200;
   stroke: #bb2200;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 1.38037;
+  stroke-width: 1.35;
 }
 .l6{
   fill: #0066cc; fill-opacity: 0.5;
   stroke: #0066cc;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 1.38037;
+  stroke-width: 1.35;
 }
 .l7{
   fill: #ff0000; fill-opacity: 0.5;
   stroke: #ff0000;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 1.38037;
+  stroke-width: 1.35;
 }
 .l8{
   fill: #888800; fill-opacity: 0.5;
   stroke: #888800;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 1.38037;
+  stroke-width: 1.35;
 }
 .l9{
   fill: #00aaaa; fill-opacity: 0.5;
   stroke: #00aaaa;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 1.38037;
+  stroke-width: 1.35;
 }
 .l10{
   fill: #880088;
   stroke: #880088;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 1.38037;
+  stroke-width: 1.35;
 }
 .l11{
   fill: #00ff00; fill-opacity: 0.5;
   stroke: #00ff00;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 1.38037;
+  stroke-width: 1.35;
 }
 .l12{
   fill: #0000cc; fill-opacity: 0.5;
   stroke: #0000cc;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 1.38037;
+  stroke-width: 1.35;
 }
 .l13{
   fill: #666600; fill-opacity: 0.5;
   stroke: #666600;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 1.38037;
+  stroke-width: 1.35;
 }
 .l14{
   fill: #557755; fill-opacity: 0.2;
   stroke: #557755;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 1.38037;
+  stroke-width: 1.35;
 }
 .l15{
   fill: #aa2222; fill-opacity: 0.5;
   stroke: #aa2222;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 1.38037;
+  stroke-width: 1.35;
 }
 .l16{
   fill: #7ccc40; fill-opacity: 0.5;
   stroke: #7ccc40;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 1.38037;
+  stroke-width: 1.35;
 }
 .l17{
   fill: #00ffcc; fill-opacity: 0.2;
   stroke: #00ffcc;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 1.38037;
+  stroke-width: 1.35;
 }
 .l18{
   fill: #ce0097; fill-opacity: 0.5;
   stroke: #ce0097;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 1.38037;
+  stroke-width: 1.35;
 }
 .l19{
   fill: #d2d46b; fill-opacity: 0.2;
   stroke: #d2d46b;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 1.38037;
+  stroke-width: 1.35;
 }
 .l20{
   fill: #ef6158; fill-opacity: 0.2;
   stroke: #ef6158;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 1.38037;
+  stroke-width: 1.35;
 }
 .l21{
   fill: #fdb200; fill-opacity: 0.2;
   stroke: #fdb200;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-width: 1.38037;
+  stroke-width: 1.35;
 }
 text {font-family: Sans-Serif;}
 </style>
-<rect class="l0" x="0" y="0" width="2500" height="1512"/>
-<image x="0" y="0" width="817.996" height="408.998" transform="translate(1666.67,964.213)" xlink:href="data:image/png;base64,
+<rect class="l0" x="0" y="0" width="2460" height="1340"/>
+<image x="0" y="0" width="800" height="400" transform="translate(1620,860)" xlink:href="data:image/png;base64,
 iVBORw0KGgoAAAANSUhEUgAACWEAAASxCAIAAADUWF5NAAAABmJLR0QA/wD/AP+gvaeTAAAgAElEQVR4nOzde7hddXkn8N/a5+Tk5H4DE8iFmEASFBRKRasIQQSsGisN
 0qGlQ6ozYOsjduqlFzq1faa1OvPY1k7bx9CZAkVt5eBlGkZtLYxgEQFBLlG5HUWSAAm5Q+7JWfPHSs/9svY5a++111qfzx991lrZe51faN5zXPs9v/cbLVsfQgjd18Qh
 hOU3RI4dO3bs2LFjx44dO3bs2LFjx44dO3bs2LFjx44dOy7rcXJQCwAAAAAAAECVRP33EQIAAAAAAADlFkWRfYQAAAAAAABQLVEc20EIAAAAAAAAlSCPEAAAAAAAAKpI
@@ -639,7 +639,7 @@ SsZaxd9lCCFEsCnkV9Oe1tL/PPSkvafbj/UAOm0sfvVM2yk1HhM7cfGo5f6tBwAAAAAAAAAAwJ3ylY6K
 VQAAAAAAAAAAAHjBpA4jHFJHCQEAAAAAAAAAAAD4QvlKh6IoQ2seIQAAAAAAAAAAAABfM3GCEAAAAAAAAAAAALhAqPMIFYeDHiEAAAAAAAAAAABwQVAHESrpa4RgHiEA
 AAAAAAAAAABwYWAeIQAAAAAAAAAAAHDB4a5RAAAAAAAAAAAA4EKh3jXKOUIAAAAAAAAAAADgwsI8QgAAAAAAAAAAAOACoiiKSY3UQ4Vqp5CYmJiYmJiYmJiYmJiYmJiY
 mJiYmJiYmJiYmPinGgshDBWrRMUqNRaKoiiKQkxMTExMTExMTExMTExMTExMTExMTExMTExM/FONhRD/B47X9UqRPEA/AAAAAElFTkSuQmCC"/>
-<image x="0" y="0" width="817.996" height="408.998" transform="translate(1666.67,514.315)" xlink:href="data:image/png;base64,
+<image x="0" y="0" width="800" height="400" transform="translate(1620,420)" xlink:href="data:image/png;base64,
 iVBORw0KGgoAAAANSUhEUgAACWEAAASxCAIAAADUWF5NAAAABmJLR0QA/wD/AP+gvaeTAAAgAElEQVR4nOzdeZxcVZ0w/HurO52kE7IvAglLOpAEhbAM+yhKNAMOoKwT
 Agwi2Myg8ojvyLjwKu4+Mg+jjOCkxSHCg2ICIouOojy8hEVWwxowpCMhYEhCEjpbZ+lOPX8Ub1up7nRqr7r3fr8f/rjndNW5h/TndJ17fnXOL5w0JwiCoL01HQRBS1vo
 2rVr165du3bt2rVr165du3bt2rVr165du3bt2rXruF5nLlIBAAAAAAAAkCRh9j5CAAAAAAAAIN7CMLSPEAAAAAAAAJIlTKftIAQAAAAAAIBEkI8QAAAAAAAAkkg+QgAA
@@ -1262,229 +1262,243 @@ Q1eoR1TSY3WWjgIw1p9G/P1PI/5u6SgAAAAAAAAAAABMoNIWI7Sqo4QAAAAAAAAAAAAAzCE1TiOKonXV
 AAAAAAAAAAAAugVtIUKx73pBoB4hAAAAAAAAAAAA0D1QjxAAAAAAAAAAAADodrhrFAAAAAAAAAAAAOgutHeNco4QAAAAAAAAAAAA6F6oRwgAAAAAAAAAAAB0I6IoqrQt
 7aFCbaaQNm3atGnTpk2bNm3atGnTpk2bNm3atGnTpk2bNm3aXbUtCIIibbmQtlzbFkRRFEWRNm3atGnTpk2bNm3atGnTpk2bNm3atGnTpk2bNm3aXbUtCML/D+IZZ5Xw
 4zKnAAAAAElFTkSuQmCC"/>
-<path class="l4" d="M30.6748 412.065L102.249 412.065"/>
-<path class="l4" d="M30.6748 412.065L30.6748 432.515"/>
-<path class="l4" d="M1728.02 330.266L1697.34 317.485L1697.34 325.153L1666.67 325.153L1676.89 330.266L1666.67 335.378L1697.34 335.378L1697.34 343.047L1728.02 330.266"/>
-<path class="l4" d="M1728.02 452.965L1697.34 440.184L1697.34 447.853L1666.67 447.853L1676.89 452.965L1666.67 458.078L1697.34 458.078L1697.34 465.746L1728.02 452.965"/>
-<path class="l4" d="M1728.02 391.616L1697.34 378.834L1697.34 386.503L1666.67 386.503L1676.89 391.616L1666.67 396.728L1697.34 396.728L1697.34 404.397L1728.02 391.616"/>
-<path class="l4" d="M1973.42 330.266L2044.99 330.266"/>
-<path class="l4" d="M1973.42 330.266L1973.42 350.716"/>
-<path class="l4" d="M1321.57 624.233L1326.69 624.233"/>
-<path class="l4" d="M1324.13 621.677L1324.13 626.789"/>
-<path class="l4" d="M1319.02 616.564L1319.02 677.914"/>
-<circle class="l4" cx="1319.02" cy="647.239" r="15.3374" style="fill:none;" />
-<path class="l4" d="M1319.02 718.814L1319.02 731.595"/>
-<path class="l4" d="M1313.91 731.595L1324.13 731.595"/>
-<path class="l4" d="M1319.02 736.708L1324.13 731.595"/>
-<path class="l4" d="M1313.91 731.595L1319.02 736.708"/>
-<path class="l4" d="M1319.02 555.215L1319.02 575.665"/>
-<path class="l4" d="M1308.79 555.215L1329.24 555.215"/>
-<path class="l4" d="M950.92 923.313L950.92 936.094"/>
-<path class="l4" d="M945.808 936.094L956.033 936.094"/>
-<path class="l4" d="M950.92 941.207L956.033 936.094"/>
-<path class="l4" d="M945.808 936.094L950.92 941.207"/>
-<path class="l4" d="M1073.62 923.313L1073.62 936.094"/>
-<path class="l4" d="M1068.51 936.094L1078.73 936.094"/>
-<path class="l4" d="M1073.62 941.207L1078.73 936.094"/>
-<path class="l4" d="M1068.51 936.094L1073.62 941.207"/>
-<path class="l4" d="M1216.77 877.301L1216.77 902.863"/>
-<path class="l4" d="M1216.77 841.513L1216.77 867.076"/>
-<path class="l4" d="M1206.54 867.076L1226.99 867.076"/>
-<path class="l4" d="M1206.54 877.301L1226.99 877.301"/>
-<path class="l4" d="M1219.33 849.182L1224.44 849.182"/>
-<path class="l4" d="M1221.88 846.626L1221.88 851.738"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1319.02 892.638L1319.02 902.863"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1319.02 892.638L1326.69 890.082"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1311.35 884.969L1326.69 890.082"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1311.35 884.969L1326.69 879.857"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1311.35 874.744L1326.69 879.857"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1311.35 874.744L1326.69 869.632"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1311.35 864.519L1326.69 869.632"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1311.35 864.519L1326.69 859.407"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1311.35 854.294L1326.69 859.407"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1311.35 854.294L1319.02 851.738"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1319.02 841.513L1319.02 851.738"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1321.57 849.182L1326.69 849.182"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1324.13 846.626L1324.13 851.738"/>
-<path class="l4" d="M1073.62 698.364L1073.62 718.814"/>
-<path class="l4" d="M1063.39 698.364L1083.84 698.364"/>
-<path class="l4" d="M1216.77 923.313L1216.77 936.094"/>
-<path class="l4" d="M1211.66 936.094L1221.88 936.094"/>
-<path class="l4" d="M1216.77 941.207L1221.88 936.094"/>
-<path class="l4" d="M1211.66 936.094L1216.77 941.207"/>
-<path class="l4" d="M1319.02 923.313L1319.02 936.094"/>
-<path class="l4" d="M1313.91 936.094L1324.13 936.094"/>
-<path class="l4" d="M1319.02 941.207L1324.13 936.094"/>
-<path class="l4" d="M1313.91 936.094L1319.02 941.207"/>
-<path class="l4" d="M953.476 849.182L958.589 849.182"/>
-<path class="l4" d="M956.033 846.626L956.033 851.738"/>
-<path class="l4" d="M950.92 841.513L950.92 902.863"/>
-<circle class="l4" cx="950.92" cy="872.188" r="15.3374" style="fill:none;" />
-<path class="l4" d="M1012.27 821.063L1032.72 821.063"/>
-<path class="l4" d="M1134.97 821.063L1155.42 821.063"/>
-<path class="l4" d="M1032.72 780.164L1032.72 861.963"/>
-<path class="l4" d="M1032.72 861.963L1114.52 821.063"/>
-<path class="l4" d="M1032.72 780.164L1114.52 821.063"/>
-<path class="l4" d="M1130.27 821.063L1134.97 821.063"/>
-<circle class="l4" cx="1122.61" cy="821.063" r="7.68054" style="fill:none;" />
-<path class="l4" d="M1666.67 228.016L1738.24 228.016"/>
-<path class="l4" d="M1666.67 228.016L1666.67 248.466"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1012.27 391.616L1032.72 391.616"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1134.97 391.616L1155.42 391.616"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1032.72 350.716L1032.72 432.515"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1032.72 432.515L1114.52 391.616"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1032.72 350.716L1114.52 391.616"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1130.27 391.616L1134.97 391.616"/>
-<circle class="l2" cx="1122.61" cy="391.616" r="7.68054" stroke-dasharray="2.45399,2.45399" style="fill:none;" />
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1257.67 391.616L1278.12 391.616"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1380.37 391.616L1400.82 391.616"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1278.12 350.716L1278.12 432.515"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1278.12 432.515L1359.92 391.616"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1278.12 350.716L1359.92 391.616"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1375.66 391.616L1380.37 391.616"/>
-<circle class="l2" cx="1368.01" cy="391.616" r="7.68054" stroke-dasharray="2.45399,2.45399" style="fill:none;" />
-<path class="l5" d="M1316.46 614.008L1321.57 614.008L1321.57 619.121L1316.46 619.121L1316.46 614.008z"/>
-<path class="l5" d="M1316.46 675.358L1321.57 675.358L1321.57 680.47L1316.46 680.47L1316.46 675.358z"/>
-<path class="l5" d="M1316.46 716.258L1321.57 716.258L1321.57 721.37L1316.46 721.37L1316.46 716.258z"/>
-<path class="l5" d="M1316.46 573.108L1321.57 573.108L1321.57 578.221L1316.46 578.221L1316.46 573.108z"/>
-<path class="l5" d="M1399.54 819.785L1402.1 819.785L1402.1 822.342L1399.54 822.342L1399.54 819.785z"/>
-<path class="l5" d="M888.292 819.785L890.849 819.785L890.849 822.342L888.292 822.342L888.292 819.785z"/>
-<path class="l5" d="M948.364 920.757L953.476 920.757L953.476 925.869L948.364 925.869L948.364 920.757z"/>
-<path class="l5" d="M1071.06 920.757L1076.18 920.757L1076.18 925.869L1071.06 925.869L1071.06 920.757z"/>
-<path class="l5" d="M1214.21 838.957L1219.33 838.957L1219.33 844.07L1214.21 844.07L1214.21 838.957z"/>
-<path class="l5" d="M1214.21 900.307L1219.33 900.307L1219.33 905.419L1214.21 905.419L1214.21 900.307z"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1316.46 838.957L1321.57 838.957L1321.57 844.07L1316.46 844.07L1316.46 838.957z"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1316.46 900.307L1321.57 900.307L1321.57 905.419L1316.46 905.419L1316.46 900.307z"/>
-<path class="l5" d="M1071.06 716.258L1076.18 716.258L1076.18 721.37L1071.06 721.37L1071.06 716.258z"/>
-<path class="l5" d="M1214.21 920.757L1219.33 920.757L1219.33 925.869L1214.21 925.869L1214.21 920.757z"/>
-<path class="l5" d="M1316.46 920.757L1321.57 920.757L1321.57 925.869L1316.46 925.869L1316.46 920.757z"/>
-<path class="l5" d="M948.364 838.957L953.476 838.957L953.476 844.07L948.364 844.07L948.364 838.957z"/>
-<path class="l5" d="M948.364 900.307L953.476 900.307L953.476 905.419L948.364 905.419L948.364 900.307z"/>
-<path class="l5" d="M1071.06 777.607L1076.18 777.607L1076.18 782.72L1071.06 782.72L1071.06 777.607z"/>
-<path class="l5" d="M1009.71 818.507L1014.83 818.507L1014.83 823.62L1009.71 823.62L1009.71 818.507z"/>
-<path class="l5" d="M1152.86 818.507L1157.98 818.507L1157.98 823.62L1152.86 823.62L1152.86 818.507z"/>
-<path class="l5" d="M1071.06 859.407L1076.18 859.407L1076.18 864.519L1071.06 864.519L1071.06 859.407z"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1071.06 348.16L1076.18 348.16L1076.18 353.272L1071.06 353.272L1071.06 348.16z"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1009.71 389.059L1014.83 389.059L1014.83 394.172L1009.71 394.172L1009.71 389.059z"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1152.86 389.059L1157.98 389.059L1157.98 394.172L1152.86 394.172L1152.86 389.059z"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1071.06 429.959L1076.18 429.959L1076.18 435.072L1071.06 435.072L1071.06 429.959z"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1316.46 348.16L1321.57 348.16L1321.57 353.272L1316.46 353.272L1316.46 348.16z"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1255.11 389.059L1260.22 389.059L1260.22 394.172L1255.11 394.172L1255.11 389.059z"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1398.26 389.059L1403.37 389.059L1403.37 394.172L1398.26 394.172L1398.26 389.059z"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1316.46 429.959L1321.57 429.959L1321.57 435.072L1316.46 435.072L1316.46 429.959z"/>
-<path class="l7" d="M1073.62 780.164L1073.62 800.613"/>
-<path class="l7" d="M1073.62 841.513L1073.62 861.963"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1073.62 350.716L1073.62 371.166"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1073.62 412.065L1073.62 432.515"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1319.02 350.716L1319.02 371.166"/>
-<path class="l2" stroke-dasharray="2.45399,2.45399" d="M1319.02 412.065L1319.02 432.515"/>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" transform="translate(35.7873, 406.099)" >NGSPICE</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 449.957)" >.include ../../../netlist/pex/inverter_magic_pex_3.spice</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 468.253)" >.param VDD=1.5</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 486.548)" >.csparam VDD=VDD</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 504.844)" >.param Vcm=VDD/2</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 523.14)" >.csparam Vcm=Vcm</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 541.436)" >.temp 27</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 559.731)" >.param Cload=10p</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 578.027)" >.param Rload=1k</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 596.323)" >.options savecurrents klu method=gear reltol=1e-3 abstol=1e-15 gmin=1e-15</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 614.618)" >.control</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 651.21)" >save all</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 687.801)" >* Operating Point Analysis</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 706.097)" >op</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 724.393)" >remzerovec</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 742.688)" >write inverter_tb_dc_vout.raw</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 760.984)" >set appendwrite</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 797.575)" >* DC Sweep</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 815.871)" >dc Vgsp 0 $&amp;VDD 1m</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 834.167)" >remzerovec</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 852.463)" >write inverter_tb_dc_vout.raw</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 870.758)" >set appendwrite</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 907.35)" >* Plotting</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 925.645)" >plot vin vout</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 962.237)" >* Measurement</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 980.533)" >meas dc Vgsp_at_Vcm when vout=Vcm</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 998.828)" >print Vgsp_at_Vcm</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 1035.42)" >* Write Data</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 1053.72)" >unset appendwrite</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 1072.01)" >set wr_vecnames</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 1090.31)" >set wr_singlescale</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 1108.6)" >wrdata ../plot_simulations/data/inverter_tb_dc_vout.txt v(vin) v(vout)</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 1145.19)" >*quit</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(46.0123, 1163.49)" >.endc</text>
-<text fill="#222222"  xml:space="preserve" font-size="21.2679" transform="translate(1738.24, 337.077)" >Simulate</text>
-<text fill="#222222"  xml:space="preserve" font-size="21.2679" transform="translate(1738.24, 459.776)" >Load waves</text>
-<text fill="#222222"  xml:space="preserve" font-size="21.2679" transform="translate(1738.24, 398.427)" >Annotate OP</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" transform="translate(1978.53, 324.299)" >MODEL</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(1988.75, 368.157)" >.lib cornerMOSlv.lib mos_tt</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(1988.75, 386.453)" >.lib cornerMOShv.lib mos_tt</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(1988.75, 404.749)" >.lib cornerRES.lib res_typ</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(1988.75, 423.045)" >.lib cornerDIO.lib dio_tt</text>
-<text fill="#222222"  xml:space="preserve" font-size="10.6339" transform="translate(1339.47, 637.723)" >VDD</text>
-<text fill="#222222"  xml:space="preserve" font-size="10.6339" transform="translate(1339.47, 663.285)" >{VDD}</text>
-<text fill="#0099cc"  xml:space="preserve" font-size="10.6339" transform="translate(1326.69, 733.582)" >GND</text>
-<text fill="#0099cc"  xml:space="preserve" font-size="10.6339" transform="translate(1306.24, 549.533)" >VDD</text>
-<text fill="#0099cc"  xml:space="preserve" font-size="17.546" transform="translate(1408.49, 828.687)" >vout</text>
-<text fill="#0099cc"  xml:space="preserve" font-size="17.546" transform="translate(855.902, 828.687)" >vin</text>
-<text fill="#0099cc"  xml:space="preserve" font-size="10.6339" transform="translate(958.589, 938.081)" >GND</text>
-<text fill="#0099cc"  xml:space="preserve" font-size="10.6339" transform="translate(1081.29, 938.081)" >GND</text>
-<text fill="#666600"  xml:space="preserve" font-size="10.6339" transform="translate(1204.66, 855.003)" >1</text>
-<text fill="#666600"  xml:space="preserve" font-size="10.6339" transform="translate(1204.66, 898.459)" >2</text>
-<text fill="#222222"  xml:space="preserve" font-size="10.6339" transform="translate(1232.11, 862.672)" >C1</text>
-<text fill="#222222"  xml:space="preserve" font-size="10.6339" transform="translate(1232.11, 875.453)" >{Cload}</text>
-<text fill="#222222"  xml:space="preserve" font-size="10.6339" transform="translate(1232.11, 888.234)" >m=1</text>
-<text fill="#aaaaaa"  xml:space="preserve" font-size="10.6339" transform="translate(1301.79, 855.003)" >1</text>
-<text fill="#aaaaaa"  xml:space="preserve" font-size="10.6339" transform="translate(1301.79, 898.459)" >2</text>
-<text fill="#aaaaaa"  xml:space="preserve" font-size="10.6339" transform="translate(1334.36, 862.672)" >R1</text>
-<text fill="#aaaaaa"  xml:space="preserve" font-size="10.6339" transform="translate(1334.36, 875.453)" >{Rload}</text>
-<text fill="#aaaaaa"  xml:space="preserve" font-size="10.6339" transform="translate(1334.36, 888.234)" >m=1</text>
-<text fill="#0099cc"  xml:space="preserve" font-size="10.6339" transform="translate(1060.84, 692.682)" >VDD</text>
-<text fill="#0099cc"  xml:space="preserve" font-size="10.6339" transform="translate(1224.44, 938.081)" >GND</text>
-<text fill="#0099cc"  xml:space="preserve" font-size="10.6339" transform="translate(1326.69, 938.081)" >GND</text>
-<text fill="#222222"  xml:space="preserve" font-size="10.6339" transform="translate(971.37, 862.672)" >Vgsp</text>
-<text fill="#222222"  xml:space="preserve" font-size="10.6339" transform="translate(971.37, 888.234)" >0</text>
-<text fill="#222222"  xml:space="preserve" font-size="10.6339" transform="translate(1044.87, 781.895)" >VDD</text>
-<text fill="#222222"  xml:space="preserve" font-size="10.6339" transform="translate(1037.83, 824.073)" >vin</text>
-<text fill="#222222"  xml:space="preserve" font-size="10.6339" transform="translate(1075.18, 824.073)" >vout</text>
-<text fill="#222222"  xml:space="preserve" font-size="10.6339" transform="translate(1044.22, 867.529)" >VSS</text>
-<text fill="#222222"  xml:space="preserve" font-size="10.6339" transform="translate(1099.05, 783.684)" >inverter</text>
-<text fill="#222222"  xml:space="preserve" font-size="10.6339" transform="translate(1098.54, 766.886)" >x1</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" transform="translate(1671.78, 222.05)" >SAVE</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.9509" style="font-family:Monospace;" transform="translate(1682, 265.908)" >.include [file rootname [file tail [xschem get schname]]].save</text>
-<text fill="#aaaaaa"  xml:space="preserve" font-size="10.6339" transform="translate(1044.87, 352.447)" >VDD</text>
-<text fill="#aaaaaa"  xml:space="preserve" font-size="10.6339" transform="translate(1037.83, 394.625)" >vin</text>
-<text fill="#aaaaaa"  xml:space="preserve" font-size="10.6339" transform="translate(1075.18, 394.625)" >vout</text>
-<text fill="#aaaaaa"  xml:space="preserve" font-size="10.6339" transform="translate(1044.22, 438.081)" >VSS</text>
-<text fill="#aaaaaa"  xml:space="preserve" font-size="10.6339" transform="translate(1099.05, 354.236)" >inverter</text>
-<text fill="#aaaaaa"  xml:space="preserve" font-size="10.6339" transform="translate(1098.54, 337.438)" >x2</text>
-<text fill="#aaaaaa"  xml:space="preserve" font-size="10.6339" transform="translate(1290.27, 352.447)" >VDD</text>
-<text fill="#aaaaaa"  xml:space="preserve" font-size="10.6339" transform="translate(1283.23, 394.625)" >vin</text>
-<text fill="#aaaaaa"  xml:space="preserve" font-size="10.6339" transform="translate(1320.58, 394.625)" >vout</text>
-<text fill="#aaaaaa"  xml:space="preserve" font-size="10.6339" transform="translate(1289.62, 438.081)" >VSS</text>
-<text fill="#aaaaaa"  xml:space="preserve" font-size="10.6339" transform="translate(1344.45, 354.236)" >inverter_pex</text>
-<text fill="#aaaaaa"  xml:space="preserve" font-size="10.6339" transform="translate(1343.94, 337.438)" >x3</text>
-<path class="l1" d="M1319.02 575.665L1319.02 616.564"/>
-<path class="l1" d="M1319.02 677.914L1319.02 718.814"/>
-<path class="l1" d="M950.92 821.063L950.92 841.513"/>
-<path class="l1" d="M889.571 821.063L950.92 821.063"/>
-<path class="l1" d="M950.92 821.063L1012.27 821.063"/>
-<path class="l1" d="M1319.02 821.063L1400.82 821.063"/>
-<path class="l1" d="M950.92 902.863L950.92 923.313"/>
-<path class="l1" d="M1216.77 821.063L1216.77 841.513"/>
-<path class="l1" d="M1155.42 821.063L1216.77 821.063"/>
-<path class="l1" d="M1216.77 902.863L1216.77 923.313"/>
-<path class="l1" d="M1319.02 821.063L1319.02 841.513"/>
-<path class="l1" d="M1216.77 821.063L1319.02 821.063"/>
-<path class="l1" d="M1319.02 902.863L1319.02 923.313"/>
-<path class="l1" d="M1073.62 718.814L1073.62 780.164"/>
-<path class="l1" d="M1073.62 861.963L1073.62 923.313"/>
-<circle class="l1" cx="1216.77" cy="821.063" r="3.78323"/>
-<circle class="l1" cx="950.92" cy="821.063" r="3.78323"/>
-<circle class="l1" cx="950.92" cy="821.063" r="3.78323"/>
-<circle class="l1" cx="950.92" cy="821.063" r="3.78323"/>
-<circle class="l1" cx="1216.77" cy="821.063" r="3.78323"/>
-<circle class="l1" cx="1319.02" cy="821.063" r="3.78323"/>
-<circle class="l1" cx="1319.02" cy="821.063" r="3.78323"/>
-<circle class="l1" cx="1216.77" cy="821.063" r="3.78323"/>
-<circle class="l1" cx="1319.02" cy="821.063" r="3.78323"/>
+<path class="l4" d="M20 320L90 320"/>
+<path class="l4" d="M20 320L20 340"/>
+<path class="l4" d="M2190 200L2160 187.5L2160 195L2130 195L2140 200L2130 205L2160 205L2160 212.5L2190 200"/>
+<path class="l4" d="M2190 320L2160 307.5L2160 315L2130 315L2140 320L2130 325L2160 325L2160 332.5L2190 320"/>
+<path class="l4" d="M2190 260L2160 247.5L2160 255L2130 255L2140 260L2130 265L2160 265L2160 272.5L2190 260"/>
+<path class="l4" d="M1620 190L1690 190"/>
+<path class="l4" d="M1620 190L1620 210"/>
+<path class="l4" d="M1282.5 527.5L1287.5 527.5"/>
+<path class="l4" d="M1285 525L1285 530"/>
+<path class="l4" d="M1280 520L1280 580"/>
+<circle class="l4" cx="1280" cy="550" r="15" style="fill:none;" />
+<path class="l4" d="M1280 620L1280 632.5"/>
+<path class="l4" d="M1275 632.5L1285 632.5"/>
+<path class="l4" d="M1280 637.5L1285 632.5"/>
+<path class="l4" d="M1275 632.5L1280 637.5"/>
+<path class="l4" d="M1280 460L1280 480"/>
+<path class="l4" d="M1270 460L1290 460"/>
+<path class="l4" d="M920 820L920 832.5"/>
+<path class="l4" d="M915 832.5L925 832.5"/>
+<path class="l4" d="M920 837.5L925 832.5"/>
+<path class="l4" d="M915 832.5L920 837.5"/>
+<path class="l4" d="M1040 820L1040 832.5"/>
+<path class="l4" d="M1035 832.5L1045 832.5"/>
+<path class="l4" d="M1040 837.5L1045 832.5"/>
+<path class="l4" d="M1035 832.5L1040 837.5"/>
+<path class="l4" d="M1180 775L1180 800"/>
+<path class="l4" d="M1180 740L1180 765"/>
+<path class="l4" d="M1170 765L1190 765"/>
+<path class="l4" d="M1170 775L1190 775"/>
+<path class="l4" d="M1182.5 747.5L1187.5 747.5"/>
+<path class="l4" d="M1185 745L1185 750"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1280 790L1280 800"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1280 790L1287.5 787.5"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1272.5 782.5L1287.5 787.5"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1272.5 782.5L1287.5 777.5"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1272.5 772.5L1287.5 777.5"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1272.5 772.5L1287.5 767.5"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1272.5 762.5L1287.5 767.5"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1272.5 762.5L1287.5 757.5"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1272.5 752.5L1287.5 757.5"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1272.5 752.5L1280 750"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1280 740L1280 750"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1282.5 747.5L1287.5 747.5"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1285 745L1285 750"/>
+<path class="l4" d="M1040 600L1040 620"/>
+<path class="l4" d="M1030 600L1050 600"/>
+<path class="l4" d="M1180 820L1180 832.5"/>
+<path class="l4" d="M1175 832.5L1185 832.5"/>
+<path class="l4" d="M1180 837.5L1185 832.5"/>
+<path class="l4" d="M1175 832.5L1180 837.5"/>
+<path class="l4" d="M1280 820L1280 832.5"/>
+<path class="l4" d="M1275 832.5L1285 832.5"/>
+<path class="l4" d="M1280 837.5L1285 832.5"/>
+<path class="l4" d="M1275 832.5L1280 837.5"/>
+<path class="l4" d="M922.5 747.5L927.5 747.5"/>
+<path class="l4" d="M925 745L925 750"/>
+<path class="l4" d="M920 740L920 800"/>
+<circle class="l4" cx="920" cy="770" r="15" style="fill:none;" />
+<path class="l4" d="M980 720L1000 720"/>
+<path class="l4" d="M1100 720L1120 720"/>
+<path class="l4" d="M1000 680L1000 760"/>
+<path class="l4" d="M1000 760L1080 720"/>
+<path class="l4" d="M1000 680L1080 720"/>
+<path class="l4" d="M1095.4 720L1100 720"/>
+<circle class="l4" cx="1087.92" cy="720" r="7.51157" style="fill:none;" />
+<path class="l4" d="M1620 60L1690 60"/>
+<path class="l4" d="M1620 60L1620 80"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M980 300L1000 300"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1100 300L1120 300"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1000 260L1000 340"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1000 340L1080 300"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1000 260L1080 300"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1095.4 300L1100 300"/>
+<circle class="l2" cx="1087.92" cy="300" r="7.51157" stroke-dasharray="2.4,2.4" style="fill:none;" />
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1220 300L1240 300"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1340 300L1360 300"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1240 260L1240 340"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1240 340L1320 300"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1240 260L1320 300"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1335.4 300L1340 300"/>
+<circle class="l2" cx="1327.92" cy="300" r="7.51157" stroke-dasharray="2.4,2.4" style="fill:none;" />
+<path class="l5" d="M1277.5 517.5L1282.5 517.5L1282.5 522.5L1277.5 522.5L1277.5 517.5z"/>
+<path class="l5" d="M1277.5 577.5L1282.5 577.5L1282.5 582.5L1277.5 582.5L1277.5 577.5z"/>
+<path class="l5" d="M1277.5 617.5L1282.5 617.5L1282.5 622.5L1277.5 622.5L1277.5 617.5z"/>
+<path class="l5" d="M1277.5 477.5L1282.5 477.5L1282.5 482.5L1277.5 482.5L1277.5 477.5z"/>
+<path class="l5" d="M1358.75 718.75L1361.25 718.75L1361.25 721.25L1358.75 721.25L1358.75 718.75z"/>
+<path class="l5" d="M858.75 718.75L861.25 718.75L861.25 721.25L858.75 721.25L858.75 718.75z"/>
+<path class="l5" d="M917.5 817.5L922.5 817.5L922.5 822.5L917.5 822.5L917.5 817.5z"/>
+<path class="l5" d="M1037.5 817.5L1042.5 817.5L1042.5 822.5L1037.5 822.5L1037.5 817.5z"/>
+<path class="l5" d="M1177.5 737.5L1182.5 737.5L1182.5 742.5L1177.5 742.5L1177.5 737.5z"/>
+<path class="l5" d="M1177.5 797.5L1182.5 797.5L1182.5 802.5L1177.5 802.5L1177.5 797.5z"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1277.5 737.5L1282.5 737.5L1282.5 742.5L1277.5 742.5L1277.5 737.5z"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1277.5 797.5L1282.5 797.5L1282.5 802.5L1277.5 802.5L1277.5 797.5z"/>
+<path class="l5" d="M1037.5 617.5L1042.5 617.5L1042.5 622.5L1037.5 622.5L1037.5 617.5z"/>
+<path class="l5" d="M1177.5 817.5L1182.5 817.5L1182.5 822.5L1177.5 822.5L1177.5 817.5z"/>
+<path class="l5" d="M1277.5 817.5L1282.5 817.5L1282.5 822.5L1277.5 822.5L1277.5 817.5z"/>
+<path class="l5" d="M917.5 737.5L922.5 737.5L922.5 742.5L917.5 742.5L917.5 737.5z"/>
+<path class="l5" d="M917.5 797.5L922.5 797.5L922.5 802.5L917.5 802.5L917.5 797.5z"/>
+<path class="l5" d="M1037.5 677.5L1042.5 677.5L1042.5 682.5L1037.5 682.5L1037.5 677.5z"/>
+<path class="l5" d="M977.5 717.5L982.5 717.5L982.5 722.5L977.5 722.5L977.5 717.5z"/>
+<path class="l5" d="M1117.5 717.5L1122.5 717.5L1122.5 722.5L1117.5 722.5L1117.5 717.5z"/>
+<path class="l5" d="M1037.5 757.5L1042.5 757.5L1042.5 762.5L1037.5 762.5L1037.5 757.5z"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1037.5 257.5L1042.5 257.5L1042.5 262.5L1037.5 262.5L1037.5 257.5z"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M977.5 297.5L982.5 297.5L982.5 302.5L977.5 302.5L977.5 297.5z"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1117.5 297.5L1122.5 297.5L1122.5 302.5L1117.5 302.5L1117.5 297.5z"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1037.5 337.5L1042.5 337.5L1042.5 342.5L1037.5 342.5L1037.5 337.5z"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1277.5 257.5L1282.5 257.5L1282.5 262.5L1277.5 262.5L1277.5 257.5z"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1217.5 297.5L1222.5 297.5L1222.5 302.5L1217.5 302.5L1217.5 297.5z"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1357.5 297.5L1362.5 297.5L1362.5 302.5L1357.5 302.5L1357.5 297.5z"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1277.5 337.5L1282.5 337.5L1282.5 342.5L1277.5 342.5L1277.5 337.5z"/>
+<path class="l7" d="M1040 680L1040 700"/>
+<path class="l7" d="M1040 740L1040 760"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1040 260L1040 280"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1040 320L1040 340"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1280 260L1280 280"/>
+<path class="l2" stroke-dasharray="2.4,2.4" d="M1280 320L1280 340"/>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" transform="translate(25, 314.165)" >NGSPICE</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 357.058)" >* {% set NL_raw %}</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 392.844)" >* {% endset %}</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 410.738)" >* {% set NL = NL_raw | replace('*', '') %}</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 428.631)" >* {{ NL }}.param VDD={{ VDD }}</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 446.524)" >* {{ NL }}.temp {{ temp }}</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 464.417)" >* {{ NL }}.param Cload={{ Cload }}</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 482.31)" >* {{ NL }}.options seed={{ seed }}</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 500.204)" >* {% if False %}</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 518.097)" >.param VDD=1.5</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 535.99)" >.temp 27</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 553.883)" >.param Cload=10p</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 571.776)" >* {% endif %}</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 589.67)" >.csparam VDD=VDD</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 607.563)" >.param Vcm=VDD/2</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 625.456)" >.csparam Vcm=Vcm</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 643.349)" >.param Rload=1k</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 661.242)" >.options savecurrents klu method=gear reltol=1e-3 abstol=1e-15 gmin=1e-15</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 679.136)" >.control</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 714.922)" >save all</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 750.708)" >* {% if False %}</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 768.602)" >* Operating Point Analysis</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 786.495)" >op</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 804.388)" >remzerovec</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 822.281)" >write inverter_tb_dc_vout.raw</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 840.174)" >set appendwrite</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 858.068)" >* {% endif %}</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 893.854)" >* DC Sweep</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 911.747)" >dc Vgsp 0 $&amp;VDD 1m</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 929.64)" >* {% if False %}</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 947.534)" >remzerovec</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 965.427)" >write inverter_tb_dc_vout.raw</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 983.32)" >* {% endif %}</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 1019.11)" >* Measurement</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 1037)" >meas dc Vgsp_at_Vcm when vout=Vcm</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 1054.89)" >print Vgsp_at_Vcm</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 1090.68)" >* {% if False %}</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 1108.57)" >* Plotting</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 1126.47)" >plot vin vout</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 1162.25)" >* Write Data</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 1180.15)" >unset appendwrite</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 1198.04)" >set wr_vecnames</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 1215.93)" >set wr_singlescale</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 1233.82)" >wrdata ../plot_simulations/data/inverter_tb_dc_vout.txt v(vin) v(vout)</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 1251.72)" >* {% endif %}</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 1287.5)" >*quit</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(35, 1305.4)" >.endc</text>
+<text fill="#222222"  xml:space="preserve" font-size="20.8" transform="translate(2200, 206.886)" >Simulate</text>
+<text fill="#222222"  xml:space="preserve" font-size="20.8" transform="translate(2200, 326.886)" >Load waves</text>
+<text fill="#222222"  xml:space="preserve" font-size="20.8" transform="translate(2200, 266.886)" >Annotate OP</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" transform="translate(1625, 184.165)" >MODEL</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(1635, 227.058)" >* {% if False %}</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(1635, 244.951)" >.lib cornerMOSlv.lib mos_tt</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(1635, 262.844)" >.lib cornerMOShv.lib mos_tt</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(1635, 280.738)" >* {% endif %}</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(1635, 298.631)" >* {{ NL }}.lib cornerMOSlv.lib mos_{{ corner_mos }}</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(1635, 316.524)" >* {{ NL }}.lib cornerMOShv.lib mos_{{ corner_mos }}</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(1635, 334.417)" >.lib cornerRES.lib res_typ</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(1635, 352.31)" >.lib cornerDIO.lib dio_tt</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(1635, 370.204)" >.include [xschem get current_dirname]/../../netlist/pex/inverter_magic_pex_3.spice</text>
+<text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1300, 540.693)" >VDD</text>
+<text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1300, 565.693)" >{VDD}</text>
+<text fill="#0099cc"  xml:space="preserve" font-size="10.4" transform="translate(1287.5, 634.443)" >GND</text>
+<text fill="#0099cc"  xml:space="preserve" font-size="10.4" transform="translate(1267.5, 454.443)" >VDD</text>
+<text fill="#0099cc"  xml:space="preserve" font-size="17.16" transform="translate(1367.5, 727.456)" >vout</text>
+<text fill="#0099cc"  xml:space="preserve" font-size="17.16" transform="translate(826.5, 727.456)" >vin</text>
+<text fill="#0099cc"  xml:space="preserve" font-size="10.4" transform="translate(927.5, 834.443)" >GND</text>
+<text fill="#0099cc"  xml:space="preserve" font-size="10.4" transform="translate(1047.5, 834.443)" >GND</text>
+<text fill="#666600"  xml:space="preserve" font-size="10.4" transform="translate(1168, 753.193)" >1</text>
+<text fill="#666600"  xml:space="preserve" font-size="10.4" transform="translate(1168, 795.693)" >2</text>
+<text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1195, 760.693)" >C1</text>
+<text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1195, 773.193)" >{Cload}</text>
+<text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1195, 785.693)" >m=1</text>
+<text fill="#aaaaaa"  xml:space="preserve" font-size="10.4" transform="translate(1263, 753.193)" >1</text>
+<text fill="#aaaaaa"  xml:space="preserve" font-size="10.4" transform="translate(1263, 795.693)" >2</text>
+<text fill="#aaaaaa"  xml:space="preserve" font-size="10.4" transform="translate(1295, 760.693)" >R1</text>
+<text fill="#aaaaaa"  xml:space="preserve" font-size="10.4" transform="translate(1295, 773.193)" >{Rload}</text>
+<text fill="#aaaaaa"  xml:space="preserve" font-size="10.4" transform="translate(1295, 785.693)" >m=1</text>
+<text fill="#0099cc"  xml:space="preserve" font-size="10.4" transform="translate(1027.5, 594.443)" >VDD</text>
+<text fill="#0099cc"  xml:space="preserve" font-size="10.4" transform="translate(1187.5, 834.443)" >GND</text>
+<text fill="#0099cc"  xml:space="preserve" font-size="10.4" transform="translate(1287.5, 834.443)" >GND</text>
+<text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(940, 760.693)" >Vgsp</text>
+<text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(940, 785.693)" >0</text>
+<text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1011.38, 681.693)" >VDD</text>
+<text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1005, 722.943)" >vin</text>
+<text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1042, 722.943)" >vout</text>
+<text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1011.25, 765.443)" >VSS</text>
+<text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1064.88, 683.443)" >inverter</text>
+<text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1064.38, 667.014)" >x1</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" transform="translate(1625, 54.1648)" >SAVE</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(1635, 97.058)" >* {% if False %}</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(1635, 114.951)" >.include [file rootname [file tail [xschem get schname]]].save</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.6" style="font-family:Monospace;" transform="translate(1635, 132.844)" >* {% endif %}</text>
+<text fill="#aaaaaa"  xml:space="preserve" font-size="10.4" transform="translate(1011.38, 261.693)" >VDD</text>
+<text fill="#aaaaaa"  xml:space="preserve" font-size="10.4" transform="translate(1005, 302.943)" >vin</text>
+<text fill="#aaaaaa"  xml:space="preserve" font-size="10.4" transform="translate(1042, 302.943)" >vout</text>
+<text fill="#aaaaaa"  xml:space="preserve" font-size="10.4" transform="translate(1011.25, 345.443)" >VSS</text>
+<text fill="#aaaaaa"  xml:space="preserve" font-size="10.4" transform="translate(1064.88, 263.443)" >inverter</text>
+<text fill="#aaaaaa"  xml:space="preserve" font-size="10.4" transform="translate(1064.38, 247.014)" >x2</text>
+<text fill="#aaaaaa"  xml:space="preserve" font-size="10.4" transform="translate(1251.38, 261.693)" >VDD</text>
+<text fill="#aaaaaa"  xml:space="preserve" font-size="10.4" transform="translate(1245, 302.943)" >vin</text>
+<text fill="#aaaaaa"  xml:space="preserve" font-size="10.4" transform="translate(1282, 302.943)" >vout</text>
+<text fill="#aaaaaa"  xml:space="preserve" font-size="10.4" transform="translate(1251.25, 345.443)" >VSS</text>
+<text fill="#aaaaaa"  xml:space="preserve" font-size="10.4" transform="translate(1304.88, 263.443)" >inverter_pex</text>
+<text fill="#aaaaaa"  xml:space="preserve" font-size="10.4" transform="translate(1304.38, 247.014)" >x3</text>
+<path class="l1" d="M1280 480L1280 520"/>
+<path class="l1" d="M1280 580L1280 620"/>
+<path class="l1" d="M920 720L920 740"/>
+<path class="l1" d="M860 720L920 720"/>
+<path class="l1" d="M920 720L980 720"/>
+<path class="l1" d="M1280 720L1360 720"/>
+<path class="l1" d="M920 800L920 820"/>
+<path class="l1" d="M1180 720L1180 740"/>
+<path class="l1" d="M1120 720L1180 720"/>
+<path class="l1" d="M1180 800L1180 820"/>
+<path class="l1" d="M1280 720L1280 740"/>
+<path class="l1" d="M1180 720L1280 720"/>
+<path class="l1" d="M1280 800L1280 820"/>
+<path class="l1" d="M1040 620L1040 680"/>
+<path class="l1" d="M1040 760L1040 820"/>
+<circle class="l1" cx="920" cy="720" r="3.7"/>
+<circle class="l1" cx="1280" cy="720" r="3.7"/>
+<circle class="l1" cx="1180" cy="720" r="3.7"/>
 </svg>
