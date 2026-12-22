@@ -614,19 +614,21 @@ make render-gds
 
 ### Design Rule Check (DRC)
 
-`klayout-drc`, `magic-drc` and `gdscheck-drc` are those of the [inverter](../inverter/README.md#design-rule-check-drc), with `CELL`, `DRC_LEVEL`, `GDSCHECK_SUITE`, `GDSCHECK_DECKS` and `DRC_JOBS`. `klayout-drc-regular` is added:
+`klayout-drc`, `magic-drc`, `gdscheck-drc` and `davinci-drc` are those of the [inverter](../inverter/README.md#design-rule-check-drc), with `CELL`, `DRC_LEVEL`, `GDSCHECK_SUITE`, `GDSCHECK_DECKS` and `DRC_JOBS`. `klayout-drc-regular` is added:
 
 ```sh
 make klayout-drc CELL=vco_bias      # KLayout DRC at the macro level
 make klayout-drc-regular            # KLayout DRC of vco_top at the regular level, only density may fail
 make gdscheck-drc CELL=vco_top      # gdscheck DRC
 make gdscheck-drc-all               # gdscheck DRC of all seven cells, stops at vco_var (see below)
+make davinci-drc CELL=vco_top       # DaVinci DRC
+make davinci-drc-all                # DaVinci DRC of all seven cells
 make magic-drc CELL=vco_buf         # Magic DRC, not part of any flow
 ```
 
 The KLayout `macro` level of `klayout-drc` leaves out the density rules, and with them rules a macro has to meet on its own, such as the minimum metal areas `Mn.d` and `pSD.b`. So `klayout-drc-regular` runs the `regular` level, and [`check_drc_regular.py`](scripts/check_drc_regular.py) reads every report of the run, the extra rules, the density and the antenna check in their subfolders included, and fails on any rule but the global densities, which only the chip's fill can meet. `sak-drc.sh` itself exits with an error on the density rules of any macro without fill, so the target ignores its exit status and the script decides. `klayout-verify-all` runs it on `vco_top`.
 
-KLayout passes all seven cells at the macro level and `vco_top` at the regular level but for density. gdscheck 0.2.0 does not pass `vco_var`, `vco_core` and `vco_top`: 804 items on `sg13_hv_svaricap`, such as `Cnt.j`, `Cnt.e` and `Gat.a3`. A bare PCell with `Nx=1` reports the same rules 46 times and KLayout passes it, so they belong to the PDK's cell or gdscheck's rule deck ([gdscheck#55](https://github.com/aesc-silicon/gdscheck/issues/55)). Until a fix is in the image, `gdscheck-drc-all` and `make all` stop at `vco_var`, so run the targets after it by hand. The flows leave the Magic DRC out until the PDK's cells are clean in it, as in the inverter: `vco_var`, `vco_core` and `vco_top` report `LU.d` on `sg13_hv_svaricap`. A bare PCell, with none of this macro's wiring, reports the same rule and KLayout passes it, so it belongs to the PDK's cell or Magic's rule deck and gets fixed upstream.
+KLayout and DaVinci pass all seven cells at the macro level, and KLayout `vco_top` at the regular level but for density. gdscheck 0.2.0 does not pass `vco_var`, `vco_core` and `vco_top`: 804 items on `sg13_hv_svaricap`, such as `Cnt.j`, `Cnt.e` and `Gat.a3`. A bare PCell with `Nx=1` reports the same rules 46 times and KLayout passes it, so they belong to the PDK's cell or gdscheck's rule deck ([gdscheck#55](https://github.com/aesc-silicon/gdscheck/issues/55)). Until a fix is in the image, `gdscheck-drc-all` and `make all` stop at `vco_var`, so run the targets after it by hand. The flows leave the Magic DRC out until the PDK's cells are clean in it, as in the inverter: `vco_var`, `vco_core` and `vco_top` report `LU.d` on `sg13_hv_svaricap`. A bare PCell, with none of this macro's wiring, reports the same rule and KLayout passes it, so it belongs to the PDK's cell or Magic's rule deck and gets fixed upstream.
 
 
 ### Current Density
@@ -758,17 +760,17 @@ make klayout-verify CELL=vco_feed
 make klayout-verify-all
 ```
 
-| Cell | KLayout | gdscheck | Magic |
-| --- | --- | --- | --- |
-| `vco_bias` | DRC, LVS, `check-mom` | DRC | LVS without the `cap_cmomf`, PEX |
-| `vco_feed` | DRC, LVS | DRC | LVS, PEX |
-| `vco_buf` | DRC, LVS, `check-mom` | DRC | LVS without the `cap_cmomf`, PEX |
-| `vco_var` | DRC, LVS | DRC | |
-| `vco_ind` | DRC, LVS, `check-coil-tap` | DRC | |
-| `vco_core` | DRC, LVS, `check-mom` | DRC | |
-| `vco_top` | DRC, regular DRC, LVS, `check-coil-tap` of the `vdd_core` feed, PEX without the coil and the varactor array (`klayout-pex-leads`) | DRC | PEX for the pin list of the Verilog stub |
+| Cell | KLayout | gdscheck | DaVinci | Magic |
+| --- | --- | --- | --- | --- |
+| `vco_bias` | DRC, LVS, `check-mom` | DRC | DRC | LVS without the `cap_cmomf`, PEX |
+| `vco_feed` | DRC, LVS | DRC | DRC | LVS, PEX |
+| `vco_buf` | DRC, LVS, `check-mom` | DRC | DRC | LVS without the `cap_cmomf`, PEX |
+| `vco_var` | DRC, LVS | DRC | DRC | |
+| `vco_ind` | DRC, LVS, `check-coil-tap` | DRC | DRC | |
+| `vco_core` | DRC, LVS, `check-mom` | DRC | DRC | |
+| `vco_top` | DRC, regular DRC, LVS, `check-coil-tap` of the `vdd_core` feed, PEX without the coil and the varactor array (`klayout-pex-leads`) | DRC | DRC | PEX for the pin list of the Verilog stub |
 
-`klayout-verify-all`, `gdscheck-drc-all` and `magic-verify-all` run exactly that. The gaps have three reasons:
+`klayout-verify-all`, `gdscheck-drc-all`, `davinci-drc-all` and `magic-verify-all` run exactly that. The gaps have three reasons:
 
 - **Magic extracts `sg13_hv_svaricap` as two two-terminal halves** and extracts no device for the coil or for `cap_cmomf`, so Netgen cannot compare a cell that holds the varactor or the coil, and compares the buffer without its coupling caps.
 - **`klayout-verify` leaves `klayout-pex` out.** The 2.5D engine of KPEX extracts every cell, but the pin reorder fails on `vco_ind`, as its netlist keeps the layout labels `LA`, `LB` and `LC` and the pins of `vco_ind.sym` are `la`, `lb` and `lc`. No testbench reads these cell netlists: the post-layout netlist is the one of `klayout-pex-leads`, whose Magic engine could not keep the varactor array anyway. Magic writes the varactor as a `veriloga` device, and KPEX's parser of the `.ext` file stops on `'veriloga' is not a valid DeviceType`.
@@ -791,7 +793,7 @@ make magic-verify-all          # LVS (without cap_cmomf) and PEX of the bias, th
 make all
 ```
 
-Runs `klayout-script-all`, `klayout-verify-all`, `gdscheck-drc-all`, `magic-verify-all`, `build-top`, `sim-all`, `check-via-redundancy`, `current-view` and `check-current-density`: the inverter's chain, which first writes the layouts from their scripts. Until gdscheck passes the varactor (see [Design Rule Check (DRC)](#design-rule-check-drc)), it stops at `gdscheck-drc-all`, and `make magic-verify-all build-top sim-all check-via-redundancy current-view check-current-density` runs the rest. It took about 27 minutes on a compute host before `current-view` added its two start-up transients. As in the inverter, verification runs before the simulations, so the post-layout testbench reads the extraction of this run. The EM simulation of the coil, the corners, the power-up transient and the transient noise are not part of it.
+Runs `klayout-script-all`, `klayout-verify-all`, `gdscheck-drc-all`, `davinci-drc-all`, `magic-verify-all`, `build-top`, `sim-all`, `check-via-redundancy`, `current-view` and `check-current-density`: the inverter's chain, which first writes the layouts from their scripts. Until gdscheck passes the varactor (see [Design Rule Check (DRC)](#design-rule-check-drc)), it stops at `gdscheck-drc-all`, and `make davinci-drc-all magic-verify-all build-top sim-all check-via-redundancy current-view check-current-density` runs the rest. It took about 27 minutes on a compute host before `current-view` added its two start-up transients. As in the inverter, verification runs before the simulations, so the post-layout testbench reads the extraction of this run. The EM simulation of the coil, the corners, the power-up transient and the transient noise are not part of it.
 
 
 ### Clean
