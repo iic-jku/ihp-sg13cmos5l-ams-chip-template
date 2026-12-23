@@ -320,7 +320,7 @@ Measurements of the fabricated chip go into [measurements/](measurements/), one 
 
 ## Xschem Configuration
 
-Xschem reads exactly one `xschemrc` at start-up, and that file decides which symbol libraries are visible and where netlists and simulation output are written. This repository ships one per folder that holds schematics:
+Xschem reads exactly one `xschemrc` at start-up, and that file decides which symbol libraries are visible and where netlists and simulation output are written. This repository ships one per folder that holds schematics, except the Chipify templates, which use the one of the Chipify folder, where Chipify starts Xschem:
 
 | `xschemrc` | Belongs to |
 | --- | --- |
