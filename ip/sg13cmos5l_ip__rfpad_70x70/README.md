@@ -99,7 +99,7 @@ A circuit on its own, higher supply can therefore drive this pad, but `vdd` has 
 | Part | fF | Source |
 | --- | --- | --- |
 | Plate and rings to the shield | 60.7 | Palace, order 3, 2.44 GHz, a separate EM solve whose setup is not in this repo, against 66.6 fF from Magic |
-| All other metal on the node | 84.3 | Magic, `sak-pex.sh -m 2`, 150.95 fF in total less Magic's plate term |
+| All other metal on the node | 84.3 | Magic, `sak-pex.sh --mode 2`, 150.95 fF in total less Magic's plate term |
 | `diodevss_2kv` at 0.6 V | 27.2 | PDK model card |
 | `diodevdd_2kv` at 0.6 V to `vdd` | 24.7 | PDK model card |
 
