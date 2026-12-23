@@ -1,4 +1,4 @@
-Via redundancy of chip_top_logo_fill in layout/chip_top_logo_fill.gds.gz (PDK ihp-sg13cmos5l, 86.2 s)
+Via redundancy of chip_top_logo_fill in layout/chip_top_logo_fill.gds.gz (PDK ihp-sg13cmos5l, 85.0 s)
 Black boxes: *, kept: VIA_* chip_top
 Nets checked: 262, cuts: 43473, black-box instances: 42123
 Net-opening single cuts: 567 (0 with room for a second cut, 567 without)
@@ -225,12 +225,8 @@ Cuts (567 of 567):
   Via1 at (473.76, 953.4) on sg13cmos5l_dlygate4sd3_1/X, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
   Via1 at (625.44, 848.82) on sg13cmos5l_dlygate4sd3_1/X, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
   Via1 at (536.16, 436.38) on sg13cmos5l_xnor2_1/A, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
-  Via1 at (537.6, 436.8) on sg13cmos5l_xnor2_1/A, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
-  Via1 at (537.6, 440.58) on sg13cmos5l_xnor2_1/A, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
   Via1 at (570.72, 436.8) on sg13cmos5l_xnor2_1/A, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
-  Via1 at (715.2, 436.38) on sg13cmos5l_xnor2_1/A, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
   Via1 at (716.64, 440.58) on sg13cmos5l_xnor2_1/A, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
-  Via1 at (717.6, 439.32) on sg13cmos5l_xnor2_1/A, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
   Via1 at (806.4, 456.12) on sg13cmos5l_xnor2_1/A, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
   Via1 at (813.12, 448.14) on sg13cmos5l_xnor2_1/A, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
   Via1 at (814.08, 446.88) on sg13cmos5l_xnor2_1/A, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
@@ -241,9 +237,9 @@ Cuts (567 of 567):
   Via1 at (568.8, 436.38) on sg13cmos5l_xnor2_1/B, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
   Via1 at (588.48, 440.58) on sg13cmos5l_xnor2_1/B, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
   Via1 at (612.0, 446.88) on sg13cmos5l_xnor2_1/B, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
+  Via1 at (711.84, 443.1) on sg13cmos5l_xnor2_1/B, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
   Via1 at (716.16, 437.64) on sg13cmos5l_xnor2_1/B, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
-  Via1 at (734.4, 433.02) on sg13cmos5l_xnor2_1/B, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
-  Via1 at (738.72, 439.32) on sg13cmos5l_xnor2_1/B, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
+  Via1 at (716.16, 440.58) on sg13cmos5l_xnor2_1/B, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
   Via1 at (813.6, 448.14) on sg13cmos5l_xnor2_1/B, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
   Via1 at (831.84, 458.22) on sg13cmos5l_xnor2_1/B, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
   Via1 at (468.0, 454.44) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
@@ -257,6 +253,8 @@ Cuts (567 of 567):
   Via1 at (514.56, 443.94) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
   Via1 at (515.52, 443.1) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
   Via1 at (529.44, 450.66) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
+  Via1 at (537.6, 436.8) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
+  Via1 at (537.6, 440.58) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
   Via1 at (555.84, 446.88) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
   Via1 at (562.56, 440.58) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
   Via1 at (563.04, 440.58) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
@@ -268,13 +266,15 @@ Cuts (567 of 567):
   Via1 at (686.4, 446.88) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
   Via1 at (709.92, 443.94) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
   Via1 at (710.4, 443.94) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
-  Via1 at (711.84, 443.1) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
+  Via1 at (715.2, 436.38) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
   Via1 at (715.68, 436.38) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
-  Via1 at (716.16, 440.58) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
+  Via1 at (717.6, 439.32) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
   Via1 at (733.92, 433.02) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
+  Via1 at (734.4, 433.02) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
   Via1 at (735.36, 433.86) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
   Via1 at (737.76, 440.58) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
   Via1 at (738.24, 440.58) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
+  Via1 at (738.72, 439.32) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
   Via1 at (745.44, 440.58) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_XY
   Via1 at (745.92, 439.32) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
   Via1 at (757.92, 446.88) on sg13cmos5l_xnor2_1/Y, Metal1 to Metal2, no room, drawn in VIA_Via1_YY
@@ -525,9 +525,9 @@ Cuts (567 of 567):
   Via2 at (568.8, 439.32) on sg13cmos5l_xnor2_1/B, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
   Via2 at (588.48, 440.58) on sg13cmos5l_xnor2_1/B, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
   Via2 at (612.0, 440.58) on sg13cmos5l_xnor2_1/B, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
+  Via2 at (711.84, 440.58) on sg13cmos5l_xnor2_1/B, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
   Via2 at (716.16, 438.48) on sg13cmos5l_xnor2_1/B, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
-  Via2 at (734.4, 439.32) on sg13cmos5l_xnor2_1/B, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
-  Via2 at (738.72, 439.32) on sg13cmos5l_xnor2_1/B, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
+  Via2 at (716.16, 440.58) on sg13cmos5l_xnor2_1/B, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
   Via2 at (813.6, 448.56) on sg13cmos5l_xnor2_1/B, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
   Via2 at (831.84, 448.56) on sg13cmos5l_xnor2_1/B, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
   Via2 at (468.0, 443.94) on sg13cmos5l_xnor2_1/Y, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
@@ -544,13 +544,13 @@ Cuts (567 of 567):
   Via2 at (686.4, 446.88) on sg13cmos5l_xnor2_1/Y, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
   Via2 at (709.92, 450.66) on sg13cmos5l_xnor2_1/Y, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
   Via2 at (710.4, 443.94) on sg13cmos5l_xnor2_1/Y, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
-  Via2 at (711.84, 440.58) on sg13cmos5l_xnor2_1/Y, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
   Via2 at (715.68, 433.86) on sg13cmos5l_xnor2_1/Y, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
-  Via2 at (716.16, 440.58) on sg13cmos5l_xnor2_1/Y, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
   Via2 at (733.92, 433.02) on sg13cmos5l_xnor2_1/Y, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
+  Via2 at (734.4, 439.32) on sg13cmos5l_xnor2_1/Y, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
   Via2 at (735.36, 433.86) on sg13cmos5l_xnor2_1/Y, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
   Via2 at (737.76, 446.88) on sg13cmos5l_xnor2_1/Y, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
   Via2 at (738.24, 440.58) on sg13cmos5l_xnor2_1/Y, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
+  Via2 at (738.72, 439.32) on sg13cmos5l_xnor2_1/Y, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
   Via2 at (745.44, 440.58) on sg13cmos5l_xnor2_1/Y, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
   Via2 at (745.92, 433.02) on sg13cmos5l_xnor2_1/Y, Metal2 to Metal3, no room, drawn in VIA_Via2_YX
   Via2 at (757.92, 440.58) on sg13cmos5l_xnor2_1/Y, Metal2 to Metal3, no room, drawn in VIA_Via2_YX

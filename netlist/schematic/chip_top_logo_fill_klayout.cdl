@@ -5,8 +5,8 @@
 *   eae6cc25600e1a8204cb6f6aa412c1d5 $PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_sram/cdl/RM_IHPSG13_1P_1024x32_c2_bm_bist.cdl
 *   9f379207b7b930af9f37b29225f62c1c macros/inverter/netlist/schematic/inverter_top_klayout.cdl
 *   1f73892ccacbf3969c191f1a4d9bf13b netlist/pnl/chip_top.pnl.v
-*   3104fac5e113986258c973b340c7db30 macros/counter/final/pnl/counter_top.pnl.v
-*   46fe969c6de6a8101e9f839a263fa402 layout/chip_top_logo_fill.gds.gz
+*   73671fd4dd29b115e14c8369fe381258 macros/counter/final/pnl/counter_top.pnl.v
+*   dbe2aec9f41e310db9810bfeeb21fd27 layout/chip_top_logo_fill.gds.gz
 * Changes against the inputs:
 *   card edit: R0 in RM_IHPSG13_1024x32_c2_1P_BITKIT_CELL: w=2.6e-07 -> w=2e-07
 *   card edit: R1 in RM_IHPSG13_1024x32_c2_1P_BITKIT_CELL: w=2.6e-07 -> w=2e-07
@@ -79,10 +79,10 @@
 *   copy under the GDS name: in counter_top, 10 x sg13cmos5l_buf_1 called as sg13cmos5l_buf_1$1
 *   copy under the GDS name: in counter_top, 3 x sg13cmos5l_buf_16 called as sg13cmos5l_buf_16$1
 *   copy under the GDS name: in counter_top, 1 x sg13cmos5l_buf_4 called as sg13cmos5l_buf_4$1
-*   copy under the GDS name: in counter_top, 17 x sg13cmos5l_decap_4 called as sg13cmos5l_decap_4$1
-*   copy under the GDS name: in counter_top, 888 x sg13cmos5l_decap_8 called as sg13cmos5l_decap_8$1
+*   copy under the GDS name: in counter_top, 16 x sg13cmos5l_decap_4 called as sg13cmos5l_decap_4$1
+*   copy under the GDS name: in counter_top, 891 x sg13cmos5l_decap_8 called as sg13cmos5l_decap_8$1
 *   copy under the GDS name: in counter_top, 8 x sg13cmos5l_dfrbpq_1 called as sg13cmos5l_dfrbpq_1$1
-*   copy under the GDS name: in counter_top, 20 x sg13cmos5l_dlygate4sd3_1 called as sg13cmos5l_dlygate4sd3_1$1
+*   copy under the GDS name: in counter_top, 18 x sg13cmos5l_dlygate4sd3_1 called as sg13cmos5l_dlygate4sd3_1$1
 *   copy under the GDS name: in counter_top, 2 x sg13cmos5l_inv_1 called as sg13cmos5l_inv_1$1
 *   copy under the GDS name: in counter_top, 2 x sg13cmos5l_nand2_1 called as sg13cmos5l_nand2_1$1
 *   copy under the GDS name: in counter_top, 2 x sg13cmos5l_nand3_1 called as sg13cmos5l_nand3_1$1
@@ -1168,7 +1168,7 @@ XFILLER_14_63 VDD VSS sg13cmos5l_decap_8$1
 XFILLER_14_7 VDD VSS sg13cmos5l_decap_8$1
 XFILLER_14_82 VDD VSS sg13cmos5l_decap_8$1
 XFILLER_15_0 VDD VSS sg13cmos5l_decap_8$1
-XFILLER_15_107 VDD VSS sg13cmos5l_decap_4$1
+XFILLER_15_105 VDD VSS sg13cmos5l_decap_4$1
 XFILLER_15_114 VDD VSS sg13cmos5l_decap_8$1
 XFILLER_15_126 VDD VSS sg13cmos5l_decap_4$1
 XFILLER_15_196 VDD VSS sg13cmos5l_decap_4$1
@@ -1200,6 +1200,7 @@ XFILLER_15_52 VDD VSS sg13cmos5l_decap_8$1
 XFILLER_15_59 VDD VSS sg13cmos5l_decap_8$1
 XFILLER_15_7 VDD VSS sg13cmos5l_decap_4$1
 XFILLER_15_90 VDD VSS sg13cmos5l_decap_4$1
+XFILLER_15_98 VDD VSS sg13cmos5l_decap_8$1
 XFILLER_16_0 VDD VSS sg13cmos5l_decap_8$1
 XFILLER_16_107 VDD VSS sg13cmos5l_decap_8$1
 XFILLER_16_133 VDD VSS sg13cmos5l_decap_8$1
@@ -1257,7 +1258,8 @@ XFILLER_17_364 VDD VSS sg13cmos5l_decap_8$1
 XFILLER_17_371 VDD VSS sg13cmos5l_decap_4$1
 XFILLER_17_381 VDD VSS sg13cmos5l_decap_8$1
 XFILLER_17_388 VDD VSS sg13cmos5l_decap_4$1
-XFILLER_17_50 VDD VSS sg13cmos5l_decap_4$1
+XFILLER_17_50 VDD VSS sg13cmos5l_decap_8$1
+XFILLER_17_57 VDD VSS sg13cmos5l_decap_8$1
 XFILLER_17_7 VDD VSS sg13cmos5l_decap_4$1
 XFILLER_1_102 VDD VSS sg13cmos5l_decap_8$1
 XFILLER_1_109 VDD VSS sg13cmos5l_decap_8$1
@@ -1762,12 +1764,12 @@ XFILLER_9_81 VDD VSS sg13cmos5l_decap_8$1
 XFILLER_9_88 VDD VSS sg13cmos5l_decap_8$1
 XFILLER_9_95 VDD VSS sg13cmos5l_decap_8$1
 X_37_ _08_ net6 VDD VSS sg13cmos5l_inv_1$1
-X_38_ _09_ net34 net29 net21 net1 VDD VSS sg13cmos5l_nand4_1$1
+X_38_ _09_ net3 net4 net5 net1 VDD VSS sg13cmos5l_nand4_1$1
 X_39_ _16_ net6 net7 VDD VSS sg13cmos5l_nand2_1$1
 X_40_ _17_ _10_ _16_ net26 VDD VSS sg13cmos5l_o21ai_1$1
 X_41_ _18_ net26 _10_ _16_ VDD VSS sg13cmos5l_or3_1$1
 X_42_ _05_ net27 _18_ _13_ VDD VSS sg13cmos5l_a21oi_1$1
-X_43_ _19_ net36 net1 VDD VSS sg13cmos5l_nand2_1$1
+X_43_ _19_ net3 net1 VDD VSS sg13cmos5l_nand2_1$1
 X_44_ _20_ net29 _19_ VDD VSS sg13cmos5l_xor2_1$1
 X_45_ _04_ _13_ net30 VDD VSS sg13cmos5l_nor2_1$1
 X_46_ _21_ net6 net7 net8 net9 VDD VSS sg13cmos5l_nand4_1$1
@@ -1787,7 +1789,7 @@ X_59_ _11_ _08_ _10_ net31 VDD VSS sg13cmos5l_o21ai_1$1
 X_60_ _12_ _08_ net31 _10_ VDD VSS sg13cmos5l_or3_1$1
 X_61_ _13_ net2 VDD VSS sg13cmos5l_inv_1$1
 X_62_ _07_ net32 _12_ _13_ VDD VSS sg13cmos5l_a21oi_1$1
-X_63_ _14_ net34 net37 net1 VDD VSS sg13cmos5l_nand3_1$1
+X_63_ _14_ net3 net4 net1 VDD VSS sg13cmos5l_nand3_1$1
 X_64_ _15_ net21 _14_ VDD VSS sg13cmos5l_xor2_1$1
 X_65_ _06_ _13_ net22 VDD VSS sg13cmos5l_nor2_1$1
 X_66_ net3 clknet_1_0__leaf_clock_i _01_ net VDD VSS sg13cmos5l_dfrbpq_1$1
@@ -1827,8 +1829,6 @@ Xhold33 net32 _11_ VDD VSS sg13cmos5l_dlygate4sd3_1$1
 Xhold34 net33 _07_ VDD VSS sg13cmos5l_dlygate4sd3_1$1
 Xhold35 net34 net3 VDD VSS sg13cmos5l_dlygate4sd3_1$1
 Xhold36 net35 net6 VDD VSS sg13cmos5l_dlygate4sd3_1$1
-Xhold37 net36 net3 VDD VSS sg13cmos5l_dlygate4sd3_1$1
-Xhold38 net37 net4 VDD VSS sg13cmos5l_dlygate4sd3_1$1
 Xinput1 net1 enable_i VDD VSS sg13cmos5l_buf_1$1
 Xinput2 net2 reset_n_i VDD VSS sg13cmos5l_buf_1$1
 Xoutput10 counter_value_o[7] net10 VDD VSS sg13cmos5l_buf_1$1

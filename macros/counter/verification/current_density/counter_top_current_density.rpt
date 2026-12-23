@@ -6,4 +6,4 @@ Floor: 0.300 mA (one Cont), a net below it passes without geometry
 
 | Net | I (mA) | Verdict | Stage | Worst ratio | Source of I |
 |---|---|---|---|---|---|
-| 2 nets | at most 0.0856 | pass | floor | - | |
+| 2 nets | at most 0.0835 | pass | floor | - | |
