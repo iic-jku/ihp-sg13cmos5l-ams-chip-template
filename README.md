@@ -447,7 +447,7 @@ Every target except `help`, `clean` and `clean-all` needs the `ihp-sg13cmos5l` P
 
 ```sh
 $ make librelane
-Makefile:27: *** PDK is "ihp-sg13g2", but this chip needs "ihp-sg13cmos5l". Run `sak-pdk ihp-sg13cmos5l` in this shell and retry, or pass REQUIRED_PDK= to skip this check.  Stop.
+Makefile:32: *** PDK is "ihp-sg13g2", but this chip needs "ihp-sg13cmos5l". Run `sak-pdk ihp-sg13cmos5l` in this shell and retry, or pass REQUIRED_PDK= to skip this check.  Stop.
 ```
 
 The check is a parse-time conditional at the top of the Makefile, not a prerequisite of each target, so it costs nothing and cannot be forgotten when a target is added. `help`, `clean` and `clean-all` are exempt, so the usage text and the cleanup still work under any PDK, and so is `run-summary`, which reads only the LibreLane run. The macro and IP Makefiles carry the same guard, so the recursive `make -C` calls of `build-all` are checked as well.
