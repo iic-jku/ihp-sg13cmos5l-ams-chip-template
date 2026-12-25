@@ -2,10 +2,10 @@
 # Written by sak-current-density.py view, do not edit, write it again instead.
 cell: counter_top
 gds: ../gds/counter_top.gds
-gds_digest: 99a1ad6531b63fb8203ddd458d5dfca2fba6f9137b82f711db7a042e3413db1e
+gds_digest: 9bae46b948c33566b692ec96f9e313c31176164055dc8dd380340281eef214bc
 states:
   default:
     source: 'sim-gl-power-cocotb with sg13cmos5l_stdcell_fast_1p65V_m40C.lib.gz: OpenSTA total power over 1.65 V, VSS returns it'
     pins_ma:
-      VDD: 0.0855758
-      VSS: -0.0855758
+      VDD: 0.0834545
+      VSS: -0.0834545

@@ -3,4 +3,4 @@ verdict of sak-lvs.sh -m -H -F sg13cmos5l_LevelUp,sg13cmos5l_io_inv_x1,sg13cmos5
 final result: Circuits match uniquely.
 cells that did not match on the first try (Netgen then flattens them): 0
 cells matched with port errors: 6, all accepted by sak-lvs.sh
-devices in the reference, counted flat: 89715
+devices in the reference, counted flat: 89691

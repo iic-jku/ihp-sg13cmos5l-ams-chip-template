@@ -92,7 +92,7 @@ Exact coordinates, the floorplan diagram and overlap rules are in [floorplan.md]
 `counter1_value[3:0]` drives `output_PAD[3:0]` (north LSB nibble).
 `counter1_value[7:4]` drives `bidir_PAD[3:0]` (north MSB nibble, in output mode). `counter2_value[7:0]` drives `output_PAD[11:4]` (full south side).
 
-The counter is hardened by LibreLane on `sg13cmos5l_stdcell`. The PDK default routing window is Metal2 to TopMetal1, and [macros/counter/flow/librelane/config.yaml](../macros/counter/flow/librelane/config.yaml) carries a commented-out `RT_MAX_LAYER: Metal4` to cap the macro below the chip's TopMetal1 PDN if a future floorplan ever needs it.
+The counter is hardened by LibreLane on `sg13cmos5l_stdcell`. The PDK default routing window is Metal2 to TopMetal1, and [macros/counter/flow/librelane/config.yaml](../macros/counter/flow/librelane/config.yaml) sets `RT_MAX_LAYER: Metal4`, since a TopMetal1 obstruction in the counter LEF keeps the chip PDN off the counter's Metal4 stripes (`PDN-0006`).
 
 ### Inverter 1
 
