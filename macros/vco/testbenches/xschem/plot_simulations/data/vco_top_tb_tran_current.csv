@@ -1,0 +1,3 @@
+corner,res,temp,vdd,vtune,f0_ghz,vtank_max_v,vtank_min_v,pout_dbm,idd_ma,vtap_v,status
+mos_ff,res_bcs,105.0,1.65,0.0,21.48569,1.59752,0.138215,-6.676313420889346,14.5745,0.8275199,ok
+mos_ff,res_bcs,105.0,1.65,1.5,23.9715,1.70877,0.102355,-6.166565225991464,14.5456,0.8514367,ok
