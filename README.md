@@ -129,9 +129,11 @@ Measurements of the fabricated chip go into [measurements/](measurements/), one 
 │  │  ├─ config.yaml
 │  │  └─ pdn_cfg.tcl
 │  ├─ 📁 logo/
-│  │  └─ chip_logo_mono.png
+│  │  ├─ chip_logo_mono.png
+│  │  └─ chip_logo_mono_original.png
 │  └─ 📁 lvs/
-│     └─ config.yaml
+│     ├─ config.yaml
+│     └─ netgen_setup.tcl
 ├─ 📁 ip/
 │  ├─ 📁 sg13cmos5l_ip__bondpad_70x70/
 │  │  ├─ 📁 final/
@@ -174,6 +176,7 @@ Measurements of the fabricated chip go into [measurements/](measurements/), one 
 ├─ 📁 LICENSES/
 │  ├─ Apache-2.0.txt
 │  ├─ LicenseRef-EUROPRACTICE.txt
+│  ├─ MIT.txt
 │  └─ SHL-2.1.txt
 ├─ 📁 macros/
 │  ├─ 📁 counter/
@@ -245,7 +248,8 @@ Measurements of the fabricated chip go into [measurements/](measurements/), one 
 │  └─ 📁 img/
 ├─ 📁 rtl/
 │  ├─ chip_core.sv
-│  └─ chip_top.sv
+│  ├─ chip_top.sv
+│  └─ lint_waivers.vlt
 ├─ 📁 schematic/
 │  └─ 📁 xschem/
 │     ├─ chip_top.sch
@@ -254,7 +258,10 @@ Measurements of the fabricated chip go into [measurements/](measurements/), one 
 │     └─ xschemrc
 ├─ 📁 scripts/
 │  ├─ check_pex_ports.py
+│  ├─ check_top_ports.py
 │  ├─ lvs_top.py
+│  ├─ new_project.py
+│  ├─ prune_pex_symbol.py
 │  └─ sim_gl_power.tcl
 ├─ 📁 testbenches/
 │  ├─ 📁 cocotb/
@@ -296,6 +303,7 @@ Measurements of the fabricated chip go into [measurements/](measurements/), one 
 │     ├─ yosys_post_dff.rpt
 │     ├─ yosys_pre_techmap.rpt
 │     └─ yosys_synth_check.rpt
+├─ AGENTS.md
 ├─ CITATION.cff
 ├─ LICENSE
 ├─ Makefile
