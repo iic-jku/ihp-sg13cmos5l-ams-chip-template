@@ -934,9 +934,9 @@ The XSPICE model above is a *gate-level* view of the macro: every standard cell 
 ```sh
 make magic-pex                            # full-RC, the default EXT_MODE=3
 make magic-pex EXT_MODE=1                 # C-decoupled, fastest
+make klayout-pex                          # the same with the 2.5D engine of kpex
 make magic-pex EXT_MODE=3 THRESHOLD=5000 MINRES=500 MINDELAY=2   # full-RC with custom extresist settings
 ```
-
 
 Both targets read `final/gds/<CELL>.gds`, so `make build-top` (or at least `make copy-final`) has to have run first, and both abort with a clear message if it is missing. They start by running `make symbol-pex`, which derives `schematic/xschem/counter_top_pex.sym` from `counter_top.sym` so the PEX symbol can never go stale, and they finish by reordering the extracted `.subckt` ports to that symbol's pin order with `sak-pin-reorder.py` and verifying them with `scripts/check_pex_ports.py`. For `counter_top`, the full-RC default extracts 4351 transistors and roughly 2100 capacitors and 4700 resistors. Magic's `extresist` step is not deterministic, so the exact R and C counts move slightly from run to run while the transistor count stays the same.
 
@@ -1817,7 +1817,7 @@ In KLayout, a non-interactive LVS run can be launched from the GUI via the menu 
 
 ### Parasitic Extraction {#sec-pex}
 
-The non-interactive PEX can be run with the following Makefile target. The `CELL` variable can be set to run PEX on a specific cell, or it defaults to `inverter_top` if not set. The `EXT_MODE` variable can be set to choose between different extraction modes,
+The non-interactive PEX can be run with the following Makefile targets. The `CELL` variable can be set to run PEX on a specific cell, or it defaults to `inverter_top` if not set. The `EXT_MODE` variable can be set to choose between different extraction modes,
 
 - `EXT_MODE=1` for C-decoupled mode,
 - `EXT_MODE=2` for C-coupled mode,
@@ -1834,6 +1834,7 @@ For full-RC extraction (`EXT_MODE=3`), `magic-pex` also exposes the `sak-pex.sh`
 - `MINDELAY` - extresist minimum delay in ps (`-y`, default `1`, `0` = gate by resistance only).
 
 ```sh
+make klayout-pex [CELL=<cellname>] [EXT_MODE=<1|2|3>]   # default CELL=inverter_top, default EXT_MODE=3 (full-RC)
 make magic-pex [CELL=<cellname>] [EXT_MODE=<1|2|3>] [CTHRESH=<fF>] [THRESHOLD=<mOhm>] [MINRES=<mOhm>] [MINDELAY=<ps>]   # default CELL=inverter_top, default EXT_MODE=3 (full-RC)
 ```
 
@@ -1841,7 +1842,7 @@ PEX writes a SPICE netlist into [`netlist/pex/`](https://github.com/iic-jku/ihp-
 
 That PEX symbol is generated, not maintained by hand. Both PEX targets start by running `make symbol-pex`, which copies `schematic/xschem/<CELL>.sym` to `schematic/xschem/<CELL>_pex.sym` and changes `type=subcircuit` into `type=primitive`. Everything else is inherited, above all the pin order that `sak-pin-reorder.py` sorts the extracted netlist to. The `primitive` type keeps Xschem from descending into a schematic of the same name, so the instance is netlisted as it stands and its subcircuit comes from the included PEX netlist instead. Because the symbol is rebuilt before every extraction, it cannot go stale when a pin is added, removed or renamed, and it can be built on its own with `make symbol-pex [CELL=<cellname>]`. Edit `<CELL>.sym`, never the generated `<CELL>_pex.sym`.
 
-After the reorder, the PEX target runs [`scripts/check_pex_ports.py`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/inverter/scripts/check_pex_ports.py) on the extracted netlist and fails if a port of the subcircuit is not connected to any element inside it, or if the extraction lost the connection between a port and its device. A floating port usually means a missing or misspelled pin label in the layout, and it is better caught here than as a silently open input in the post-layout simulation.
+After the reorder, both PEX targets run [`scripts/check_pex_ports.py`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/inverter/scripts/check_pex_ports.py) on the extracted netlist and fail if a port of the subcircuit is not connected to any element inside it, or if the extraction lost the connection between a port and its device. A floating port usually means a missing or misspelled pin label in the layout, and it is better caught here than as a silently open input in the post-layout simulation.
 
 ::: {.callout-note}
 Every symbol in this template carries `spectre_format="@name ( @pinlist ) @symname"` next to its `format` line. Xschem writes that line itself whenever a symbol is generated from a schematic's pin list (key `a`), and only the Spectre netlister reads it, which is also the one that drives VACASK. The SPICE netlister used for Ngspice ignores it. Do not delete it: without it, instances of that symbol are silently dropped from a Spectre/VACASK netlist and its `subckt` line comes out with an empty port list, with no warning at all.
@@ -1858,7 +1859,7 @@ Now we close the loop and simulate the extracted layout in the same testbenches.
 1. Open a testbench, for example `inverter_tb_ac_ol.sch`.
 2. Select the active instance `x1` (`inverter.sym`) and press `Shift + T` to set its `spice_ignore` flag. It is now excluded from the netlist.
 3. Select the spare instance `x3` (`inverter_pex.sym`), move it with `m` onto the position of `x1`, and press `Shift + T` to activate it. Its pins land on the same wires, so nothing else changes.
-4. The `.include ../../../netlist/pex/inverter_magic_pex_3.spice` line at the top of the control block now supplies the subcircuit definition. If you extracted with a different `EXT_MODE`, adapt the file name.
+4. The `.include ../../../netlist/pex/inverter_magic_pex_3.spice` line at the top of the control block now supplies the subcircuit definition. If you extracted with a different `EXT_MODE` or with KLayout, adapt the file name (for example `inverter_klayout_pex_3.spice`).
 5. Re-run the simulation with `Ctrl` + click on **Simulate**.
 
 The same swap works in `inverter_top_tb_tran.sch` with `inverter_top_pex.sym` and `inverter_top_magic_pex_3.spice`, which is the post-layout view that `make all` refreshes before it simulates (see @sec-full-analog-flow).

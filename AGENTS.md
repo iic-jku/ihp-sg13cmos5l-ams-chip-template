@@ -49,7 +49,7 @@ make sim-gl-power-cocotb           # OpenSTA power of the chip from the gate-lev
 make klayout-drc-regular           # full KLayout DRC of layout/chip_top_logo_fill.gds.gz
 make klayout-lvs CELL=<cell>       # top-level KLayout LVS of layout/<cell>.gds.gz (chip_top or chip_top_logo_fill)
 make magic-lvs CELL=<cell>         # the same with Magic + Netgen
-make klayout-verify CELL=<cell>    # KLayout DRC and LVS of layout/<cell>.gds.gz (no PEX, see below)
+make klayout-verify CELL=<cell>    # KLayout DRC, LVS and PEX of layout/<cell>.gds.gz
 make magic-verify CELL=<cell>      # Magic/Netgen LVS and Magic PEX, its DRC is commented out
 make gdscheck-drc CELL=<cell>      # gdscheck DRC of layout/<cell>.gds.gz
 make check-macro-xor               # XOR of each macro and IP block in the chip GDS against its own GDS
@@ -65,7 +65,7 @@ make -C macros/counter sim-gl-power-cocotb  # OpenSTA power of the final netlist
 make -C macros/counter all                  # lint, FPGA build, LibreLane, LEC, Magic PEX, simulations
 make -C macros/inverter sim-xschem TB=<tb>  # one Xschem testbench in batch mode (template macro)
 make -C macros/inverter sim-chipify         # Chipify corner and mismatch sweeps, fails on a missed limit (template macro)
-make -C macros/inverter all                 # KLayout DRC/LVS, gdscheck DRC, Magic LVS/PEX, LEF/LIB/Verilog stub, simulations, CACE, Chipify
+make -C macros/inverter all                 # KLayout DRC/LVS/PEX, gdscheck DRC, Magic LVS/PEX, LEF/LIB/Verilog stub, simulations, CACE, Chipify
 ```
 
 - Start with the narrowest target: lint and RTL simulation before any LibreLane run. CI allows `make regression` up to 360 minutes.
