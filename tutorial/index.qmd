@@ -3122,8 +3122,8 @@ nets:
       - cells: ["sg13cmos5l_[a-z]*"]      # the standard cells (the IO library is uppercase after sg13cmos5l_)
         exclude: ["sg13cmos5l_fill_*", "sg13cmos5l_decap_*"]
         pin: VDD
-        current_ma: 0.0074
-        source: "stapostpnr_nom_fast_1p65V_m40C_power.rpt: logic groups less the clock leakage, 12.2 uW over 1.65 V"
+        current_ma: 0.0085
+        source: "stapostpnr_nom_fast_1p65V_m40C_power.rpt: logic groups less the clock leakage, 14.0 uW over 1.65 V"
       - cells: ["sg13cmos5l_decap_*"]
         pin: VDD
         current_ma: 0.2976
