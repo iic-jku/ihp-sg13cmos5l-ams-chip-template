@@ -443,7 +443,7 @@ make help
 
 ### PDK Guard
 
-Every target except `help`, `clean` and `clean-all` needs the `ihp-sg13cmos5l` PDK. The container starts with `ihp-sg13g2` selected, so the wrong PDK is the default state here, and it silently mixes technologies: LibreLane hardens against the wrong tech LEF and standard cells, DRC and LVS run against the wrong rule deck, Magic reads the wrong `magicrc`, and the results look valid. The Makefile therefore compares `$PDK` against `REQUIRED_PDK` once when it is parsed, before any target runs:
+Every target except `help`, `clean`, `clean-all` and `run-summary` needs the `ihp-sg13cmos5l` PDK. The container starts with `ihp-sg13g2` selected, so the wrong PDK is the default state here, and it silently mixes technologies: LibreLane hardens against the wrong tech LEF and standard cells, DRC and LVS run against the wrong rule deck, Magic reads the wrong `magicrc`, and the results look valid. The Makefile therefore compares `$PDK` against `REQUIRED_PDK` once when it is parsed, before any target runs:
 
 ```sh
 $ make librelane
@@ -451,6 +451,10 @@ Makefile:32: *** PDK is "ihp-sg13g2", but this chip needs "ihp-sg13cmos5l". Run 
 ```
 
 The check is a parse-time conditional at the top of the Makefile, not a prerequisite of each target, so it costs nothing and cannot be forgotten when a target is added. `help`, `clean` and `clean-all` are exempt, so the usage text and the cleanup still work under any PDK, and so is `run-summary`, which reads only the LibreLane run. The macro and IP Makefiles carry the same guard, so the recursive `make -C` calls of `build-all` are checked as well.
+
+<!-- template-only -->
+`project` is exempt too, since it only renames and deletes files of the template.
+<!-- /template-only -->
 
 Switch the PDK with `sak-pdk ihp-sg13cmos5l`, which also sets `PDKPATH`, `KLAYOUT_PATH`, `SPICE_USERINIT_DIR` and `STD_CELL_LIBRARY`. To run a single target against another PDK anyway, pass an empty `REQUIRED_PDK`:
 
@@ -1255,7 +1259,6 @@ Copies the final top-level GDS with logo and fill structures from `layout/` to `
 The following netlist folders are exported:
 
 - `netlist/schematic` -> `release/v.<VERSION>/netlist/schematic`
-- `netlist/layout` -> `release/v.<VERSION>/netlist/layout`
 - `netlist/pnl` -> `release/v.<VERSION>/netlist/pnl`
 - `netlist/spice` -> `release/v.<VERSION>/netlist/spice`
 
@@ -1263,7 +1266,7 @@ The following netlist folders are exported:
 > `netlist/pex` is **not** copied by the `release` target. It holds the Magic-extracted top-level netlist (`chip_top_magic_pex_1.spice`, ~67 MiB and ~479k lines even in the C-decoupled `EXT_MODE=1`). Since `release/` is committed to the repository, copying it would add those ~67 MiB to every released version. The netlist stays available in `netlist/pex/`.
 
 > [!NOTE]
-> `netlist/schematic` holds the reference netlists of the top-level LVS, written by `klayout-lvs-netlist` and `magic-lvs-netlist`. `netlist/layout` stays empty: the top-level LVS keeps its extracted layout netlists next to its reports in `verification/lvs/`, rebuilds them on every run and does not commit them.
+> `netlist/schematic` holds the reference netlists of the top-level LVS, written by `klayout-lvs-netlist` and `magic-lvs-netlist`. `netlist/layout` stays empty: the top-level LVS keeps its extracted layout netlists next to its reports in `verification/lvs/`, rebuilds them on every run and does not commit them. The `release` target does not copy it, since `make clean` deletes the folder and no target writes it again.
 
 The following chip renders are exported:
 

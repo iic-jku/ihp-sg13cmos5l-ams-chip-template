@@ -136,7 +136,7 @@ As mentioned above, the container includes four Open-PDKs. To activate or switch
 By default, the container is configured for `ihp-sg13g2`, so for this template the active PDK has to be switched to `ihp-sg13cmos5l` with one of the two options above before running any Makefile target. The targets take the PDK from the `PDK` and `PDK_ROOT` environment variables, and every `Makefile` checks the selection before it runs anything.
 :::
 
-All targets except `help` and `clean` (plus `clean-all` at the top level) compare `$PDK` against `REQUIRED_PDK`, which defaults to `ihp-sg13cmos5l`, and abort before any tool starts:
+All targets except `help` and `clean` (plus `clean-all` and `project` at the top level, and `run-summary` at the top level and in the counter) compare `$PDK` against `REQUIRED_PDK`, which defaults to `ihp-sg13cmos5l`, and abort before any tool starts:
 
 ```sh
 make librelane
