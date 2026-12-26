@@ -1,4 +1,4 @@
-Via redundancy of chip_top_logo_fill in layout/chip_top_logo_fill.gds.gz (PDK ihp-sg13cmos5l, 85.0 s)
+Via redundancy of chip_top_logo_fill in layout/chip_top_logo_fill.gds.gz (PDK ihp-sg13cmos5l, 82.7 s)
 Black boxes: *, kept: VIA_* chip_top
 Nets checked: 262, cuts: 43473, black-box instances: 42123
 Net-opening single cuts: 567 (0 with room for a second cut, 567 without)
