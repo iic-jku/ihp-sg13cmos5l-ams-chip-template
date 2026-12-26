@@ -328,7 +328,7 @@ The [inverter Makefile](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-templ
 | `make gdscheck-drc` / `gdscheck-drc-all` (`GDSCHECK_SUITE=<suite>` or `GDSCHECK_DECKS=<decks>`) | Run the standalone gdscheck DRC for a given cell, or for `inverter` and `inverter_top`. |
 | `make klayout-lvs` / `magic-lvs`                  | Run LVS using KLayout or Magic + Netgen.                                    |
 | `make symbol-pex`                                 | Build the Xschem PEX symbol `<CELL>_pex.sym` from `<CELL>.sym`. Runs automatically before every extraction. |
-| `make klayout-pex` / `magic-pex` (`EXT_MODE=<1|2|3>`) | Run parasitic extraction in C, CC, or full-RC mode. |
+| `make klayout-pex` / `magic-pex` (`EXT_MODE=<1|2|3>`) | Run parasitic extraction in C, CC, or full-RC mode.                     |
 | `make klayout-verify` / `magic-verify`            | Run DRC + LVS + PEX with KLayout, or LVS + PEX with Magic, for a given cell. |
 | `make lef` / `make lib` / `make verilog`          | Generate the LEF, the Liberty stub, and the Verilog stub for top-level integration.   |
 | `make check-boundary`                             | Check that the top cell layout carries the PR boundary box on layer 189 that the chip flow needs. |
@@ -572,7 +572,7 @@ A new die size changes the LEF of the macro. Update its placement in the `MACROS
 The PDK in the IIC-OSIC-TOOLS container ships three standard cell libraries, and the counter hardens on the first one: the IHP low-voltage library `sg13cmos5l_stdcell` (IHP LV), the IHP high-voltage library `sg13cmos5l_stdcell_hv` (IHP HV), and version 1.1 of [`ez130_8t`](https://iip.ethz.ch/ez-library/ihp130-8t.html) (ETH LV), an [open library from ETH Zurich](https://arxiv.org/abs/2609.29965) on the same thin-oxide transistors as IHP LV, available since image tag `2026.10`. The following numbers are read from the library views.
 
 | | IHP LV | IHP HV | ETH LV |
-| ---------------------- | -------------------------- | ------------------------------ | ---------------------- |
+|---|---|---|---|
 | Library | `sg13cmos5l_stdcell` | `sg13cmos5l_stdcell_hv` | `ez130_8t` |
 | Row height | 3.78 µm | 7.14 µm | 3.36 µm |
 | Tracks per row at 0.42 µm pitch | 9 | 17 | 8 |
