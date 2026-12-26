@@ -22,7 +22,7 @@ This repo is the ihp-sg13cmos5l AMS template or a chip started from it. Items ma
 - `doc/`: hand-maintained `specifications.md`, `pinout.md` and `floorplan.md` plus tool and PDK notes. A number changed in `flow/librelane/config.yaml`, `rtl/` or `packaging/config.yaml` is mirrored there, and a moved macro or a changed pad list also in the PREP-IC project `doc/prep-ic/chip_top.json`.
 <!-- template-only -->
 - `measurements/v.1.0.0/` (template): placeholders for the chip of branch `IHP-TO-2026-11` (submitted as `SoC1693`), whose release folder is on that branch. The `release/v.1.0.0/` of this branch holds another chip.
-- `tutorial/` (template): the Quarto tutorial, `make -C tutorial` renders it locally.
+- `tutorial/` (template): the Quarto tutorial, `make -C tutorial` renders it locally. Its `fig-pdf` step converts the figure SVGs first, since the standalone Windows `rsvg-convert` ignores `-o` when Quarto passes `-a`, and Quarto then reuses `<name>.pdf` next to `<name>.svg`. CI converts them with its own librsvg.
 <!-- /template-only -->
 
 ## Environment and PDK
