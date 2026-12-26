@@ -457,10 +457,10 @@ make librelane
 
 Additional targets are available for different DRC configurations:
 
-- `make librelane-nodrc` – run LibreLane without DRC checks
-- `make librelane-magicdrc` – run LibreLane with only Magic DRC checks
-- `make librelane-klayoutdrc` – run LibreLane with only KLayout DRC checks
-- `make librelane-synth` – run LibreLane up to synthesis and its checks (Verilator lint, Yosys, unmapped cells), which takes seconds and finds RTL that does not synthesize before a full run
+- `make librelane-nodrc`: run LibreLane without DRC checks
+- `make librelane-magicdrc`: run LibreLane with only Magic DRC checks
+- `make librelane-klayoutdrc`: run LibreLane with only KLayout DRC checks
+- `make librelane-synth`: run LibreLane up to synthesis and its checks (Verilator lint, Yosys, unmapped cells), which takes seconds and finds RTL that does not synthesize before a full run
 
 After the LibreLane flow completes successfully, the generated views are saved under `flow/final/`. `flow/final/` is included in `.gitignore`. `librelane-synth` saves none, so run the full flow again before the copy targets: `copy-reports` reads the last run and fails on a synthesis-only one after it has deleted `verification/`, and `copy-final` and `copy-netlist` would copy the views of an older run from `flow/final/`.
 
@@ -741,7 +741,7 @@ make klayout-pex CELL=counter_top EXT_MODE=1
 
 Both targets read `final/gds/<CELL>.gds`, so **`make build-top` (or at least `make copy-final`) has to have run first**. They abort with a clear message if the GDS is missing, instead of failing somewhere inside the extractor. Unlike the analog macro there is no Xschem schematic to hand to kpex as the reference netlist, so `klayout-pex` passes the LibreLane-extracted `netlist/spice/<CELL>.spice` instead. LibreLane writes the standard cells there as empty black boxes, which would leave the device check of kpex without devices, so the target first fills in their transistors from the CDL of the PDK (`sg13cmos5l_stdcell.cdl`), in a temporary `netlist/pex/<CELL>_kpex_schematic.spice`.
 
-`klayout-pex` runs `sak-pex.sh -k` as for the analog macros: it keeps MIM and MOM capacitors as devices (`--blackbox y`), reduces the full-RC netlist with TICER (`KPEX_REDUCE`, default `ticer`) and ties the substrate port `sub!` of the 2.5D netlist to `PEX_SUB_NET` (default `VSS`), as Magic ties the substrate to `VSS`, so the netlist keeps the pins of `<CELL>_pex.sym`.
+`klayout-pex` runs `sak-pex.sh -k` as for the analog macros: it keeps MOM capacitors as devices (`--blackbox y`), reduces the full-RC netlist with TICER (`KPEX_REDUCE`, default `ticer`) and ties the substrate port `sub!` of the 2.5D netlist to `PEX_SUB_NET` (default `VSS`), as Magic ties the substrate to `VSS`, so the netlist keeps the pins of `<CELL>_pex.sym`.
 
 In every `EXT_MODE`, `magic-pex` leaves each parasitic capacitor below `CTHRESH` (`sak-pex.sh -c`, in fF, default `0.01` = 10 aF) out of the netlist. `CTHRESH=0.001` keeps every capacitor Magic can resolve, since it writes smaller ones as `0`, and a larger value gives a smaller netlist, for example `make magic-pex CTHRESH=0.1`.
 
@@ -800,7 +800,7 @@ make lec-mutant                  # check that lec catches a difference
 - A register the RTL leaves unknown (`X`) matches any netlist, because EQY takes an `X` in the RTL as don't-care. Deleting the reset from the RTL of the counter still passes against the old netlist.
 - It pairs registers by name, so it can fail on a correct netlist or run into the time limit. `sg13cmos5l_dfrbpq_1` only resets to 0, so synthesis stores a register that resets to 1 inverted, and the match by name then compares the complement. A Gray counter with a binary register next to its Gray output fails, and some of its partitions also run into the limit. Such a macro needs extra match rules in its script. Variants of the counter with an asynchronous reset, a pipeline stage, a small FSM or only a Gray register pass without any.
 
-LibreLane has an equivalence step of its own (`Yosys.EQY`, enabled with `RUN_EQY`), but it skips every PDK other than sky130A, which is why the macro runs EQY from its Makefile. `lec` was tested with IIC-OSIC-TOOLS `2026.11`.
+LibreLane has an equivalence step of its own (`Yosys.EQY`, enabled with `RUN_EQY`), but it skips every PDK other than sky130A, which is why the macro runs EQY from its Makefile. `lec` was tested with IIC-OSIC-TOOLS `2026.12`.
 
 
 ### Via Redundancy and Current Density
