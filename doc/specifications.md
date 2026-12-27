@@ -30,6 +30,7 @@ Related documents:
 | Core area           | 0.87 mm × 0.87 mm: `CORE_AREA: [365, 365, 1235, 1235]`                                                           |
 | Clock frequency     | 50 MHz (`CLOCK_PERIOD: 20` ns in [config.yaml](../flow/librelane/config.yaml))                                   |
 | Core supply         | 1.5 V                                                                                                            |
+| Core IR drop        | At most 75 mV static on chip at each load, the drop on `VDD` plus the rise on `VSS`: 5 % of 1.5 V, half the margin to the slow STA corner at 1.35 V |
 | I/O supply          | 3.3 V                                                                                                            |
 | Total bondpads      | 32 (8 per side), see [pinout.md](pinout.md)                                                                     |
 | Packaging           | QFN-32 (`PACKAGE_NAME: OP_QFN32_A4_FIT` in [packaging/config.yaml](../packaging/config.yaml))                    |
@@ -37,7 +38,7 @@ Related documents:
 | STA corners         | nom_fast_1p32V_m40C · nom_fast_1p65V_m40C · nom_slow_1p08V_125C · nom_slow_1p35V_125C · nom_typ_1p20V_25C · nom_typ_1p50V_25C |
 | Default STA corner  | `nom_typ_1p50V_25C`                                                                                              |
 
-The six corner names are the same as on the SG13G2 sibling of this template, and they resolve to `sg13cmos5l_stdcell` Liberty files plus the IO Liberty files from [ip/sg13cmos5l_io_custom/lib/](../ip/sg13cmos5l_io_custom/lib/).
+The six corner names are the same as on the SG13G2 sibling of this template, and they resolve to `sg13cmos5l_stdcell` Liberty files plus the IO Liberty files of the PDK's `sg13cmos5l_io` library.
 
 
 ## Padframe layout (8 × 8 = 32 pads)
@@ -91,7 +92,7 @@ Exact coordinates, the floorplan diagram and overlap rules are in [floorplan.md]
 `counter1_value[3:0]` drives `output_PAD[3:0]` (north LSB nibble).
 `counter1_value[7:4]` drives `bidir_PAD[3:0]` (north MSB nibble, in output mode). `counter2_value[7:0]` drives `output_PAD[11:4]` (full south side).
 
-The counter is hardened by LibreLane on `sg13cmos5l_stdcell`. The PDK default routing window is Metal2 to TopMetal1, and [macros/counter/flow/librelane/config.yaml](../macros/counter/flow/librelane/config.yaml) carries a commented-out `RT_MAX_LAYER: Metal4` to cap the macro below the chip's TopMetal1 PDN if a future floorplan ever needs it.
+The counter is hardened by LibreLane on `sg13cmos5l_stdcell`. The PDK default routing window is Metal2 to TopMetal1, and [macros/counter/flow/librelane/config.yaml](../macros/counter/flow/librelane/config.yaml) sets `RT_MAX_LAYER: Metal4`, since a TopMetal1 obstruction in the counter LEF keeps the chip PDN off the counter's Metal4 stripes (`PDN-0006`).
 
 ### Inverter 1
 
@@ -116,11 +117,11 @@ Two test modes are therefore possible:
 | `analog_PAD[2]`| `inverter2.vout1` (channel 1 output, via `padbare`) |
 | `analog_PAD[3]`| `inverter2.vout2` (channel 2 output, via `padbare`) |
 
-Channels 3 and 4 (`vin3`, `vout3`, `vin4`, `vout4`) are tied to `VSS` inside [chip_core.sv](../rtl/chip_core.sv) and are not bonded out.
+Channels 3 and 4 are not bonded out: `vin3` and `vin4` are tied to `VSS` and `vout3` and `vout4` stay open inside [chip_core.sv](../rtl/chip_core.sv).
 
-The `padres` path goes through the IO pad's secondary ESD resistor. The `padbare` path bypasses it (lower parasitics, used for the output signals). The corresponding nets are listed in `RSZ_DONT_TOUCH_LIST` in [config.yaml](../flow/librelane/config.yaml) so the resizer leaves them alone, and the `DRT_ASSIGN_NDR` regex applies the wider `NDR_analog` non-default rule to them during detailed routing. `NDR_analog` covers Metal1 to Metal4 and the double-cut vias `Via1_DC1B`, `Via2_DC1B` and `Via3_DC1B`. The SG13G2 version of the same rule has a Metal5 entry and a fourth via, neither of which exists on this stack.
+The `padres` path goes through the IO pad's secondary ESD resistor. The `padbare` path bypasses it (lower parasitics, used for the output signals). The corresponding nets are listed in `RSZ_DONT_TOUCH_LIST` in [config.yaml](../flow/librelane/config.yaml) so the resizer leaves them alone, and the `DRT_ASSIGN_NDR` regex applies the wider `NDR_analog` non-default rule to them during detailed routing. `DRT_DISABLE_AUTO_TAPER` keeps this width all the way into the pins. `NDR_analog` covers Metal1 to Metal4 and the double-cut vias `Via1_DC1B`, `Via2_DC1B` and `Via3_DC1B`. The SG13G2 version of the same rule has a Metal5 entry and a fourth via, neither of which exists on this stack.
 
-The `inverter_top` macro is a hand-drawn layout, redrawn for the SG13CMOS5L design rules at the same 54.18 × 81.92 µm footprint as its SG13G2 counterpart. See [macros/inverter/README.md](../macros/inverter/README.md) for its own build and sign-off flow, including the note that KPEX has no SG13CMOS5L support yet and Magic is the extraction path here.
+The `inverter_top` macro is a hand-drawn layout, redrawn for the SG13CMOS5L design rules at the same 54.18 × 81.92 µm footprint as its SG13G2 counterpart. See [macros/inverter/README.md](../macros/inverter/README.md) for its own build and sign-off flow.
 
 ### SRAM
 
@@ -141,7 +142,7 @@ The `RM_IHPSG13_1P_1024x32_c2_bm_bist` macro is wired up for a simple read-only 
 
 The behavioural model has no `USE_POWER_PINS` block, so the Verilog instantiation only connects the functional/BIST ports. Physical supply hookup is handled at the PDN level via `PDN_MACRO_CONNECTIONS` in [config.yaml](../flow/librelane/config.yaml), which binds both the macro's `VDD!/VSS!` and its secondary `VDDARRAY!/VSS!` to the chip's `VDD`/`VSS`.
 
-The IHP SRAM macros are not characterised for every corner of this template, in particular not above 1.32 V. The `lib` block of the macro in [config.yaml](../flow/librelane/config.yaml) therefore reuses `RM_IHPSG13_1P_1024x32_c2_bm_bist_fast_1p32V_m55C.lib` for the three corners that have no matching Liberty (`nom_fast_1p65V_m40C`, `nom_slow_1p35V_125C`, `nom_typ_1p50V_25C`). That is a deliberate substitution, and `nom_typ_1p50V_25C` is the default corner, so any SRAM timing number the flow reports at the default corner is read from a 1.32 V / -55 °C model.
+The IHP SRAM macros are not characterised for every corner of this template, in particular not above 1.32 V. The `lib` block of the macro in [config.yaml](../flow/librelane/config.yaml) therefore reuses `RM_IHPSG13_1P_1024x32_c2_bm_bist_fast_1p32V_m55C.lib.gz` for the three corners that have no matching Liberty (`nom_fast_1p65V_m40C`, `nom_slow_1p35V_125C`, `nom_typ_1p50V_25C`). That is a deliberate substitution, and `nom_typ_1p50V_25C` is the default corner, so any SRAM timing number the flow reports at the default corner is read from a 1.32 V / -55 °C model.
 
 
 ## Power and reset

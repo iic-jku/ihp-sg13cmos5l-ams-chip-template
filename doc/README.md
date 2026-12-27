@@ -8,6 +8,7 @@ Reference material for this chip and for the IHP SG13CMOS5L Open-PDK it is built
 | --- | --- |
 | [specifications.md](specifications.md) | Top-level specifications: technology, supplies, clock, corner list, macro inventory, functional behaviour of every block. |
 | [pinout.md](pinout.md) | The full 32-pad table per side, with the `chip_top` port and the role each pad carries inside `chip_core`. |
+| [prep-ic/chip_top.json](prep-ic/chip_top.json) | The pad ring and the floorplan as a [PREP-IC](https://github.com/iic-jku/prep-ic) project, opened with `prep-ic doc/prep-ic/chip_top.json` |
 | [floorplan.md](floorplan.md) | Die and core geometry, hard-macro placement coordinates, the PDN strategy and the floorplan diagram. |
 
 The three are cross-linked and are written against the design files, not the other way round. If you change a number in [flow/librelane/config.yaml](../flow/librelane/config.yaml), [rtl/](../rtl/) or [packaging/config.yaml](../packaging/config.yaml), mirror it here.
@@ -38,7 +39,7 @@ The three are cross-linked and are written against the design files, not the oth
 <!-- /template-only -->
 ## Provenance and caveats
 
-The two PDK PDFs are copied unchanged out of `libs.doc/doc/` of the SG13CMOS5L PDK (`ihp-sg13cmos5l @ ff32f48`, the PDK in the IIC-OSIC-TOOLS 2026.08 image), renamed to lower case to match the folder convention: layout rules **Rev. 0.1 (2025-12-08)**, process specification **Rev. 0.2 (2025-12-15)**. The revision is on the title page of each document. A repo copy of a PDK document ages silently, so check that stamp against `$PDK_ROOT/$PDK/libs.doc/doc/` before letting one of these decide a rule.
+The two PDK PDFs are copied unchanged out of `libs.doc/doc/` of the SG13CMOS5L PDK and are byte-identical to the copies of 2026-12-13 (`IHP-Open-PDK @ 141fa84`, the PDK in the IIC-OSIC-TOOLS 2026.12 image), renamed to lower case to match the folder convention: layout rules **Rev. 0.1 (2025-12-08)**, process specification **Rev. 0.2 (2025-12-15)**. The revision is on the title page of each document. A repo copy of a PDK document ages silently, so check that stamp against `$PDK_ROOT/$PDK/libs.doc/doc/` before letting one of these decide a rule.
 
 Three items are carried over from the SG13G2 sibling of this template and are worth knowing about:
 
