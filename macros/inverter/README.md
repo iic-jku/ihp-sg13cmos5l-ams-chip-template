@@ -142,7 +142,7 @@ Every target except `help` and `clean` needs the `ihp-sg13cmos5l` PDK. The conta
 
 ```sh
 $ make klayout-drc
-Makefile:21: *** PDK is "ihp-sg13g2", but this macro needs "ihp-sg13cmos5l". Run `sak-pdk ihp-sg13cmos5l` in this shell and retry, or pass REQUIRED_PDK= to skip this check.  Stop.
+Makefile:31: *** PDK is "ihp-sg13g2", but this macro needs "ihp-sg13cmos5l". Run `sak-pdk ihp-sg13cmos5l` in this shell and retry, or pass REQUIRED_PDK= to skip this check.  Stop.
 ```
 
 The check is a parse-time conditional at the top of the Makefile, not a prerequisite of each target, so it costs nothing and cannot be forgotten when a target is added. `help` and `clean` are exempt, so the usage text and the cleanup still work under any PDK. `open` is not exempt: it launches Xschem, KLayout and Magic, which all read the selected PDK.
@@ -209,7 +209,7 @@ make klayout-script CELL=inverter     # the unit cell
 make klayout-script-all               # the unit cell, then the macro
 ```
 
-Two KLayout Python scripts in [`scripts/layout/`](scripts/layout/) draw the hand-drawn layout again, run in batch mode like the layout scripts of the [vco](../vco/README.md#generate-the-layouts-with-klayout-python-scripts). The committed layout files are their output:
+Two KLayout Python scripts in [`scripts/layout/`](scripts/layout/) draw the hand-drawn layout again, run in batch mode. The committed layout files are their output:
 
 | Script | Writes | Floorplan |
 | --- | --- | --- |
@@ -648,7 +648,7 @@ make klayout-pex CELL=inverter_top EXT_MODE=3
 On top of the extraction the target does four things:
 
 - It passes the CDL netlist of `klayout-lvs-netlist` as schematic (`sak-pex.py --schematic`), so that kpex checks its own LVS netlist against the device classes and totals of the schematic. A mismatch fails the target in full-RC (`EXT_MODE=3`) and is only a warning in `EXT_MODE=1` and `2`. A cell without a schematic gets a dummy one.
-- It keeps MIM and MOM capacitors as devices with their models (`--blackbox y`), which kpex would otherwise replace by the extracted capacitance of their plates.
+- It keeps MOM capacitors as devices with their models (`--blackbox y`), which kpex would otherwise replace by the extracted capacitance of their plates.
 - It reduces the full-RC netlist with TICER (`KPEX_REDUCE`, default `ticer`), which leaves far fewer elements and a faster simulation, and ngspice with `klu` can lose the operating point of an unreduced netlist (resistors below 1 mOhm).
 - It ties the substrate port `sub!` of the 2.5D netlist to `PEX_SUB_NET` (default `VSS`, `sak-pex.py --substrate-net`), as Magic ties the substrate to `VSS`, so the netlist keeps the pins of `<CELL>_pex.sym`.
 

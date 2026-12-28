@@ -178,11 +178,11 @@ make help
 
 ### PDK Guard
 
-Every target except `help` and `clean` needs the `ihp-sg13cmos5l` PDK. The container starts with `ihp-sg13g2` selected, so the wrong PDK is the default state here, and it silently mixes technologies: LibreLane hardens against the wrong tech LEF and standard cells, the DRC and LVS inside the flow run against the wrong rule deck, and the results look valid. The Makefile therefore compares `$PDK` against `REQUIRED_PDK` once when it is parsed, before any target runs:
+Every target except `help`, `clean` and `run-summary` needs the `ihp-sg13cmos5l` PDK. The container starts with `ihp-sg13g2` selected, so the wrong PDK is the default state here, and it silently mixes technologies: LibreLane hardens against the wrong tech LEF and standard cells, the DRC and LVS inside the flow run against the wrong rule deck, and the results look valid. The Makefile therefore compares `$PDK` against `REQUIRED_PDK` once when it is parsed, before any target runs:
 
 ```sh
 $ make librelane
-Makefile:23: *** PDK is "ihp-sg13g2", but this macro needs "ihp-sg13cmos5l". Run `sak-pdk ihp-sg13cmos5l` in this shell and retry, or pass REQUIRED_PDK= to skip this check.  Stop.
+Makefile:25: *** PDK is "ihp-sg13g2", but this macro needs "ihp-sg13cmos5l". Run `sak-pdk ihp-sg13cmos5l` in this shell and retry, or pass REQUIRED_PDK= to skip this check.  Stop.
 ```
 
 The check is a parse-time conditional at the top of the Makefile, not a prerequisite of each target, so it costs nothing and cannot be forgotten when a target is added. `help` and `clean` are exempt, so the usage text and the cleanup still work under any PDK, and so is `run-summary`, which reads only the LibreLane run. `open` is not exempt: it launches Xschem, KLayout and Magic, which all read the selected PDK.
@@ -457,10 +457,10 @@ make librelane
 
 Additional targets are available for different DRC configurations:
 
-- `make librelane-nodrc` – run LibreLane without DRC checks
-- `make librelane-magicdrc` – run LibreLane with only Magic DRC checks
-- `make librelane-klayoutdrc` – run LibreLane with only KLayout DRC checks
-- `make librelane-synth` – run LibreLane up to synthesis and its checks (Verilator lint, Yosys, unmapped cells), which takes seconds and finds RTL that does not synthesize before a full run
+- `make librelane-nodrc`: run LibreLane without DRC checks
+- `make librelane-magicdrc`: run LibreLane with only Magic DRC checks
+- `make librelane-klayoutdrc`: run LibreLane with only KLayout DRC checks
+- `make librelane-synth`: run LibreLane up to synthesis and its checks (Verilator lint, Yosys, unmapped cells), which takes seconds and finds RTL that does not synthesize before a full run
 
 After the LibreLane flow completes successfully, the generated views are saved under `flow/final/`. `flow/final/` is included in `.gitignore`. `librelane-synth` saves none, so run the full flow again before the copy targets: `copy-reports` reads the last run and fails on a synthesis-only one after it has deleted `verification/`, and `copy-final` and `copy-netlist` would copy the views of an older run from `flow/final/`.
 
@@ -741,7 +741,7 @@ make klayout-pex CELL=counter_top EXT_MODE=1
 
 Both targets read `final/gds/<CELL>.gds`, so **`make build-top` (or at least `make copy-final`) has to have run first**. They abort with a clear message if the GDS is missing, instead of failing somewhere inside the extractor. Unlike the analog macro there is no Xschem schematic to hand to kpex as the reference netlist, so `klayout-pex` passes the LibreLane-extracted `netlist/spice/<CELL>.spice` instead. LibreLane writes the standard cells there as empty black boxes, which would leave the device check of kpex without devices, so the target first fills in their transistors from the CDL of the PDK (`sg13cmos5l_stdcell.cdl`), in a temporary `netlist/pex/<CELL>_kpex_schematic.spice`.
 
-`klayout-pex` runs `sak-pex.py --engine kpex` as for the analog macros: it keeps MIM and MOM capacitors as devices (`--blackbox y`), reduces the full-RC netlist with TICER (`KPEX_REDUCE`, default `ticer`) and ties the substrate port `sub!` of the 2.5D netlist to `PEX_SUB_NET` (default `VSS`), as Magic ties the substrate to `VSS`, so the netlist keeps the pins of `<CELL>_pex.sym`.
+`klayout-pex` runs `sak-pex.py --engine kpex` as for the analog macros: it keeps MOM capacitors as devices (`--blackbox y`), reduces the full-RC netlist with TICER (`KPEX_REDUCE`, default `ticer`) and ties the substrate port `sub!` of the 2.5D netlist to `PEX_SUB_NET` (default `VSS`), as Magic ties the substrate to `VSS`, so the netlist keeps the pins of `<CELL>_pex.sym`.
 
 In every `EXT_MODE`, `magic-pex` leaves each parasitic capacitor below `CTHRESH` (`sak-pex.py --cap-threshold`, in fF, default `0.01` = 10 aF) out of the netlist. `CTHRESH=0.001` keeps every capacitor Magic can resolve, since it writes smaller ones as `0`, and a larger value gives a smaller netlist, for example `make magic-pex CTHRESH=0.1`.
 
@@ -784,10 +784,11 @@ make lec LEC_NETLIST=<netlist>   # another netlist, e.g. the synthesis netlist o
 make lec-mutant                  # check that lec catches a difference
 ```
 
-`lec` runs the [EQY](https://github.com/YosysHQ/eqy) script `flow/eqy/counter_top.eqy` in `flow/eqy/work/`. The script reads the netlist as `gate.nl.v` and the Liberty file of the PDK as `stdcell.lib.gz`, two links that `lec` sets next to it, so after a first `make lec` the command `eqy -f -d work counter_top.eqy` in `flow/eqy/` runs it by hand. It lists the RTL files itself, so a file added to `MODULES_SIM` goes into its `read_slang` line too. EQY splits the design into partitions, proves each of them, and exits with 0 only when all of them are equivalent. On the counter, it proves 8 partitions, one per output bit, in a few seconds. Four details of the script matter:
+`lec` runs the [EQY](https://github.com/YosysHQ/eqy) script `flow/eqy/counter_top.eqy` in `flow/eqy/work/`. The script reads the netlist as `gate.nl.v` and the Liberty file of the PDK as `stdcell.lib.gz`, two links that `lec` sets next to it, so after a first `make lec` the command `eqy -f -d work counter_top.eqy` in `flow/eqy/` runs it by hand. It lists the RTL files itself, so a file added to `MODULES_SIM` goes into its `read_slang` line too. EQY splits the design into partitions, proves each of them, and exits with 0 only when all of them are equivalent. On the counter, it proves 8 partitions, one per output bit, in a few seconds. Five details of the script matter:
 
 - The RTL is read with the other front end than synthesis: yosys-slang, since `USE_SLANG` is off in `flow/librelane/config.yaml`. With the same front end on both sides, a front end that misreads the RTL would produce the same mistake in the netlist and prove it equivalent. When `USE_SLANG` is turned on, the script has to read the RTL with Yosys' own `read_verilog -sv` instead.
 - The functions of the standard cells come from the Liberty file of the PDK, not from its Verilog models. `-ignore_miss_func` skips the cells without a function (e.g. the clock gate `sg13cmos5l_lgcp_1`), and `hierarchy -check` together with `select -assert-none t:sg13cmos5l_*` makes the run fail if the netlist uses a cell without a model, instead of treating it as an empty box that proves trivially.
+- EQY pairs the registers of both sides by name and cuts the proof at each pair. The netlist names each flip-flop by its bit (`<register>[0]`) and the RTL keeps the vector, so `splitnets -format []` splits the vectors on the RTL side. The counter would pass without it, since its register drives its output port, but an unpaired register inside a macro leaves a sequential proof between the ports, which PDR may not finish in the `timeout`. An FSM state register pairs only if synthesis keeps its encoding: LibreLane runs Yosys' `fsm` pass, which may re-encode it one-hot under its RTL name, so give each FSM a sized enum (`typedef enum logic [N:0]`) and `(* fsm_encoding = "none" *)` on its state register.
 - `clk2fflogic` on both sides makes the clock an input of the proof. Without it, EQY's own SBY script assumes one clock, and a flop on the wrong clock net still proves equivalent.
 - Each partition is proved with SBY and the ABC engine `pdr`, which needs no depth bound. A partition that runs into the `timeout` of the script (300 s) counts as not proved, so `lec` fails instead of running on.
 
@@ -799,7 +800,7 @@ make lec-mutant                  # check that lec catches a difference
 - A register the RTL leaves unknown (`X`) matches any netlist, because EQY takes an `X` in the RTL as don't-care. Deleting the reset from the RTL of the counter still passes against the old netlist.
 - It pairs registers by name, so it can fail on a correct netlist or run into the time limit. `sg13cmos5l_dfrbpq_1` only resets to 0, so synthesis stores a register that resets to 1 inverted, and the match by name then compares the complement. A Gray counter with a binary register next to its Gray output fails, and some of its partitions also run into the limit. Such a macro needs extra match rules in its script. Variants of the counter with an asynchronous reset, a pipeline stage, a small FSM or only a Gray register pass without any.
 
-LibreLane has an equivalence step of its own (`Yosys.EQY`, enabled with `RUN_EQY`), but it skips every PDK other than sky130A, which is why the macro runs EQY from its Makefile. `lec` was tested with IIC-OSIC-TOOLS `2026.11`.
+LibreLane has an equivalence step of its own (`Yosys.EQY`, enabled with `RUN_EQY`), but it skips every PDK other than sky130A, which is why the macro runs EQY from its Makefile. `lec` was tested with IIC-OSIC-TOOLS `2026.12`.
 
 
 ### Via Redundancy and Current Density
@@ -980,7 +981,7 @@ DEFAULT_CORNER: nom_typ_3p30V_25C
 
 </details>
 
-ETH LV takes more. The image ships its views but no LibreLane configuration, so `STD_CELL_LIBRARY: ez130_8t` stops right away with `Neither '.../libs.tech/librelane/ez130_8t/config.tcl' nor ... were found`. Keep the name of the default library instead and replace everything it implies. The image installs `ez130_8t` only in the `ihp-sg13g2` tree, together with a technology LEF for this PDK, so the paths below leave `$PDK_ROOT/ihp-sg13cmos5l` with `pdk_dir::../ihp-sg13g2/`. Replace the same block with the first of the following two listings, and save the second one as `flow/librelane/tracks_ez130.info`.
+ETH LV takes more. The image ships its views but no LibreLane configuration, so `STD_CELL_LIBRARY: ez130_8t` stops right away with `Neither '.../libs.tech/librelane/ez130_8t/config.tcl' nor ... were found`. Keep the name of the default library instead and replace everything it implies. Replace the same block with the first of the following two listings, and save the second one as `flow/librelane/tracks_ez130.info`.
 
 <details>
 <summary>Show Configuration for ETH LV</summary>
@@ -992,12 +993,12 @@ STD_CELL_LIBRARY: sg13cmos5l_stdcell
 
 # Views
 TECH_LEFS:
-  "*": pdk_dir::../ihp-sg13g2/libs.ref/ez130_8t/lef/ez130_sg13cmos5l_tech.lef
-CELL_LEFS: [pdk_dir::../ihp-sg13g2/libs.ref/ez130_8t/lef/ez130_8t.lef]
-CELL_GDS: [pdk_dir::../ihp-sg13g2/libs.ref/ez130_8t/gds/ez130_8t.gds]
-CELL_VERILOG_MODELS: [pdk_dir::../ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v]
-CELL_SPICE_MODELS: [pdk_dir::../ihp-sg13g2/libs.ref/ez130_8t/cdl/ez130_8t.cdl]
-CELL_CDLS: [pdk_dir::../ihp-sg13g2/libs.ref/ez130_8t/cdl/ez130_8t.cdl]
+  "*": pdk_dir::libs.ref/ez130_8t/lef/ez130_sg13cmos5l_tech.lef
+CELL_LEFS: [pdk_dir::libs.ref/ez130_8t/lef/ez130_8t.lef]
+CELL_GDS: [pdk_dir::libs.ref/ez130_8t/gds/ez130_8t.gds]
+CELL_VERILOG_MODELS: [pdk_dir::libs.ref/ez130_8t/verilog/ez130_8t.v]
+CELL_SPICE_MODELS: [pdk_dir::libs.ref/ez130_8t/cdl/ez130_8t.cdl]
+CELL_CDLS: [pdk_dir::libs.ref/ez130_8t/cdl/ez130_8t.cdl]
 FP_TRACKS_INFO: dir::tracks_ez130.info
 
 # Well and substrate ties
@@ -1022,13 +1023,13 @@ CTS_CLK_BUFFERS: [BUFX24, BUFX12, BUFX6, BUFX3]
 # Technology LIBs
 LIB:
   "*_fast_1p32V_m40C":
-    - pdk_dir::../ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz
+    - pdk_dir::libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz
 
   "*_slow_1p08V_125C":
-    - pdk_dir::../ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz
+    - pdk_dir::libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz
 
   "*_typ_1p20V_25C":
-    - pdk_dir::../ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz
+    - pdk_dir::libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz
 
 # Corners
 STA_CORNERS:
@@ -1076,7 +1077,7 @@ TopMetal1 Y 0.0 2.28
 | `make copy-final`, `copy-netlist`, `copy-render`, `render-gds`, `magic-pex` | works | works |
 | `make copy-reports`, and with it `make build-top` | stops, it names the six IHP LV corners | stops for the same reason |
 | `make generate-xspice` | exits 0 with an empty model, because the recipe names the IHP LV Liberty. With the HV Liberty in the recipe and 3.3 V in the testbench, `make sim-gl-xschem` counts | exits 0 with an empty model, and `spi2xspice.py` cannot read the ETH Liberty yet |
-| `make sim-gl-cocotb` | passes with `SCL=sg13cmos5l_stdcell_hv` | fails with `SCL=ez130_8t`: the testbench looks in the tree of this PDK, and the library has no `sg13cmos5l_udp.v` and no Verilog models for `WELLTAP` and `FILLER*`. It passes after pointing the source to the `ihp-sg13g2` tree, dropping `sg13cmos5l_udp.v` and adding empty modules |
+| `make sim-gl-cocotb` | passes with `SCL=sg13cmos5l_stdcell_hv` | fails with `SCL=ez130_8t`: the library has no `sg13cmos5l_udp.v` and no Verilog models for `WELLTAP` and `FILLER*`. It passes after dropping that source and adding empty modules |
 | `make sim-gl-sdf-cocotb` | stops, because `SDF_CORNER` names a corner of IHP LV | stops for the same reason |
 
 > [!WARNING]
@@ -1109,7 +1110,7 @@ Same RTL, 200 µm × 100 µm die, `SYNTH_STRATEGY: DELAY 4` and the configuratio
 
 The shortest period comes from a sweep of `CLOCK_PERIOD` with `make librelane-nodrc`. The transistor-level values come from `make magic-pex EXT_MODE=2` and an ngspice run with the nominal supply, 6 fF on each output and a 50 MHz clock, averaged over 16 counting cycles.
 
-ETH LV nearly halves the synthesised area, mostly because of the flip-flop without reset: IHP LV spends 56 µm² per bit on a flip-flop with an unused asynchronous reset plus its tie cell, ETH LV 23 µm². After place and route the gap narrows: timing repair adds hold buffers (20 `sg13cmos5l_dlygate4sd3_1` with 327 µm² in IHP LV, 28 `BUFX3` with 158 µm² in ETH LV), and the tap cells of ETH LV follow the core and not the logic, which costs 436 µm² on this large, nearly empty die. IHP HV costs three times the area of IHP LV but needs no hold buffers.
+ETH LV nearly halves the synthesised area, mostly because of the flip-flop without reset: IHP LV spends 56 µm² per bit on a flip-flop with an unused asynchronous reset plus its tie cell, ETH LV 23 µm². After place and route the gap narrows: timing repair adds hold buffers (20 `sg13cmos5l_dlygate4sd3_1` with 327 µm² in IHP LV, 28 `BUFX3` with 158 µm² in ETH LV), and the tap cells of ETH LV follow the core and not the logic, which costs 436 µm² on this large, nearly empty die. IHP HV costs three times the area of IHP LV but needs no hold buffers. Since `impl.sdc` puts only the 0.1 ns of `signoff.sdc` on hold, IHP LV gets 18 of these hold buffers, and 1246 µm² after place and route against 1279 µm² with the setup value on hold, both in image tag `2026.12`, where the table is from `2026.10`. ETH LV and IHP HV were not measured again.
 
 In speed, the two thin-oxide libraries are close. At 20 ns the worst path starts at `enable_i` and runs through the hold buffers, so that slack says little about the library. The shortest period compares register-to-register paths, where IHP LV is slightly ahead. IHP HV closes at about 1.9 times that period.
 

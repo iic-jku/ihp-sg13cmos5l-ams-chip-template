@@ -67,7 +67,7 @@ class Logo(Step):
         Variable(
             "CHIP_FINISH_LOGO_LAYER",
             str,
-            "Layer and datatype of the logo, for example 134/0.",
+            "Layer and datatype of the logo, for example 126/0.",
         ),
         Variable(
             "CHIP_FINISH_LOGO_POSITION",

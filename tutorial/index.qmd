@@ -49,11 +49,6 @@ This tutorial is a step-by-step walk-through of the open-source analog mixed-sig
   - Corner and mismatch sweeps of the Xschem testbenches with [Chipify](https://github.com/iic-jku/chipify)
   - Layout in [KLayout](https://github.com/KLayout/klayout)
   - Verification with DRC, LVS, PEX using [KLayout](https://github.com/KLayout/klayout), [Magic](https://github.com/rtimothyedwards/magic) + [Netgen](https://github.com/rtimothyedwards/netgen), plus [gdscheck](https://github.com/aesc-silicon/gdscheck) as a third DRC engine
-- [RF macro design](#sec-rf)
-  - Layouts written as KLayout Python scripts, and programmatic layouts with [GDSFactory](https://github.com/gdsfactory/gdsfactory)
-  - EM simulation of RF passives with [AWS Palace](https://github.com/awslabs/palace) and [gds2palace](https://github.com/VolkerMuehlhaus/gds2palace_ihp_sg13g2)
-  - Lumped-element models of the EM results with [snp2le](https://github.com/iic-jku/snp2le)
-  - Large-signal RF simulation (PSS, PNOISE, PAC, ACSP) with [VACASK](https://codeberg.org/arpadbuermen/VACASK) and a post-layout simulation at 20 GHz
 - [Top-level assembly and padframe generation](#sec-top) with logos and fill structures using SystemVerilog and the [LibreLane](https://github.com/librelane/librelane) flow.
 - [Starting your own chip](#sec-new-chip) from the template with a single `make project` target.
 
@@ -141,14 +136,14 @@ As mentioned above, the container includes four Open-PDKs. To activate or switch
 By default, the container is configured for `ihp-sg13g2`, so for this template the active PDK has to be switched to `ihp-sg13cmos5l` with one of the two options above before running any Makefile target. The targets take the PDK from the `PDK` and `PDK_ROOT` environment variables, and every `Makefile` checks the selection before it runs anything.
 :::
 
-All targets except `help` and `clean` (plus `clean-all` at the top level) compare `$PDK` against `REQUIRED_PDK`, which defaults to `ihp-sg13cmos5l`, and abort before any tool starts:
+All targets except `help` and `clean` (plus `clean-all` and `project` at the top level, and `run-summary` at the top level and in the counter) compare `$PDK` against `REQUIRED_PDK`, which defaults to `ihp-sg13cmos5l`, and abort before any tool starts:
 
 ```sh
 make librelane
 ```
 
 ```text
-Makefile:27: *** PDK is "ihp-sg13g2", but this chip needs "ihp-sg13cmos5l". Run `sak-pdk ihp-sg13cmos5l` in this shell and retry, or pass REQUIRED_PDK= to skip this check.  Stop.
+Makefile:32: *** PDK is "ihp-sg13g2", but this chip needs "ihp-sg13cmos5l". Run `sak-pdk ihp-sg13cmos5l` in this shell and retry, or pass REQUIRED_PDK= to skip this check.  Stop.
 ```
 
 The check is a parse-time conditional at the top of each `Makefile`, not a prerequisite of each target, so it costs nothing and cannot be forgotten when a target is added. Without it a wrong PDK mixes technologies silently: LibreLane hardens against the wrong tech LEF and standard cells, DRC and LVS run against the wrong rule deck, Magic reads the wrong `magicrc`, and the results still look valid.
@@ -172,7 +167,6 @@ This Makefile-driven repository simulates, builds, and fully verifies (DRC, LVS,
 - [**KLayout**](https://github.com/KLayout/klayout) for viewing and routing of the layout
 - [**Magic**](https://github.com/rtimothyedwards/magic) + [**Netgen**](https://github.com/rtimothyedwards/netgen) and [**KLayout**](https://github.com/KLayout/klayout) for DRC, LVS and PEX verification
 - [**gdscheck**](https://github.com/aesc-silicon/gdscheck) as a third, standalone DRC engine with its own rule decks
-- [**AWS Palace**](https://github.com/awslabs/palace), [**gds2palace**](https://github.com/VolkerMuehlhaus/gds2palace_ihp_sg13g2) and [**snp2le**](https://github.com/iic-jku/snp2le) for the EM simulation of RF passives and their lumped-element models
 - **SystemVerilog**, [**cocotb**](https://github.com/cocotb/cocotb), [**GTKWave**](https://github.com/gtkwave/gtkwave) and [**Surfer**](https://gitlab.com/surfer-project/surfer) for digital simulation
 
 The repository is the starting point for your own custom silicon and provides a universal design flow solution: Just clone the repo, enter the IIC-OSIC-TOOLS container, and run `make all` to get a tapeout-ready analog mixed-signal chip. Focus on your design and do not worry about the tools and the design flow!
@@ -199,7 +193,7 @@ The repository is organised into the following top-level folders. The full listi
 | [`ip/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/ip/) | External IP cells including bondpads, an RF pad, and logos. |
 | [`layout/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/layout/) | Compressed GDS streams of the top-level chip, including chip_top.gds.gz and chip_top_logo_fill.gds.gz. |
 | [`LICENSES/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/LICENSES/) | License texts referenced by the SPDX headers and [REUSE.toml](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/REUSE.toml) annotations. |
-| [`macros/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/) | Recursive-style macros such as [counter/](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/counter/), [inverter/](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/inverter/) and [vco/](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/vco/), each with its own Makefile and README. |
+| [`macros/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/) | Recursive-style macros such as [counter/](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/counter/) and [inverter/](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/inverter/), each with its own Makefile and README. |
 | [`netlist/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/netlist/) | Synthesis, schematic, layout, and PEX netlists used for top-level LVS and simulation. |
 | [`packaging/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/packaging/) | Automated bondplan generation: config, flow script, package and bondplan GDS, bonding diagrams, and bond report (see @sec-packaging). |
 | [`release/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/release/) | Tapeout submission artifacts grouped by version. |
@@ -216,7 +210,7 @@ The repository is organised into the following top-level folders. The full listi
 The flow is driven by Makefiles. After cloning the repository and entering the IIC-OSIC-TOOLS container, every step is invoked via a `make` target. The default target of every `Makefile` is `help`, so `make` (without arguments) prints the list of available targets. Every `Makefile` checks the active PDK first and stops on a mismatch, see @sec-pdk. After entering the container, the starting folder is `/foss/designs/`.
 
 ```sh
-git clone https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template.git
+git clone --recurse-submodules https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template.git
 cd ihp-sg13cmos5l-ams-chip-template
 make help              # show available targets at the top level
 ```
@@ -334,7 +328,7 @@ The [inverter Makefile](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-templ
 | `make gdscheck-drc` / `gdscheck-drc-all` (`GDSCHECK_SUITE=<suite>` or `GDSCHECK_DECKS=<decks>`) | Run the standalone gdscheck DRC for a given cell, or for `inverter` and `inverter_top`. |
 | `make klayout-lvs` / `magic-lvs`                  | Run LVS using KLayout or Magic + Netgen.                                    |
 | `make symbol-pex`                                 | Build the Xschem PEX symbol `<CELL>_pex.sym` from `<CELL>.sym`. Runs automatically before every extraction. |
-| `make klayout-pex` / `magic-pex` (`EXT_MODE=<1|2|3>`) | Run parasitic extraction in C, CC, or full-RC mode. |
+| `make klayout-pex` / `magic-pex` (`EXT_MODE=<1|2|3>`) | Run parasitic extraction in C, CC, or full-RC mode.                     |
 | `make klayout-verify` / `magic-verify`            | Run DRC + LVS + PEX with KLayout, or LVS + PEX with Magic, for a given cell. |
 | `make lef` / `make lib` / `make verilog`          | Generate the LEF, the Liberty stub, and the Verilog stub for top-level integration.   |
 | `make check-boundary`                             | Check that the top cell layout carries the PR boundary box on layer 189 that the chip flow needs. |
@@ -345,30 +339,6 @@ The [inverter Makefile](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-templ
 | `make clean`                                      | Delete all generated files and folders of the macro, including the CACE and Chipify outputs. |
 
 See the [inverter README](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/inverter/README.md) for more details and how to use the Makefile targets.
-
-### RF macro targets
-
-The [vco Makefile](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/Makefile) provides every target of the inverter except `sim-cace`, `sim-chipify` and `sim-view-chipify`, plus:
-
-| Target                                            | What it does                                                                |
-| --------------------------------------------- | ------------------------------------------------------- |
-| `make klayout-script` / `klayout-script-all`      | Write `layout/<CELL>.gds` with the KLayout Python script `scripts/layout/<CELL>.py`, or every layout, subcells first. |
-| `make check-mom` / `make check-coil-tap`          | Check the size and metal stack of every `cap_cmomf` against the schematic, and the coil's center tap on the GDS. |
-| `make sim-em` (`NP=<processes>`)                  | Run the EM simulation of the coil with gds2palace and AWS Palace.           |
-| `make sim-em-momf` (`NP=<processes>`)             | Run the EM simulation of the buffer's `cap_cmomf` coupling caps and write the table of their parasitics, on a compute host. |
-| `make copy-sparam` / `make view-em-sim`           | Copy the Touchstone file of the EM simulation to `verification/em/s-parameter/`, and plot it. |
-| `make snp2le` (`LE_MODEL=<structure|universal>`) | Fit a lumped-element model to the Touchstone file, for ngspice and VACASK.  |
-| `make em-model`                                   | Run `sim-em`, `copy-sparam`, `snp2le` and the ACSP testbench of the coil model. |
-| `make sim-corners` (`TB=<tb>`)                    | Run a start-up transient over MOS and resistor corners, temperatures, `VDD` and `vtune`. |
-| `make current-view`                               | Write the current view `final/current/<CELL>.yaml` from the start-up transient at `mos_ff`, `res_bcs`, 105 C and 1.65 V. |
-| `make sim-tune-lpe`                               | Run the post-layout tuning curve, one ngspice transient per tuning voltage at TT and 27 C. |
-| `make klayout-pex-leads`                          | Extract `vco_top` without the coil and the varactor array for the post-layout testbench. |
-| `make klayout-drc-regular`                        | Run the KLayout DRC of `vco_top` at the regular level, where only the densities the chip's fill meets may fail. |
-| `make sim-powerup` (`SIM_JOBS=<n>`)               | Run the post-layout power-up and enable transient over the orders of `VDD` and `di_en`, hours on a compute host. |
-| `make sim-trannoise` / `sim-trannoise-lpe` (`SEEDS=<n>`) | Run the transient noise of the schematic against PNOISE, or of the post-layout netlist, hours on a compute host. |
-| `make all`                                        | Write the layouts, verify, build and simulate, without the EM simulations, the corners and the long runs. |
-
-See the [vco README](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/README.md) and @sec-rf for more details.
 
 
 # Digital Macro Implementation {#sec-digital}
@@ -518,7 +488,7 @@ report_activity_annotation >> $rpt
 report_power -digits 3 >> $rpt
 ```
 
-The gate-level waveform holds every pin of the netlist under its instance name, so `read_vcd` finds all 219 pins of the counter and gives each pin the toggle rate and the high time of the simulation. A waveform of the RTL would not do, since synthesis renames and removes nets, and only the ports would match. If the scope or the netlist does not match the waveform, `read_vcd` reports no error, and every pin it misses keeps the default activity. The script therefore looks for the line `unannotated 0` of `report_activity_annotation` and fails without it. OpenSTA also takes the clock from the SDC and every other toggle rate from the waveform, so the testbench has to run at the clock of the SDC, 50 MHz here.
+The gate-level waveform holds every pin of the netlist under its instance name, so `read_vcd` finds all 215 pins of the counter and gives each pin the toggle rate and the high time of the simulation. A waveform of the RTL would not do, since synthesis renames and removes nets, and only the ports would match. If the scope or the netlist does not match the waveform, `read_vcd` reports no error, and every pin it misses keeps the default activity. The script therefore looks for the line `unannotated 0` of `report_activity_annotation` and fails without it. OpenSTA also takes the clock from the SDC and every other toggle rate from the waveform, so the testbench has to run at the clock of the SDC, 50 MHz here.
 
 ```sh
 make sim-gl-power-cocotb
@@ -528,14 +498,14 @@ The report [`verification/sim_gl_power_cocotb.rpt`](https://github.com/iic-jku/i
 
 | Group | LibreLane `power.rpt` | `sim_gl_power_cocotb.rpt` |
 | --- | ---: | ---: |
-| `Clock`, the clock tree | 48.0 µW | 48.0 µW |
-| `Sequential`, the flip-flops | 34.4 µW | 42.3 µW |
-| `Combinational`, the logic | 4.6 µW | 16.3 µW |
-| Total | 86.9 µW | 106.7 µW |
+| `Clock`, the clock tree | 47.8 µW | 47.8 µW |
+| `Sequential`, the flip-flops | 34.6 µW | 43.3 µW |
+| `Combinational`, the logic | 3.7 µW | 12.7 µW |
+| Total | 86.1 µW | 103.8 µW |
 
 : Power of `counter_top` at `nom_typ_1p50V_25C` and 50 MHz, without and with the activity of the gate-level simulation. {#tbl-counter-power}
 
-The clock tree costs the same in both, 45 % of the simulated total, because the clock toggles twice per cycle whatever the counter does. The flip-flops and the logic depend on the stimulus. The testbench counts in most cycles, so bit 0 toggles in almost every cycle, while the default activity also toggles the reset and keeps the counter in reset half of the time. With the reset held inactive by `set_power_activity -input_ports reset_n_i -activity 0 -duty 1`, as in the VLSI design course, the estimate without simulation rises by 33 %, above the simulated value. A default activity can miss in either direction, and the simulation replaces it with the activity of a real stimulus.
+The clock tree costs the same in both, 46 % of the simulated total, because the clock toggles twice per cycle whatever the counter does. The flip-flops and the logic depend on the stimulus. The testbench counts in most cycles, so bit 0 toggles in almost every cycle, while the default activity also toggles the reset and keeps the counter in reset half of the time. With the reset held inactive by `set_power_activity -input_ports reset_n_i -activity 0 -duty 1`, as in the VLSI design course, the estimate without simulation rises by 32 %, above the simulated value. A default activity can miss in either direction, and the simulation replaces it with the activity of a real stimulus.
 
 The estimate has three limits:
 
@@ -602,7 +572,7 @@ A new die size changes the LEF of the macro. Update its placement in the `MACROS
 The PDK in the IIC-OSIC-TOOLS container ships three standard cell libraries, and the counter hardens on the first one: the IHP low-voltage library `sg13cmos5l_stdcell` (IHP LV), the IHP high-voltage library `sg13cmos5l_stdcell_hv` (IHP HV), and version 1.1 of [`ez130_8t`](https://iip.ethz.ch/ez-library/ihp130-8t.html) (ETH LV), an [open library from ETH Zurich](https://arxiv.org/abs/2609.29965) on the same thin-oxide transistors as IHP LV, available since image tag `2026.10`. The following numbers are read from the library views.
 
 | | IHP LV | IHP HV | ETH LV |
-| ---------------------- | -------------------------- | ------------------------------ | ---------------------- |
+|---|---|---|---|
 | Library | `sg13cmos5l_stdcell` | `sg13cmos5l_stdcell_hv` | `ez130_8t` |
 | Row height | 3.78 µm | 7.14 µm | 3.36 µm |
 | Tracks per row at 0.42 µm pitch | 9 | 17 | 8 |
@@ -666,7 +636,7 @@ DEFAULT_CORNER: nom_typ_3p30V_25C
 
 </details>
 
-ETH LV takes more. The image ships its views but no LibreLane configuration, so `STD_CELL_LIBRARY: ez130_8t` stops right away with `Neither '.../libs.tech/librelane/ez130_8t/config.tcl' nor ... were found`. Keep the name of the default library instead and replace everything it implies. The image installs `ez130_8t` only in the `ihp-sg13g2` tree, together with a technology LEF for this PDK, so the paths below leave `$PDK_ROOT/ihp-sg13cmos5l` with `pdk_dir::../ihp-sg13g2/`. Replace the same block with the first of the following two listings, and save the second one as `tracks_ez130.info` next to `config.yaml`.
+ETH LV takes more. The image ships its views but no LibreLane configuration, so `STD_CELL_LIBRARY: ez130_8t` stops right away with `Neither '.../libs.tech/librelane/ez130_8t/config.tcl' nor ... were found`. Keep the name of the default library instead and replace everything it implies. Replace the same block with the first of the following two listings, and save the second one as `tracks_ez130.info` next to `config.yaml`.
 
 <details>
 <summary>Configuration for ETH LV</summary>
@@ -678,12 +648,12 @@ STD_CELL_LIBRARY: sg13cmos5l_stdcell
 
 # Views
 TECH_LEFS:
-  "*": pdk_dir::../ihp-sg13g2/libs.ref/ez130_8t/lef/ez130_sg13cmos5l_tech.lef
-CELL_LEFS: [pdk_dir::../ihp-sg13g2/libs.ref/ez130_8t/lef/ez130_8t.lef]
-CELL_GDS: [pdk_dir::../ihp-sg13g2/libs.ref/ez130_8t/gds/ez130_8t.gds]
-CELL_VERILOG_MODELS: [pdk_dir::../ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v]
-CELL_SPICE_MODELS: [pdk_dir::../ihp-sg13g2/libs.ref/ez130_8t/cdl/ez130_8t.cdl]
-CELL_CDLS: [pdk_dir::../ihp-sg13g2/libs.ref/ez130_8t/cdl/ez130_8t.cdl]
+  "*": pdk_dir::libs.ref/ez130_8t/lef/ez130_sg13cmos5l_tech.lef
+CELL_LEFS: [pdk_dir::libs.ref/ez130_8t/lef/ez130_8t.lef]
+CELL_GDS: [pdk_dir::libs.ref/ez130_8t/gds/ez130_8t.gds]
+CELL_VERILOG_MODELS: [pdk_dir::libs.ref/ez130_8t/verilog/ez130_8t.v]
+CELL_SPICE_MODELS: [pdk_dir::libs.ref/ez130_8t/cdl/ez130_8t.cdl]
+CELL_CDLS: [pdk_dir::libs.ref/ez130_8t/cdl/ez130_8t.cdl]
 FP_TRACKS_INFO: dir::tracks_ez130.info
 
 # Well and substrate ties
@@ -708,13 +678,13 @@ CTS_CLK_BUFFERS: [BUFX24, BUFX12, BUFX6, BUFX3]
 # Technology LIBs
 LIB:
   "*_fast_1p32V_m40C":
-    - pdk_dir::../ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz
+    - pdk_dir::libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz
 
   "*_slow_1p08V_125C":
-    - pdk_dir::../ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz
+    - pdk_dir::libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz
 
   "*_typ_1p20V_25C":
-    - pdk_dir::../ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz
+    - pdk_dir::libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz
 
 # Corners
 STA_CORNERS:
@@ -760,7 +730,7 @@ With these changes `make librelane` runs through on all three libraries with 0 D
 | `make copy-final`, `copy-netlist`, `copy-render`, `render-gds`, `magic-pex` | works | works |
 | `make copy-reports`, and with it `make build-top` | stops, it names the six IHP LV corners | stops for the same reason |
 | `make generate-xspice` | exits 0 with an empty model, because the recipe names the IHP LV Liberty. With the HV Liberty in the recipe and 3.3 V in the testbench, `make sim-gl-xschem` counts | exits 0 with an empty model, and `spi2xspice.py` cannot read the ETH Liberty yet |
-| `make sim-gl-cocotb` | passes with `SCL=sg13cmos5l_stdcell_hv` | fails with `SCL=ez130_8t`: the testbench looks in the tree of this PDK, and the library has no `sg13cmos5l_udp.v` and no Verilog models for `WELLTAP` and `FILLER*`. It passes after pointing the source to the `ihp-sg13g2` tree, dropping `sg13cmos5l_udp.v` and adding empty modules |
+| `make sim-gl-cocotb` | passes with `SCL=sg13cmos5l_stdcell_hv` | fails with `SCL=ez130_8t`: the library has no `sg13cmos5l_udp.v` and no Verilog models for `WELLTAP` and `FILLER*`. It passes after dropping that source and adding empty modules |
 
 ::: {.callout-warning}
 `make copy-reports` deletes `verification/` before it stops, and `make copy-final` and `make copy-netlist` overwrite committed files. Restore them with `git restore .` in `macros/counter/` after trying another library.
@@ -899,8 +869,7 @@ A more accurate validation step is the gate-level mixed-signal simulation in Xsc
 make generate-xspice
 ```
 
-The conversion pipeline is `.spice → .xspice` (`spi2xspice.py`), followed by a pin-reorder pass with `sak-pin-reorder.py` (a SAK tool installed in the IIC-OSIC-TOOLS container) to match the Xschem symbol
-([`schematic/xschem/counter_top.sym`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/counter/schematic/xschem/)).
+The conversion pipeline is `.spice → .xspice` (`spi2xspice.py`), followed by a pin-reorder pass with `sak-pin-reorder.py` (a SAK tool installed in the IIC-OSIC-TOOLS container) to match the Xschem symbol ([`schematic/xschem/counter_top.sym`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/counter/schematic/xschem/)).
 
 ::: {.callout-note}
 The pins are matched **by name**: every pin in the Xschem symbol carries a `sim_pinname=<netlist_name>` property, so the alphabetically sorted ports of the extracted netlist are mapped correctly regardless of their order. Since `make build-top` regenerates the XSPICE model right after copying the netlists, the model always matches the current LibreLane run.
@@ -964,9 +933,9 @@ The XSPICE model above is a *gate-level* view of the macro: every standard cell 
 ```sh
 make magic-pex                            # full-RC, the default EXT_MODE=3
 make magic-pex EXT_MODE=1                 # C-decoupled, fastest
+make klayout-pex                          # the same with the 2.5D engine of kpex
 make magic-pex EXT_MODE=3 THRESHOLD=5000 MINRES=500 MINDELAY=2   # full-RC with custom extresist settings
 ```
-
 
 Both targets read `final/gds/<CELL>.gds`, so `make build-top` (or at least `make copy-final`) has to have run first, and both abort with a clear message if it is missing. They start by running `make symbol-pex`, which derives `schematic/xschem/counter_top_pex.sym` from `counter_top.sym` so the PEX symbol can never go stale, and they finish by reordering the extracted `.subckt` ports to that symbol's pin order with `sak-pin-reorder.py` and verifying them with `scripts/check_pex_ports.py`. For `counter_top`, the full-RC default extracts 4351 transistors and roughly 2100 capacitors and 4700 resistors. Magic's `extresist` step is not deterministic, so the exact R and C counts move slightly from run to run while the transistor count stays the same.
 
@@ -1104,8 +1073,7 @@ xschem
 xschem <testbench_name>.sch # load a testbench schematic directly at startup
 ```
 
-Four testbenches are available in
-[`testbenches/xschem/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/inverter/testbenches/xschem/).
+Four testbenches are available in [`testbenches/xschem/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/inverter/testbenches/xschem/).
 
 - [`inverter_tb_tran.sch`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/inverter/testbenches/xschem/inverter_tb_tran.sch), single-channel transient response (see @fig-inverter-tb-tran-schematic),
 - [`inverter_tb_ac_ol.sch`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/inverter/testbenches/xschem/inverter_tb_ac_ol.sch), open-loop ac characterisation (see @fig-inverter-tb-ac-ol-schematic),
@@ -1294,8 +1262,7 @@ You can now place the symbol in any schematic with `Ins`. The 4-channel [`invert
 
 ## Process Variation and Mismatch (CACE) {#sec-cace}
 
-[CACE](https://github.com/fossi-foundation/cace) drives Ngspice via a
-characterisation YAML file ([`verification/cace/inverter.yaml`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/inverter/verification/cace/inverter.yaml)) to run Monte Carlo simulations and produce process and mismatch variation plots.
+[CACE](https://github.com/fossi-foundation/cace) drives Ngspice via a characterisation YAML file ([`verification/cace/inverter.yaml`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/inverter/verification/cace/inverter.yaml)) to run Monte Carlo simulations and produce process and mismatch variation plots.
 
 ```sh
 make sim-cace
@@ -1730,7 +1697,7 @@ The layout drawing order follows the matching rules of analog design: active dev
 
 ### Writing the Layout with KLayout Python Scripts {#sec-layout-scripts}
 
-The same layout also comes from two KLayout Python scripts in [`scripts/layout/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/inverter/scripts/layout/), run in batch mode like the layout scripts of the RF macro (@sec-rf-layout). They draw the hand-drawn cell again and write the same four files:
+The same layout also comes from two KLayout Python scripts in [`scripts/layout/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/inverter/scripts/layout/), run in batch mode. They draw the hand-drawn cell again and write the same four files:
 
 ```sh
 make klayout-script CELL=inverter   # klayout -b -r scripts/layout/inverter.py, the unit cell
@@ -1813,8 +1780,7 @@ make klayout-lvs [CELL=<cellname>]  # default CELL=inverter_top, uses CDL netlis
 make magic-lvs [CELL=<cellname>]    # default CELL=inverter_top, uses SPICE netlist exported from Xschem
 ```
 
-The schematic netlist is exported automatically by the matching `*-lvs-netlist` sub-target and moved to [`netlist/schematic/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/inverter/netlist/schematic/). The extracted layout netlist is moved to
-[`netlist/layout/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/inverter/netlist/layout/) and the reports are written into per-cell run folders (`<CELL>.magic.lvs/` for Magic + Netgen, `<CELL>.klayout.lvs/` for KLayout) inside [`verification/lvs/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/inverter/verification/lvs/). The run folders are wiped at the start of each run, so they always reflect the latest run only.
+The schematic netlist is exported automatically by the matching `*-lvs-netlist` sub-target and moved to [`netlist/schematic/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/inverter/netlist/schematic/). The extracted layout netlist is moved to [`netlist/layout/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/inverter/netlist/layout/) and the reports are written into per-cell run folders (`<CELL>.magic.lvs/` for Magic + Netgen, `<CELL>.klayout.lvs/` for KLayout) inside [`verification/lvs/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/inverter/verification/lvs/). The run folders are wiped at the start of each run, so they always reflect the latest run only.
 
 Substrate and well contacts are not devices for LVS in either flow (KLayout skips the `ntap1` / `ptap1` device extraction, Magic extracts them as substrate connections), so the taps in the layout need no matching device in the schematic. A successful KLayout run prints:
 
@@ -1847,7 +1813,7 @@ In KLayout, a non-interactive LVS run can be launched from the GUI via the menu 
 
 ### Parasitic Extraction {#sec-pex}
 
-The non-interactive PEX can be run with the following Makefile target. The `CELL` variable can be set to run PEX on a specific cell, or it defaults to `inverter_top` if not set. The `EXT_MODE` variable can be set to choose between different extraction modes,
+The non-interactive PEX can be run with the following Makefile targets. The `CELL` variable can be set to run PEX on a specific cell, or it defaults to `inverter_top` if not set. The `EXT_MODE` variable can be set to choose between different extraction modes,
 
 - `EXT_MODE=1` for C-decoupled mode,
 - `EXT_MODE=2` for C-coupled mode,
@@ -1861,9 +1827,10 @@ For full-RC extraction (`EXT_MODE=3`), `magic-pex` also exposes the `sak-pex.py`
 
 - `THRESHOLD` - extresist threshold in mOhm (`--res-threshold`, default `10000` = 10 Ohm),
 - `MINRES` - extresist minimum resistance in mOhm (`--min-res`, default `1000` = 1 Ohm),
-- `MINDELAY` - extresist minimum delay in ps (`--min-delay`, default `1`; `0` = gate by resistance).
+- `MINDELAY` - extresist minimum delay in ps (`--min-delay`, default `1`, `0` = gate by resistance only).
 
 ```sh
+make klayout-pex [CELL=<cellname>] [EXT_MODE=<1|2|3>]   # default CELL=inverter_top, default EXT_MODE=3 (full-RC)
 make magic-pex [CELL=<cellname>] [EXT_MODE=<1|2|3>] [CTHRESH=<fF>] [THRESHOLD=<mOhm>] [MINRES=<mOhm>] [MINDELAY=<ps>]   # default CELL=inverter_top, default EXT_MODE=3 (full-RC)
 ```
 
@@ -1871,7 +1838,7 @@ PEX writes a SPICE netlist into [`netlist/pex/`](https://github.com/iic-jku/ihp-
 
 That PEX symbol is generated, not maintained by hand. Both PEX targets start by running `make symbol-pex`, which copies `schematic/xschem/<CELL>.sym` to `schematic/xschem/<CELL>_pex.sym` and changes `type=subcircuit` into `type=primitive`. Everything else is inherited, above all the pin order that `sak-pin-reorder.py` sorts the extracted netlist to. The `primitive` type keeps Xschem from descending into a schematic of the same name, so the instance is netlisted as it stands and its subcircuit comes from the included PEX netlist instead. Because the symbol is rebuilt before every extraction, it cannot go stale when a pin is added, removed or renamed, and it can be built on its own with `make symbol-pex [CELL=<cellname>]`. Edit `<CELL>.sym`, never the generated `<CELL>_pex.sym`.
 
-After the reorder, the PEX target runs [`scripts/check_pex_ports.py`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/inverter/scripts/check_pex_ports.py) on the extracted netlist and fails if a port of the subcircuit is not connected to any element inside it, or if the extraction lost the connection between a port and its device. A floating port usually means a missing or misspelled pin label in the layout, and it is better caught here than as a silently open input in the post-layout simulation.
+After the reorder, both PEX targets run [`scripts/check_pex_ports.py`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/inverter/scripts/check_pex_ports.py) on the extracted netlist and fail if a port of the subcircuit is not connected to any element inside it, or if the extraction lost the connection between a port and its device. A floating port usually means a missing or misspelled pin label in the layout, and it is better caught here than as a silently open input in the post-layout simulation.
 
 ::: {.callout-note}
 Every symbol in this template carries `spectre_format="@name ( @pinlist ) @symname"` next to its `format` line. Xschem writes that line itself whenever a symbol is generated from a schematic's pin list (key `a`), and only the Spectre netlister reads it, which is also the one that drives VACASK. The SPICE netlister used for Ngspice ignores it. Do not delete it: without it, instances of that symbol are silently dropped from a Spectre/VACASK netlist and its `subckt` line comes out with an empty port list, with no warning at all.
@@ -1888,7 +1855,7 @@ Now we close the loop and simulate the extracted layout in the same testbenches.
 1. Open a testbench, for example `inverter_tb_ac_ol.sch`.
 2. Select the active instance `x1` (`inverter.sym`) and press `Shift + T` to set its `spice_ignore` flag. It is now excluded from the netlist.
 3. Select the spare instance `x3` (`inverter_pex.sym`), move it with `m` onto the position of `x1`, and press `Shift + T` to activate it. Its pins land on the same wires, so nothing else changes.
-4. The `.include ../../../netlist/pex/inverter_magic_pex_3.spice` line at the top of the control block now supplies the subcircuit definition. If you extracted with a different `EXT_MODE`, adapt the file name.
+4. The `.include ../../../netlist/pex/inverter_magic_pex_3.spice` line at the top of the control block now supplies the subcircuit definition. If you extracted with a different `EXT_MODE` or with KLayout, adapt the file name (for example `inverter_klayout_pex_3.spice`).
 5. Re-run the simulation with `Ctrl` + click on **Simulate**.
 
 The same swap works in `inverter_top_tb_tran.sch` with `inverter_top_pex.sym` and `inverter_top_magic_pex_3.spice`, which is the post-layout view that `make all` refreshes before it simulates (see @sec-full-analog-flow).
@@ -1933,541 +1900,6 @@ make all
 ```
 
 This calls `klayout-script-all`, `klayout-verify-all`, `gdscheck-drc-all`, `magic-verify-all`, `build-top`, `sim-all` (Xschem + CACE + Chipify), `check-via-redundancy`, `current-view` and `check-current-density` in sequence (@sec-top-reliability explains the last three). The layouts come first, so the verification checks what the scripts write (@sec-layout-scripts), and the build follows the verification, because the Verilog stub reads its pins from a PEX netlist. With `LAYOUT_SOURCE=manual` the first step keeps a hand-drawn layout. The simulations run last, so the `inverter_top` testbench includes the PEX netlist produced by this run. Depending on the hardware used, a full pass can take a few minutes, especially the CACE simulation step.
-
-
-# RF Macro Implementation {#sec-rf}
-
-The [`vco`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/vco/) macro is the RF reference macro of the template: a 20 GHz LC voltage-controlled oscillator (VCO) built from CMOS devices only. It is the VCO of the [ihp-sg13g2 template](https://github.com/iic-jku/ihp-sg13g2-ams-chip-template), ported to a process without TopMetal2, Metal5, MIM capacitors and an inductor PCell. It follows the analog flow of @sec-analog (Xschem, DRC, LVS and PEX with KLayout and Magic) and adds the steps an RF block needs on top:
-
-- **Layouts from scripts.** Every layout is written by a KLayout Python script (@sec-rf-layout).
-- **EM simulation of the passives.** The tank coil is simulated with [AWS Palace](https://github.com/awslabs/palace), set up from its layout by [gds2palace](https://github.com/VolkerMuehlhaus/gds2palace_ihp_sg13g2) (@sec-rf-em).
-- **Lumped-element models.** [snp2le](https://github.com/iic-jku/snp2le) turns the S-parameters of the EM simulation into netlists for ngspice and VACASK (@sec-rf-snp2le).
-- **Large-signal RF analyses.** [VACASK](https://codeberg.org/arpadbuermen/VACASK) computes the S-parameters of the coil model (ACSP), the periodic steady state of the oscillator (PSS), its phase noise (PNOISE) and its tuning gain (PAC) (@sec-rf-sim).
-- **Post-layout simulation at 20 GHz.** The extracted netlist of the macro is simulated with the EM model of the coil in place: the start-up over corners (@sec-rf-corners), the power-up and the enable (@sec-rf-powerup), and the phase noise from transient noise (@sec-rf-trannoise).
-
-The VCO is a simple design to learn the RF flow on, not an optimized one. It goes through each step once, and the [vco README](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/README.md) lists where it falls short and what a better design would change.
-
-::: {.callout-note}
-The VCO is not part of the chip top-level yet. Its integration needs a quiet analog pad of its own for the macro's `VDD` (@sec-top-split), RF pads or a divider for the 20 GHz output, and a gap in the chip power grid, since the coil occupies TopMetal1, the top layer of the power grid. The open steps are listed under [Open Points](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/README.md#open-points) in the README.
-:::
-
-## Circuit {#sec-rf-circuit}
-
-The core follows a published design, the 27 GHz cross-coupled VCO of Jung and Park ([Electronics Letters, 2008](https://doi.org/10.1049/el:20080527)), scaled to 20 GHz and to the devices of this PDK. @fig-vco-top-schematic shows the macro and @tbl-vco-cells its cells. It needs four pins besides its outputs: the supply `VDD`, `VSS`, the enable `di_en` and the tuning voltage `vtune`.
-
-| Cell | Function |
-| :--- | :--- |
-| `vco_top` | the macro: bias, tap feed, core, coil and buffer, and the pins |
-| `vco_core` | negative resistance and tank capacitance: the cross-coupled NMOS pair, the varactor array, and the decoupling capacitors of the coil's center tap `vdd_core` |
-| `vco_ind` | the center-tapped tank coil: the inductor that the LVS deck extracts (`vco_ind_lvs.sym`) for LVS, the lumped-element model `vco_ind_le` for simulation |
-| `vco_var` | the varactor array: three `sg13_hv_svaricap`, gates on the tank, wells on `vtune` |
-| `vco_buf` | AC-coupled differential output buffer with 50 $\Omega$ back-termination |
-| `vco_feed` | the feed of the center tap from `VDD`: the switch `MPs` and the resistor `Rct` |
-| `vco_bias` | the 100 $\mu$A reference from `VDD`, the enable logic, the two bias voltages of the buffer, each behind an RC low-pass filter, and the RF decoupling of `vbg_buf` |
-
-: Cells of the `vco` macro. {#tbl-vco-cells tbl-colwidths="[15,85]"}
-
-![Schematic of `vco_top`: bias (top), tap feed, coil, LC core and output buffer.](fig/vco_top/vco_top_schematic.svg){#fig-vco-top-schematic}
-
-The core in @fig-vco-core-schematic has no current source. The center tap of the coil hangs on a resistor from `VDD` (@fig-vco-feed-schematic), so it finds its own voltage, 0.76 V post-layout, which sets the common mode of the tank and the gate-source voltage of the pair at once, and with it the current and the amplitude. A slow corner draws less current, so the tap rises and gives the pair more gate voltage, a fast corner the other way round. The varactors sit with their gates on the tank and their wells on `vtune`, so a tuning voltage from 0 V to `VDD` = 1.5 V sweeps them across their capacitance transition around 0 V gate-to-well voltage. A differential pair buffers the tank into two outputs with 50 $\Omega$ back-termination. `di_en` low opens the switch of the tap and of the reference, so the core, the buffer and the bias stop. The [Circuit](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/README.md#circuit) section of the README explains the sizing and why the design ended up this way.
-
-![Schematic of `vco_core`: the varactor array `vco_var`, the cross-coupled pair `M1`/`M2` and the decoupling capacitors `Cct1`/`Cct2` of the center tap, six `cap_cmomf` units. The coil sits beside the core in `vco_top`.](fig/vco_top/vco_core_schematic.svg){#fig-vco-core-schematic}
-
-![Schematic of `vco_feed`: the switch `MPs` (96 $\mu$m / 0.13 $\mu$m) and `Rct` (17.3 $\mu$m by 8.8 $\mu$m of `rppd`) from `VDD` to the center tap.](fig/vco_top/vco_feed_schematic.svg){#fig-vco-feed-schematic width=60%}
-
-::: {.callout-tip}
-## Why a Resistor and Not a Current Source
-A current source on the center tap sets the tank's common mode by the pair's gate-source voltage at a fixed current, so the noise of the bias moves the varactors' operating point, and with it the frequency. A PMOS mirror from `VDD` in place of `Rct` gives -98.3 dBc/Hz at 1 MHz behind a 190 k$\Omega$ and 10 pF filter and -88.8 dBc/Hz without one, against -101.3 dBc/Hz with the resistor, in the ihp-sg13g2 macro. The resistor has its own price: noise on `VDD` reaches the tap and the frequency, so the macro's `VDD` needs a quiet pad of its own.
-:::
-
-| Parameter | Target | Schematic | Post-layout |
-| :--- | :--- | :--- | :--- |
-| Oscillation frequency at `vtune` = 0.75 V | 20 GHz | 22.75 GHz | 20.09 GHz |
-| Tuning range, `vtune` from 0 V to 1.5 V | about 2 GHz | 21.77 GHz to 24.38 GHz | 19.40 GHz to 21.35 GHz |
-| Phase noise at 1 MHz offset | reported | -101.3 dBc/Hz (PNOISE), -100.5 dBc/Hz (transient noise) | -101.6 dBc/Hz (transient noise) |
-| Output power per output into 50 $\Omega$ | -10 dBm or more | -8.3 dBm | -10.2 dBm |
-| Supply current from `VDD` = 1.5 V | | 11.6 mA | 10.8 mA |
-| Disabled | | | 9 nA, no oscillation |
-
-: Results of the `vco` at TT and 27 C. The schematic frequency is from the PSS, the post-layout one and the post-layout output power from the transient of @sec-rf-postlayout, and the schematic output power is the fundamental from the PSS. {#tbl-vco-results}
-
-## Directory Structure {#sec-rf-dirs}
-
-The design files are located in [`macros/vco/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/vco/). The folders of the inverter are all there (@sec-analog), plus the ones for the layout scripts and the EM simulation:
-
-| Folder | Content |
-| :----------------------------- | :--------------------------------------------------------------------- |
-| [`schematic/xschem/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/vco/schematic/xschem/) | Schematics and symbols of the seven cells, the generated PEX symbols, `vco_ind_lvs.sym` for the coil's LVS view and `vco_ind_le.sym` for its model. |
-| [`scripts/layout/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/vco/scripts/layout/) | One KLayout Python script per cell and the shared helpers `vco_layout.py`. |
-| [`layout/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/vco/layout/) | The GDS of every cell, written by its script. |
-| [`scripts/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/vco/scripts/) | The checks of the inverter, the layout checks `check_mom.py` and `check_coil_tap.py`, the post-layout extraction helpers `drop_subcells.py`, `pex_caps.py`, `momf_lpe.py` and `spice2spectre.py`, and the scripted runs `sim_corners.py`, `sim_powerup.py` and `sim_trannoise.py`. |
-| [`verification/em/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/vco/verification/em/) | `scripts/palace_vco_ind.py` (the EM setup of the coil), `scripts/palace_momf.py` and `scripts/momf_parasitics.py` (the MoM caps), `layout/` (the EM layout with its ports), `palace_model/` (the Palace configuration and results) and `s-parameter/` (the Touchstone file the model is fitted to). |
-| [`netlist/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/vco/netlist/) | `schematic/`, `layout/` and `pex/` as in the inverter, plus the coil model for ngspice (`spice/vco_ind_le.spice`) and for VACASK (`spectre/vco_ind_le.inc`), and the post-layout netlist for VACASK (`spectre/vco_top_leads.inc`). |
-| [`testbenches/xschem/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/vco/testbenches/xschem/) | The ngspice and VACASK testbenches, the post-layout wrapper `vco_top_lpe.sch`, a patched model file in `models/`, and the plot scripts in `plot_simulations/`. |
-| [`verification/drc/`, `verification/lvs/`, `final/`, `render/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/vco/) | Reports, deliverables and renders, as in the inverter. |
-
-The [Makefile](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/Makefile) has every target of the inverter and adds the RF steps. @tbl-rf-flow lists the flow in the order of its steps.
-
-| Step | Tools | Make target | Output |
-| :--- | :--- | :--- | :--- |
-| Layout generation | KLayout Python | `klayout-script`, `klayout-script-all` | `layout/` |
-| DRC | KLayout, gdscheck, Magic | `klayout-drc`, `klayout-drc-regular`, `gdscheck-drc`, `magic-drc` | `verification/drc/` |
-| LVS | Xschem, KLayout, Magic, Netgen | `klayout-lvs`, `magic-lvs` | `verification/lvs/`, `netlist/schematic/`, `netlist/layout/` |
-| Layout checks | Python | `check-mom`, `check-coil-tap` | the log |
-| PEX | KPEX, Magic | `klayout-pex-leads`, `klayout-pex`, `magic-pex` | `netlist/pex/`, `netlist/spectre/` |
-| EM simulation | gds2palace, AWS Palace | `sim-em`, `sim-em-momf` | `verification/em/layout/`, `verification/em/palace_model/` |
-| S-parameters | | `copy-sparam`, `view-em-sim` | `verification/em/s-parameter/` |
-| Lumped-element model | snp2le | `snp2le`, `em-model` | `netlist/spice/`, `netlist/spectre/` |
-| Circuit simulation | Xschem, ngspice, VACASK | `sim-xschem`, `sim-all`, `sim-corners` | `testbenches/xschem/plot_simulations/` |
-| Post-layout tuning curve | ngspice | `sim-tune-lpe` | `testbenches/xschem/plot_simulations/figures/` |
-| Power-up and enable | ngspice | `sim-powerup` | `testbenches/xschem/plot_simulations/` |
-| Transient noise | VACASK | `sim-trannoise`, `sim-trannoise-lpe` | `testbenches/xschem/plot_simulations/data/` |
-| Plots | Python | `sim-view-xschem` | `testbenches/xschem/plot_simulations/figures/` |
-| Deliverables | Magic, `sak-render.py` | `build-top` | `final/`, `render/img/` |
-| Everything but EM and the long runs | all of the above | `all` | |
-
-: Flow steps of the `vco` and their Makefile targets. {#tbl-rf-flow tbl-colwidths="[16,16,22,46]"}
-
-`make all` runs `klayout-script-all`, `klayout-verify-all`, `gdscheck-drc-all`, `magic-verify-all`, `build-top` and `sim-all`, in about 27 minutes on a compute host, and then `check-via-redundancy`, `current-view` and `check-current-density`. It leaves out the EM simulations of the coil and the MoM caps, which take hours, the corners, and the two long runs: the power-up transient and the transient noise take hours each. Their results are committed, so `make all` simulates with the coil model of the last EM run.
-
-## Layout Generation {#sec-rf-layout}
-
-A layout can be drawn by hand, generated by a parametric library, or written as a script. This template and its RF sibling [SPARX](https://github.com/iic-jku/SG13CMOS_SPARX) have an example of each:
-
-| Method | Example | Strong at | Weak at |
-| :--- | :--- | :--- | :--- |
-| Hand drawing in KLayout | the `inverter` (@sec-draw-layout) | full control, learning the rules, small cells | every change is manual, and a GDS diff shows nothing a reviewer can read |
-| GDSFactory generator | the SPARX receiver | parametric passives, a whole chip from a few design inputs | a structure needs a generator before it can be drawn |
-| KLayout Python scripts written by an AI coding agent | the `vco` | a design in review: every change is a script diff, and every layout is rebuilt in seconds | the agent sees the layout through DRC, LVS and PEX only, so the designer reviews it in KLayout |
-
-: Three ways to a layout. {#tbl-layout-methods tbl-colwidths="[24,20,28,28]"}
-
-The inverter shows two of them on one cell: it is drawn by hand, and the KLayout scripts in its `scripts/layout/` draw the same layout again (@sec-layout-scripts).
-
-### Drawing by Hand
-
-Hand drawing works for RF cells as it does for the inverter in @sec-draw-layout. This PDK has no inductor PCell, so a coil is drawn from polygons, with an `IND` box around it from which the LVS deck extracts it, and exported with `File > Export Layout For Tapeout`. Three rules matter more at RF than in an analog cell:
-
-- **Keep the coil's keep-out free.** The `IND` box is the coil's keep-out. Draw the no-fill markers (`NoMetFiller`, `Activ.nofill`, `GatPoly.nofill`) on it as well, since a fill tile in the coil's field is a shorted turn, and keep the other circuits out of it.
-- **Close no loop around the coil.** A closed ring of metal around a coil, a guard ring or a supply ring, carries the induced eddy current and lowers its inductance and its Q.
-- **Short and wide leads.** At 20 GHz, the lead from the coil to the transistors is part of the tank, see @sec-rf-postlayout.
-
-### Programmatic Layout with GDSFactory
-
-[GDSFactory](https://github.com/gdsfactory/gdsfactory) is a Python library for parametric layouts. The [IHP-GDSFactory-Addon](https://github.com/iic-jku/IHP-GDSFactory-Addon) wraps the PCells and the layer stack of the IHP Open-PDK for it, and adds a library of RF structures: transmission lines and corners, the branch-line coupler, the Wilkinson power divider, coupled-line and hairpin bandpass filters, a directional coupler and a quarter-wave transformer.
-
-SPARX, a 160 GHz six-port receiver, is built that way. Its generator takes the design frequency as the only design input, computes every line width and length from closed-form models, and writes the complete chip with fill, pads and seal ring, together with the EM sub-structures and their port markers. The EM simulation therefore always solves the structures that are in the chip.
-
-```sh
-make build-layout            # the 160 GHz chip
-make build-layout FREQ=77    # the same receiver for 77 GHz
-```
-
-The [Programmatic Layout Generation](https://iic-jku.github.io/SG13CMOS_SPARX/#sec-layout) chapter of the SPARX documentation explains the generator, and its [Design Flow](https://iic-jku.github.io/SG13CMOS_SPARX/#sec-flow) chapter the Makefile targets around it.
-
-### KLayout Python Scripts Written by an AI Coding Agent
-
-Every layout of the `vco` is a KLayout Python script in [`scripts/layout/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/vco/scripts/layout/), run in batch mode, which writes `layout/<CELL>.gds`. Nothing is drawn by hand: to change a layout, change its script, rerun it, and rerun DRC and LVS.
-
-```sh
-make klayout-script CELL=vco_ind   # klayout -b -r scripts/layout/vco_ind.py
-make klayout-script-all            # every cell, subcells before the cells that place them
-```
-
-The scripts use the Python API of KLayout (`pya`) and the PCells of the PDK. The coil, for example, is drawn from two octagonal rings, shortened from [`vco_ind.py`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/scripts/layout/vco_ind.py):
-
-```python
-def octagon(a):
-    # Axis sides at distance a, diagonal sides on x + y = b with b on the grid, so every vertex lies on the grid
-    b = snap(a * 2**0.5)
-    pts = [(a, -(b - a)), (a, b - a), (b - a, a), (-(b - a), a), (-a, b - a), (-a, -(b - a)), (-(b - a), -a), (b - a, -a)]
-    return pya.Region(pya.DPolygon([pya.DPoint(x, y + YC) for x, y in pts]).to_itype(0.001))
-
-def ring(a):
-    return octagon(a + W / 2) - octagon(a - W / 2)
-
-# Turns, cut at the top for the crossing and the outer turn at the bottom for the feeds
-tm1 = (ring(A_IN) + ring(A_OUT)) - gap_top - gap_bottom
-tm1 += crossing(+1, 0)        # outer left to inner right in TopMetal1
-under = crossing(-1, LAND)    # inner left to outer right in Metal4 and Metal3
-```
-
-The scripts of the larger cells place transistors, resistors and MoM capacitors from the PDK's `SG13_dev` library and route them with the helpers of [`vco_layout.py`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/scripts/layout/vco_layout.py), which build a transistor with its wiring, snap every coordinate to the 5 nm grid, merge each metal into one polygon per connected piece, and check every DC path against the current limits of the process (@sec-rf-current-density).
-
-These scripts were written by an AI coding agent that ran the flow in the IIC-OSIC-TOOLS container. It worked from the schematic, a floorplan and the rules of the template: it wrote a script, ran it, ran DRC and LVS, read the reports, and changed the script until both were clean. The designer reviewed the layout in KLayout and the script as a diff. The loop works because every step is a Make target that writes a text report. What it does not replace is the review: a layout that passes DRC and LVS can still be a poor RF layout. In the first layout of this macro, the path from the pair's sources to the `VSS` pin ran on Metal4 alone, and only the post-layout netlist showed its 16 $\Omega$ in series with the core current (@sec-rf-postlayout).
-
-::: {.callout-tip}
-## What the Scripts Had to Learn
-Some of the traps the agent ran into are worth knowing for any KLayout script:
-
-- A KLayout batch script that ends in `SystemExit` exits with code 0 and prints nothing, so a failed check leaves the old GDS in place. Raise `RuntimeError` instead, which KLayout reports and `make` stops on.
-- PDK PCells write their terminal names as texts (`SVaricap` its `G1`, `G2` and `W`). KLayout LVS names a net after each text, and a net with a second name fails the strict port check. Drop the texts once the cell is flat.
-- The resistor PCells compute a dimension from R by default. Pass `Calculate="R"` to keep the drawn width and length.
-- A wide feed merged onto the comb of a `cap_cmomf` turns the 0.21 $\mu$m gaps of the PCell into a wide-metal spacing violation, so the scripts feed each plate through bridges 0.35 $\mu$m wide.
-- KLayout LVS does not combine parallel devices (`m`) with a multi-finger device, so a transistor drawn as one device with 30 fingers is `ng=30` in the schematic.
-- A metal line that touches the first source stripe of a transistor can short a net that DRC cannot see. In the ihp-sg13g2 macro the enable line of the tap's switch did, and only LVS found it.
-:::
-
-@fig-vco-top-layout shows the result. The coil and its keep-out take 35 % of the 143 $\mu$m by 176.9 $\mu$m macro, and the core's tank lines run straight down from the coil's feeds to the pair and the varactors below. The bias sits on the left, the decoupling capacitors of the center tap on the right, the buffer under the core and the tap feed in the bottom right corner, next to the supply straps along the bottom edge. The [Generate the Layouts](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/README.md#generate-the-layouts-with-klayout-python-scripts) section of the README describes the floorplan of every cell.
-
-![Layout of `vco_top`, written by the KLayout Python scripts, annotated: the coil at the top, below it the core's column with the pair and the varactor array, the buffer at the bottom, the bias on the left, the decoupling capacitors on the right and the tap feed in the bottom right corner. The render ends at the coil's top turn.](fig/vco_top/vco_top_annotated.png){#fig-vco-top-layout}
-
-## DRC, LVS and PEX {#sec-rf-verify}
-
-The verification targets are those of the inverter, see @sec-analog: `klayout-drc`, `gdscheck-drc`, `magic-drc`, `klayout-lvs`, `magic-lvs`, `klayout-pex`, `magic-pex` and the `*-verify` targets, all with `CELL=<cellname>`. What differs is which check can run on which cell:
-
-| Cell | KLayout | gdscheck | Magic |
-| :--- | :--- | :--- | :--- |
-| `vco_bias`, `vco_buf` | DRC, LVS, `check-mom` | DRC | LVS without the `cap_cmomf`, PEX |
-| `vco_feed` | DRC, LVS | DRC | LVS, PEX |
-| `vco_var` | DRC, LVS | DRC | |
-| `vco_ind` | DRC, LVS, `check-coil-tap` | DRC | |
-| `vco_core` | DRC, LVS, `check-mom` | DRC | |
-| `vco_top` | DRC, regular DRC, LVS, `check-coil-tap` of the `vdd_core` feed, PEX without the coil and the varactor array (`klayout-pex-leads`) | DRC | PEX for the pin list of the Verilog stub |
-
-: Checks per cell, as `klayout-verify-all`, `gdscheck-drc-all` and `magic-verify-all` run them. {#tbl-vco-checks tbl-colwidths="[24,36,14,26]"}
-
-The gaps have three reasons:
-
-- **Magic extracts the varactor as two two-terminal halves** and extracts no device for the coil or for `cap_cmomf`, so Netgen cannot compare a cell that holds the varactor or the coil, and compares the buffer without its coupling caps.
-- **`klayout-verify` leaves `klayout-pex` out.** The 2.5D engine of KPEX extracts every cell, but the pin reorder fails on `vco_ind`, whose layout labels `LA`, `LB` and `LC` are uppercase and whose symbol pins are lowercase. No testbench reads these cell netlists: the post-layout netlist comes from `klayout-pex-leads`, whose Magic engine could not keep the varactor array anyway, as Magic writes the varactor as a Verilog-A device.
-- **An RC extraction of a coil is not its RF model.** It misses the inductance and the coupling, and Magic's view of the coil's metal shorts `rf_p`, `rf_n` and `vdd_core`. The model of the coil is its EM simulation, see @sec-rf-em.
-
-The KLayout `macro` level of `klayout-drc` leaves out the density rules, and with them rules a macro has to meet on its own, such as the minimum metal areas `Mn.d` and `pSD.b`. So `klayout-verify-all` also runs `klayout-drc-regular` on `vco_top`, which fails on any rule but the global densities that only the chip's fill can meet.
-
-gdscheck 0.2.0 does not pass `vco_var`, `vco_core` and `vco_top`: 804 items on `sg13_hv_svaricap`, which a bare PCell reports as well while KLayout passes it ([gdscheck#55](https://github.com/aesc-silicon/gdscheck/issues/55)). Until a fix is in the image, `gdscheck-drc-all` and `make all` stop there, so run the targets after it by hand. The Magic DRC stays out of the flows, as in the inverter: `magic-drc` reports `LU.d` on `sg13_hv_svaricap`, which a bare PCell reports as well, so it belongs to the PDK's cell or Magic's rule deck and gets fixed upstream.
-
-Two checks close gaps of the LVS deck. `check-mom` compares the size and the metal stack of every `cap_cmomf` with its schematic, since the deck compares neither. `check-coil-tap` proves on the GDS that the coil's center tap lands on its electrical center and that `vdd_core` reaches the coil through it, since no LVS sees the tap: inside the `IND` box the deck treats the metal as the device.
-
-### Current Density {#sec-rf-current-density}
-
-No DRC deck checks electromigration, so the layout scripts do. Every DC path of the macro, each wire and each via array, is held against the limits of the process for 11 years at 105 C, for example 2 mA per $\mu$m of width on Metal2 to Metal4 and 0.4 mA per cut of Via1 to Via3:
-
-```python
-check_wire("drain plate of MPs", "Metal3", width, I_CORE)
-check_cuts("tap's stack, top", "TopVia1", n_cuts, I_CORE)
-```
-
-The currents are the highest of the post-layout corners at that temperature, FF with the strong resistor corner and `VDD` at 1.65 V: 5.9 mA in the core and 7.5 mA in the buffer's tail. A script prints the ratio of each path and stops above 1, so a layout that would wear out does not get written. The highest ratio is 0.76, on the drain plate of the tap's switch. Two things came out of it: a source stripe at the finger pitch of a short transistor cannot be wider than 0.16 $\mu$m on Metal1, so those transistors carry a Metal2 strip over every source stripe, and the macro's `VDD` strap moved from 2 $\mu$m of Metal4, rated for 4 mA, to TopMetal1.
-
-The flow targets of @sec-top-reliability run on the VCO too. `make current-view` writes the view of its pins from the start-up transient at `mos_ff`, `res_bcs`, 105 C and 1.65 V, the chip's budget reads it once the chip builds the VCO, and `make check-current-density` runs the floor and the screen on the macro. The flow check knows only where the current enters at the pins, not where it leaves at the transistors, so the nets of the core and the tail stay unresolved there, and the checks in the layout scripts remain the check of the macro's inside.
-
-### Parasitic Extraction at 20 GHz
-
-The post-layout netlist of the macro comes from `klayout-pex-leads`: one extraction of `vco_top` without the coil and the varactor array, which have models of their own.
-
-```sh
-make klayout-pex-leads   # netlist/pex/vco_top_leads_klayout_pex_3.spice and netlist/spectre/vco_top_leads.inc
-```
-
-- [`drop_subcells.py`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/scripts/drop_subcells.py) writes `vco_top` without the two subcells and puts a port where each of their pins lands on the remaining metal. The coil model and the varactor array then attach where they really connect, and the extraction keeps all the wiring between them and the pins of the macro.
-- **The full-RC thresholds are ten times finer than in the inverter**: `THRESHOLD=1000` (1 $\Omega$), `MINRES=100` (0.1 $\Omega$) and `MINDELAY=0`. At the defaults, every net except `VSS` came out without resistance, the tank leads included. With the coil's own 2.05 $\Omega$ per side, a lead of 1 $\Omega$ is part of the tank.
-- **The capacitances come from a C-coupled run of the same layout.** Magic's resistance extraction counts the coupling capacitance of a net with a resistor network a second time ([magic#557](https://github.com/RTimothyEdwards/magic/issues/557)), so [`pex_caps.py`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/scripts/pex_caps.py) keeps the resistors and devices of the full-RC run and scales its capacitors to the totals of the C-coupled run.
-- **The buffer's coupling caps go back in as PDK devices.** Magic extracts no `cap_cmomf` device and reads its comb as plain metal ([magic#552](https://github.com/RTimothyEdwards/magic/issues/552)), so the capacitance of a comb in the netlist is Magic's estimate of the metal: 152.6 fF for each coupling cap of the buffer against 170.2 fF by the model and 156.8 fF by EM. The tank sees these caps, so `LEADS_CUT` makes `drop_subcells.py` cut their combs out of the markers and leave a port on each feed, and [`momf_lpe.py`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/scripts/momf_lpe.py) puts the PDK `cap_cmomf` back between them, with the series resistance and inductance of the comb and the substrate capacitance of its plates from @sec-rf-em-momf. The combs of the decoupling caps `Cct1` and `Cct2` stay metal: nothing depends on their parasitics, and Magic's 3.69 pF against 3.79 pF by the model is close enough.
-- [`spice2spectre.py`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/scripts/spice2spectre.py) translates the netlist for VACASK, for the post-layout transient noise (@sec-rf-trannoise).
-
-The [Parasitic Extraction (PEX)](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/README.md#parasitic-extraction-pex) section of the README covers the details, among them a net without a resistor network and why the extraction runs in the Magic engine of KPEX and not in `magic-pex`.
-
-## EM Simulation of RF Passives {#sec-rf-em}
-
-At 20 GHz, the coil is the tank. Its inductance sets the frequency, and its loss sets the swing and the phase noise. Both depend on how the current flows in the windings (skin and proximity effect), on the eddy currents in the substrate, and on the capacitance between the turns and to the substrate. An RC extraction sees none of this, and the PDK has no SPICE model of its `inductor3`. A 3D field solver does: it solves Maxwell's equations on a mesh of the layout and returns the S-parameters of the structure at its ports.
-
-The open-source flow for the IHP Open-PDK uses two tools:
-
-- [**gds2palace**](https://github.com/VolkerMuehlhaus/gds2palace_ihp_sg13g2) by Volker Mühlhaus reads the GDS, the process stackup of the PDK (an XML file in `libs.tech/palace/`) and the port markers, and writes the mesh and the solver configuration.
-- [**AWS Palace**](https://github.com/awslabs/palace) solves it with the finite element method in the frequency domain, in parallel with MPI. An adaptive frequency sweep solves the full model at a few frequencies only and fills in the rest from a reduced-order model.
-
-The same flow simulates any planar passive: inductors and transformers, MIM and MoM capacitors, microstrip lines, filters, branch-line couplers and power dividers. SPARX simulates its couplers, its divider, its filter and its complete seven-port core at 160 GHz, see the [EM Simulation](https://iic-jku.github.io/SG13CMOS_SPARX/#sec-em) chapter of its documentation for the settings, the metal models and the cost.
-
-### The EM Simulation of the Coil
-
-```sh
-make sim-em        # EM layout, Palace model, solve, Touchstone files
-make copy-sparam   # copy the result to verification/em/s-parameter/vco_ind.s3p
-make view-em-sim   # plot L, Q and the S-parameters
-make em-model      # sim-em, copy-sparam, snp2le and the ACSP testbench in one go
-make sim-em NP=8   # more MPI processes
-```
-
-`sim-em` runs [`palace_vco_ind.py`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/verification/em/scripts/palace_vco_ind.py), which reads `layout/vco_ind.gds` and builds the EM layout of @fig-vco-ind-em-layout: the coil metals, a Metal1 ground frame half a coil diameter away from the windings, a ground tongue under the feeds, and three 50 $\Omega$ lumped ports as vertical sheets from the tongue up to the pins. The script reads the diameter and the pins from the layout, so it follows a change of the coil. From that layout and the settings of @tbl-vco-em-settings, gds2palace writes the Palace model, Palace solves it, and the PDK's `combine_extend_snp.py` writes the Touchstone file `vco_ind.s3p`. This PDK has no Palace flow of its own: the stackup and the scripts come from `libs.tech/palace` of ihp-sg13g2, which carries the SG13CMOS5L stackup, so the `Makefile` reads them from `$PDK_ROOT/ihp-sg13g2`.
-
-![EM layout of the coil: TopMetal1 windings and feeds, the crossing on Metal4 and Metal3, the Metal1 ground frame and the three lumped ports in the order of snp2le's center-tapped coil model.](fig/vco_top/vco_ind_em_layout.svg){#fig-vco-ind-em-layout width=70%}
-
-| Setting | Value |
-| :--- | :--- |
-| Process stackup | `SG13CMOS5L_200um.xml` from the ihp-sg13g2 tree, with its 200 $\mu$m lossy substrate |
-| Ports | three 50 $\Omega$ lumped ports at `LA`, `LB` and the center tap `LC` |
-| Metal model | volume: the current is solved inside the metal, via arrays merged into blocks with their resistance corrected (`fill_factor_correction`) |
-| Mesh | 2 $\mu$m cells in Metal3, Metal4 and TopMetal1 |
-| Element order | 3 |
-| Frequency sweep | 0 Hz to 60 GHz in 0.75 GHz steps (gds2palace replaces 0 Hz by 10 MHz and 20 MHz), adaptive, to cover the third harmonic |
-| Cost | 2.9 hours and 7.2 GB with `NP=6` |
-
-: Palace settings of the coil. {#tbl-vco-em-settings tbl-colwidths="[25,75]"}
-
-::: {.callout-important}
-## Check the EM Result Against Something You Can Calculate
-gds2palace models a metal either as a hollow shell with a surface impedance on every face (its default) or as a solid volume. The coil's traces are 4 $\mu$m wide and 2 $\mu$m thick, where the surface model is least accurate. The DC resistance shows which model is right, because it follows from the drawn lengths and the sheet resistances of the stackup by hand. For the first coil of the ihp-sg13g2 macro, the traces and the via fields add up to 2.8 $\Omega$. The volume model gave 2.93 $\Omega$ at 10 MHz, the surface model 1.65 $\Omega$, less than the traces alone, and a Q 46 % too high at 20 GHz. Check the mesh the same way: a finer mesh or a higher element order has to leave the result unchanged. Going from second to third order changed the Q of this coil by 2.0 % at 20 GHz.
-:::
-
-### The EM Simulation of the MoM Caps {#sec-rf-em-momf}
-
-```sh
-make sim-em-momf NP=32   # EM fixtures, Palace models and solves of the coupling caps, then the parasitics table
-```
-
-The PDK model of `cap_cmomf` is a capacitance only. EM effort belongs where a spec depends on it, so this runs on the coupling caps of the buffer, which the tank sees, and not on the decoupling caps. [`palace_momf.py`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/verification/em/scripts/palace_momf.py) cuts the cap out of `layout/vco_top.gds` with the two feeds that drive its plates, and simulates three fixtures for an open-short de-embedding: the cap as drawn, the feeds alone, and the comb replaced by solid metal. [`momf_parasitics.py`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/verification/em/scripts/momf_parasitics.py) takes the series resistance and inductance from the de-embedded impedance, and the capacitance of each plate to the substrate from C-coupled extractions of the cap with its feeds and of the feeds alone, and writes the table `verification/em/cap_cmomf_parasitics.json` that the post-layout extraction reads. The result is 0.90 $\Omega$ and 4.9 pH in series and 4.9 fF from each plate to the substrate, with 156.8 fF by EM against 170.2 fF by the model. The fingers make the meshes large, 288 thousand tetrahedra and 53 GB of memory at third order, so the target runs on a compute host.
-
-## Lumped-Element Models with snp2le {#sec-rf-snp2le}
-
-A circuit simulator does not read S-parameters in a transient or a PSS. [snp2le](https://github.com/iic-jku/snp2le) turns a Touchstone file into a lumped-element netlist for both simulators of the flow, `netlist/spice/<name>.spice` for ngspice and `netlist/spectre/<name>.inc` for VACASK. It has two modes:
-
-- **Universal.** A vector fit of the S-parameters with [scikit-rf](https://scikit-rf.org), synthesized into resistors, capacitors and controlled sources, with passivity enforced. It works for any structure and any number of ports, but its elements have no physical meaning. Its resistors are therefore noiseless, and `--thermal-noise` adds the thermal noise the passive really has.
-- **Structure-specific.** A physical topology fitted to the data, so every element maps to the structure: `inductor-pi`, `inductor-wideband` and `inductor-ct` for coils, `mim-cap` for MIM and MoM capacitors, `tline-rlgc` for transmission lines, and models of the Wilkinson divider, the branch-line coupler and the balun. Its resistors are the loss of the structure and carry their thermal noise.
-
-```sh
-make snp2le                                                         # inductor-ct fit of verification/em/s-parameter/vco_ind.s3p
-make snp2le EM=<structure> SNP=<file.sNp> LE_MODEL=universal ORDER=8
-```
-
-The coil uses `inductor-ct`, the wideband model of a center-tapped coil: two coupled half coils with their skin effect and substrate network, fitted over the whole band of the EM data. The file stem, the `.SUBCKT` name and the name of the symbol are the same (`vco_ind_le`), so a new fit drops into the schematic without an edit. The SPARX documentation explains both modes, the passivity enforcement and the noise in its [snp2le](https://iic-jku.github.io/SG13CMOS_SPARX/#sec-snp2le) chapter.
-
-`vco_ind.sch` holds two views of the coil. The LVS view `vco_ind_lvs.sym`, the inductor the deck extracts from the `IND` box, is what KLayout LVS compares with the layout, and every simulation netlist skips it. The model `vco_ind_le` is what the simulations use, and the LVS netlist skips it. The testbench `vco_ind_tb_acsp_vacask` checks the model against the EM data with VACASK's S-parameter analysis (ACSP), @fig-vco-ind-acsp. From 1.5 GHz to 40 GHz the model is within 2.3 % of the EM inductance and within 4.3 % of its Q, and at 20.25 GHz it gives 386.5 pH and a Q of 11.7 against 380.5 pH and 11.8 from EM.
-
-![The tank coil from EM (dots) and from its snp2le model in VACASK's ACSP (lines): differential inductance and Q, reflection and transmission.](fig/vco_top/vco_ind_tb_acsp_vacask.svg){#fig-vco-ind-acsp}
-
-::: {.callout-note}
-The substrate network of the coil model returns to the global ground node `0`, so `VSS` has to be the ground of every testbench that uses it.
-:::
-
-## Circuit Simulation with Xschem and VACASK {#sec-rf-sim}
-
-### Why VACASK
-
-[VACASK](https://codeberg.org/arpadbuermen/VACASK) by Árpád Bűrmen is a circuit simulator with a Spectre-like netlist syntax, whose device models are Verilog-A compiled with OpenVAF. The IIC-OSIC-TOOLS container ships it with the complete set of RF analyses since its `2026.10` release: ACSP, transient noise, HB, HBAC, HBNOISE, PSS, PAC and PNOISE. ngspice, the other simulator of the flow, has an S-parameter analysis and transient noise, but no periodic small-signal or noise analysis in its releases. The `vco` therefore uses both simulators: ngspice for the transients (start-up, corners, power-up, post-layout), VACASK for everything that needs the periodic steady state and for the transient noise. Two simulators that share no solver code also check each other: the tuning transient of VACASK agrees with the transient of ngspice within 0.1 % in frequency.
-
-Xschem netlists a testbench for VACASK in the Spectre format. The Makefile picks the simulator from the name of the testbench:
-
-```sh
-make sim-xschem                              # vco_top_tb_tran, ngspice
-make sim-xschem TB=vco_top_tb_pss_vacask     # oscillator PSS, PNOISE and PAC, VACASK
-make sim-xschem TB=vco_top_tb_tune_vacask    # tuning curve, one transient per tuning voltage, VACASK
-make sim-xschem TB=vco_ind_tb_acsp_vacask    # S-parameters of the coil model, VACASK
-make sim-all                                 # the testbenches of vco_top in sequence
-make sim-view-xschem                         # plot what they wrote
-```
-
-A name with `_vacask` is netlisted with `xschem set netlist_type spectre` and run with VACASK, any other name with `ngspice -b`. Both write their results as text tables to `testbenches/xschem/plot_simulations/data/`: ngspice with `wrdata`, VACASK with a postprocess hook at the end of its control block that converts every rawfile ([`vacask2data.py`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/testbenches/xschem/plot_simulations/vacask2data.py)). The plot scripts read both the same way.
-
-### Large-Signal Analyses
-
-An oscillator has no input, and its DC operating point is the unstable solution it leaves at start-up. Everything that describes it, the frequency, the amplitude, the phase noise and the tuning gain, belongs to its large periodic solution, so an AC or noise analysis at the DC operating point says nothing about it. The RF analyses work in two steps instead:
-
-1. **Large-signal step.** The periodic steady state is computed directly, either in the time domain by shooting (PSS) or in the frequency domain by harmonic balance (HB), without simulating the start-up.
-2. **Small-signal step.** The circuit is linearized around that periodic solution, which gives a linear periodically time-varying system. PAC and HBAC compute its transfer from one sideband to another, PNOISE and HBNOISE its noise with all the noise folded in from the harmonics.
-
-Transient noise is the exception: it injects random noise into an ordinary transient without any linearization, and shares no code with the periodic analyses, which makes it their independent cross-check (@sec-rf-trannoise).
-
-| Analysis | What it computes | In the `vco` |
-| :--- | :--- | :--- |
-| `tran` | transient | start-up (`vco_top_tb_tran`), tuning curve (`vco_top_tb_tune_vacask`), corners, power-up and post-layout |
-| `acsp` | S-parameters from an AC analysis with ports | the coil model against its EM data (`vco_ind_tb_acsp_vacask`) |
-| `pss` | periodic steady state by shooting, for an oscillator with the period as an unknown (`oscillator=1`) | frequency, waveform and output power (`vco_top_tb_pss_vacask`) |
-| `pac` | small-signal transfer around the PSS, sideband to sideband | the tuning gain $K_\mathrm{VCO}$ from a small tone on `vtune` |
-| `pnoise` | noise around the PSS, modulated and folded | the phase noise and its contributions |
-| transient noise | `tran` with random noise sources | the phase noise of the schematic against PNOISE, and of the post-layout netlist (`vco_top_tb_trannoise_vacask`, `vco_top_tb_trannoise_lpe_vacask`) |
-| `hb` | periodic or multi-tone steady state by harmonic balance | not used, it suits driven circuits such as the buffer, mixers and detectors |
-| `hbac`, `hbnoise` | small-signal transfer and noise around the HB solution | not used, the HB counterparts of `pac` and `pnoise` |
-
-: VACASK analyses and where the `vco` uses them. {#tbl-rf-analyses tbl-colwidths="[15,42,43]"}
-
-::: {.callout-tip}
-## RF Circuit Simulation in the RFIC Course
-The appendix [RF Circuit Simulation](https://iic-jku.github.io/radio-frequency-integrated-circuits/rfic.html#sec-simulation) of the JKU course Radio-Frequency Integrated Circuits explains every analysis of @tbl-rf-analyses, from the DC operating point to PNOISE and HBNOISE, shows how to check their results against each other, and recommends analyses for LNAs, mixers, oscillators, switched-capacitor circuits, power detectors and power amplifiers. SPARX uses HB, HBAC, HBNOISE and transient noise on its 160 GHz power detector and checks them against PSS, PAC and PNOISE, see the [Circuit Simulation](https://iic-jku.github.io/SG13CMOS_SPARX/#sec-sim) chapter of its documentation.
-:::
-
-### Anatomy of the PSS Testbench {#sec-rf-tb-pss}
-
-@fig-vco-tb-pss shows `vco_top_tb_pss_vacask`. The macro drives an AC-coupled 50 $\Omega$ load per output, and the sources set the supply, the enable and the tuning voltage. The analyses are in the VACASK control block, here without its comments:
-
-```text
-control
-  abort always
-  var vdd=1.5
-  options strictsave=1 pss_minpts=8000 reltol=3e-5
-  save v(vout_p) v(vout_n) v("x1:rf_p") v("x1:rf_n")
-  save dv(vout_p) dv(vout_n) dv("x1:rf_p") dv("x1:rf_n")
-  analysis pss pss oscillator=1 tper=43.9p tstab=12n stabstep=0.5p maxharm=20 ic={"x1:rf_p", 0.8, "x1:rf_n", 0.7} store="osc"
-  options strictsave=1 pss_minpts=8000 reltol=3e-5 tran_fbr=0.02
-  analysis pnoise pnoise psssolve=0 ic="osc" truncharm=20 in="Vtune" out=["vout_p", "vout_n"] outharm=1 from=10k to=100M mode="dec" points=10
-  analysis pac pac psssolve=0 ic="osc" truncharm=20 outharm=1 from=10k to=100M mode="dec" points=10
-  postprocess(PYTHON, "../plot_simulations/vacask2data.py", "vco_top_tb_pss_vacask")
-endc
-```
-
-![Xschem testbench `vco_top_tb_pss_vacask` with its VACASK control block.](fig/vco_top/vco_top_tb_pss_vacask_schematic.svg){#fig-vco-tb-pss}
-
-- **`abort always`** stops VACASK with a nonzero exit code when an analysis fails. Without it, VACASK exits 0 and the plot scripts read the rawfiles of the previous run.
-- **`pss oscillator=1`** solves for the period as well, with `tper` as the guess. The initial condition `ic` kicks the tank away from its symmetric operating point, and the stabilization transient `tstab` lets the oscillation build up before the shooting Newton starts. `stabstep` limits its first time step. `store="osc"` keeps the solution for the analyses that follow.
-- **`pss_minpts=8000`** gives the shooting at least 8000 time steps per period. At the default 1000 its Newton iteration cycles without converging, and at 4000 it can settle on a period that reads false noise on one buffer device, 4 dB too much at 1 MHz, without an error.
-- **`reltol=3e-5`** is for the bias filters of the buffer. Their time constant is 1 $\mu$s against a 44 ps period, so they barely move over one period, and at the default tolerance the shooting settled them 70 mV away from their DC values without an error.
-- **`pnoise` and `pac`** start from the stored solution (`psssolve=0 ic="osc"`) and observe the first harmonic at the outputs (`outharm=1`). `pac` drives the small-signal tone of the source `Vtune` (`smag=1`, 1 V) and observes the sideband it modulates onto the carrier, from which the plot script computes the tuning gain.
-- **`tran_fbr=0.02`** works around a VACASK bug that is fixed in its sources since commit `7c38094` (November 2026): the period that `pnoise` and `pac` integrate restarts with a backward-Euler step at every sample, which reads the phase noise and the tuning gain low at small offsets, here the phase noise by 2.7 dB at 1 MHz. The option is global, so the second `options` line restates the others.
-
-::: {.callout-warning}
-## PSS Does Not Prove Start-Up
-A PSS finds a periodic solution, but it does not show that the oscillator reaches it after power-up. The start-up is checked with transients, at every corner (@sec-rf-corners) and from the supply ramp (@sec-rf-powerup). And a PSS can settle a slow state wrongly without an error, so [`plot_vco_top.py`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/testbenches/xschem/plot_simulations/plot_vco_top.py) compares its frequency with the tuning transient at the same tuning voltage and warns above 0.3 %.
-:::
-
-### Results
-
-The start-up transient of @fig-vco-tran reaches its full amplitude within a few periods of the kick and oscillates at 22.71 GHz, with the tank nodes swinging from 0.11 V to 1.52 V. The PSS of @fig-vco-pss agrees on the frequency within 0.2 % and gives the output power at the fundamental, -8.3 dBm per output.
-
-![Start-up transient of the schematic (ngspice): the differential tank voltage, and the last 200 ps of the tank nodes and the differential output.](fig/vco_top/vco_top_tb_tran.svg){#fig-vco-tran}
-
-![Oscillator PSS (VACASK): one period of the tank and the outputs, and the spectrum of the output.](fig/vco_top/vco_top_tb_pss_vacask_pss.svg){#fig-vco-pss}
-
-The spectrum in @fig-vco-pss is that of one output. Its harmonics come from the buffer, a differential pair driven by the tank's full swing into resistive loads, and not from the tank. The second harmonic is -9.3 dBc and the third -20.8 dBc here, and -16.8 and -28.1 dBc post-layout. The second is common mode, so it cancels between the two outputs (-50.2 dBc in the schematic).
-
-@fig-vco-pnoise shows the phase noise from PNOISE and the tuning gain from PAC. The phase noise is -101.3 dBc/Hz at 1 MHz offset. Its contributions show where it comes from: 56 % from the core (pair, varactors and coil) and 34 % from the bias of the buffer, whose input capacitance loads the tank and moves the frequency with its bias current. Below 1 MHz that bias takes over: its noise passes the 170 kHz low-pass of the bias filters, so its share grows by 40 dB to 48 dB per decade towards lower offsets, against 20 dB for the core. The tuning gain from PAC, 2.06 GHz/V at 10 MHz, agrees within about 2 % with the slope of the tuning curve of @fig-vco-tune, whose frequencies the plot script takes from the zero crossings of each tuning transient.
-
-![Phase noise from PNOISE and tuning gain $K_\mathrm{VCO}$ from PAC (VACASK), at `vtune` = 0.75 V.](fig/vco_top/vco_top_tb_pss_vacask_pnoise_pac.svg){#fig-vco-pnoise}
-
-![Schematic tuning curve from one transient per tuning voltage (VACASK).](fig/vco_top/vco_top_tb_tune_vacask.svg){#fig-vco-tune}
-
-![Post-layout tuning curve from `make sim-tune-lpe`, one ngspice transient per tuning voltage at TT, 27 C.](fig/vco_top/vco_top_tb_tune_lpe.svg){#fig-vco-tune-lpe}
-
-The schematic has no leads, so @fig-vco-tune runs about 13 % high and never reaches 20 GHz. The macro is centered on @fig-vco-tune-lpe: 20 GHz is at `vtune` = 0.69 V, and it stays inside the tuning range at every corner (@sec-rf-corners).
-
-::: {.callout-note}
-With `oscillator=1`, VACASK's `pnoise` computes the noise as for a driven circuit, so it is the total output noise, phase and amplitude noise together. Close to the carrier that is the phase noise. Below about 100 kHz the result loses accuracy, so read it from there up, and check it against transient noise (@sec-rf-trannoise). The [Limitations](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/README.md#limitations) of the README list what is known.
-:::
-
-Further traps of the testbenches, all documented in the README:
-
-- **Symbols need `spectre_format`.** Without it, an instance drops out of the Spectre netlist without a warning (see @sec-pex).
-- **VACASK is case sensitive** where ngspice is not, so `VSS` and `vss` are two nodes.
-- **The PDK's VACASK model of the HV varactor** keeps an ngspice voltage term that VACASK cannot evaluate. Its coefficients are all 0, so the testbenches read a copy of the corner file from `testbenches/xschem/models/` with the term removed.
-- **The ngspice transient needs `rshunt=1e12`**, because the varactor model has a node without a DC path, and the operating point otherwise takes more than a minute of gmin stepping.
-
-## Corners {#sec-rf-corners}
-
-```sh
-make sim-corners                                    # SS, TT, FF at -40 C, 27 C, 85 C, vtune 0 V and 1.5 V
-make sim-corners TB=vco_top_tb_tran_lpe             # the same with the post-layout netlist
-make sim-corners TB=vco_top_tb_tran_lpe RES_CORNERS="res_typ res_wcs res_bcs" VDDS="1.35 1.5 1.65"
-```
-
-`sim-corners` netlists a transient testbench once and runs [`sim_corners.py`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/scripts/sim_corners.py), which writes one copy of the netlist per MOS corner, resistor corner, temperature, `VDD` and `vtune`, every combination of the lists, runs ngspice on four of them at a time, and writes a CSV table. It fails when a run does not oscillate or when a tank node passes 1.5 V on the post-layout testbench. The resistors count as much as the transistors here: `Rct` feeds the core and `Rb` sets the bias, so the weak end is the high resistor corner `res_wcs` with `VDD` at 1.35 V, and the strong end `res_bcs` with 1.65 V. @tbl-vco-corners shows the three cases from the committed post-layout table, 18 runs each.
-
-| Resistors, `VDD` | Frequency | Center tap | `VDD` current | Highest node | Lowest output |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `res_typ`, 1.5 V | 19.12 GHz to 21.46 GHz | 0.73 V to 0.81 V | 9.6 mA to 11.9 mA | 1.33 V | -12.5 dBm |
-| `res_wcs`, 1.35 V | 19.16 GHz to 21.59 GHz | 0.68 V to 0.78 V | 7.1 mA to 9.1 mA | 1.18 V | -16.0 dBm |
-| `res_bcs`, 1.65 V | 19.07 GHz to 21.31 GHz | 0.79 V to 0.86 V | 12.4 mA to 15.2 mA | 1.49 V | -10.3 dBm |
-
-: Post-layout corners: SS, TT and FF at -40 C, 27 C and 85 C, `vtune` at 0 V and 1.5 V, for each resistor corner and supply. {#tbl-vco-corners}
-
-Every one of the 162 post-layout runs starts, the tuning range covers 20 GHz at every corner (19.07 GHz to 21.59 GHz in all), and the highest tank node reaches 1.495 V. The window is narrow at the strong end, where the highest node comes close to the 1.5 V that the thin-oxide pair may see, see [Corners](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/README.md#corners) in the README.
-
-## Power-Up and Enable {#sec-rf-powerup}
-
-A kick on the tank shows that the oscillator runs, not that it starts from a supply ramp. `vco_top_tb_powerup_lpe` simulates the post-layout macro from zero: `VDD` ramps in 10 ns, `di_en` rises at 100 ns and falls at 8.1 $\mu$s, and the run ends at 10.1 $\mu$s.
-
-```sh
-make sim-powerup                # 44 post-layout transients, hours on a compute host
-make sim-view-xschem            # the plot of the nominal run, with the others
-```
-
-[`sim_powerup.py`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/scripts/sim_powerup.py) runs that sequence and five more: `di_en` low throughout, `di_en` tied to `VDD`, the same with a 1 ns ramp, `di_en` high before `VDD`, and `di_en` 300 ns after it, at the nominal point and at the corners closest to not starting and to the highest tank node. It measures each run period by period and fails when the tank does not start, a node passes 1.5 V, a disabled run oscillates, or the output has not settled.
-
-![Post-layout power-up and enable at TT, 27 C (ngspice): the swing of the tank and of the output, the frequency, the current from `VDD` and the voltage of the center tap, period by period.](fig/vco_top/vco_top_tb_powerup_lpe.svg){#fig-vco-powerup}
-
-| Sequence | Runs | Result | Tank up after | Highest node |
-| :--- | :--- | :--- | :--- | :--- |
-| `VDD` first, `di_en` up at 100 ns and down at 8.1 us | 5 | 5 ok | 7.2 ns at most | 1.334 V |
-| `di_en` low | 19 | 19 without oscillation, tank swing below 1 nV, at most 0.6 uA from `VDD` | | |
-| `di_en` tied to `VDD`, 10 ns ramp | 5 | 5 ok | 4.3 ns at most | 1.321 V |
-| `di_en` tied to `VDD`, 1 ns ramp | 5 | 5 ok | 5.5 ns at most | 1.332 V |
-| `di_en` before `VDD` | 5 | 5 ok | 4.3 ns at most | 1.319 V |
-| `di_en` 300 ns after `VDD` | 5 | 5 ok | 4.1 ns at most | 1.335 V |
-
-: Post-layout power-up and enable, from `vco_top_tb_powerup_lpe_corners.csv`. {#tbl-vco-powerup}
-
-Every run passes. With `di_en` rising at 100 ns, the tank is up after 4.2 ns at TT, 27 C, and after 7.2 ns at the slowest corner. The output takes longer: the bias filters of the buffer (170 kHz) set its current, so the output reaches 99 % of its final swing after 4.8 us at TT and 5.6 us at worst, and the frequency comes within 10 MHz of its final value after 3.6 us. When `di_en` falls, the output drops below 10 % within 3 ns, and the macro draws 9 nA from `VDD` at TT, 27 C with `di_en` low.
-
-## Transient Noise and the Post-Layout Phase Noise {#sec-rf-trannoise}
-
-PNOISE linearizes the circuit around one periodic solution. Transient noise does not: it adds random noise sources to an ordinary transient and reads the phase noise from the zero crossings of the result. It needs no PSS, so it also works on the post-layout netlist, whose PSS the VACASK of this image cannot solve ([VACASK#173](https://codeberg.org/arpadbuermen/VACASK/issues/173), fixed upstream in `f29d2b0`, after this image).
-
-```sh
-make sim-trannoise        # the schematic, 8 seeds, against PNOISE
-make sim-trannoise-lpe    # the post-layout netlist, 8 seeds
-```
-
-The benches settle the oscillation for 6 ns, store the state, and run a noisy transient of 5 $\mu$s (4 $\mu$s post-layout) from it, at a fixed step of 0.25 ps with noise from 100 kHz to 100 GHz, one VACASK process per seed. [`sim_trannoise.py`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/scripts/sim_trannoise.py) takes the zero crossings of the tank's differential voltage, computes the phase from the period-to-period differences, and averages the spectra of the seeds. Since every seed starts from the same state, what they share is a drift and not noise, and the script subtracts it. `make check-trannoise` tests that spectrum code on synthetic jitter with a known spectrum.
-
-![Phase noise from transient noise (VACASK, 8 seeds) against PNOISE: the schematic and the post-layout netlist.](fig/vco_top/vco_top_tb_trannoise_vacask.svg){#fig-vco-trannoise}
-
-| Offset | PNOISE, schematic | Transient noise, schematic | Transient noise, post-layout |
-| :--- | :--- | :--- | :--- |
-| 1 MHz | -101.3 dBc/Hz | -100.5 dBc/Hz | -101.6 dBc/Hz |
-| 3 MHz | -113.5 dBc/Hz | -112.0 dBc/Hz | -113.9 dBc/Hz |
-| 10 MHz | -124.7 dBc/Hz | -124.5 dBc/Hz | -123.8 dBc/Hz |
-| 30 MHz | -134.5 dBc/Hz | -135.2 dBc/Hz | -133.9 dBc/Hz |
-| 100 MHz | -145.1 dBc/Hz | -145.3 dBc/Hz | -144.4 dBc/Hz |
-
-: Phase noise from PNOISE and from transient noise. {#tbl-vco-trannoise}
-
-`make sim-trannoise` checks PNOISE with an analysis that shares no code with it: on the schematic, transient noise over 8 seeds and PNOISE differ by -0.7 dB to +1.5 dB from 1 MHz to 100 MHz, with a scatter of the seeds of about 0.6 dB at 1 MHz. At 1 MHz the post-layout phase noise is 1.1 dB below the schematic's: about 1 dB of that is the lower carrier, and the rest is within the scatter of the seeds.
-
-## Post-Layout Simulation {#sec-rf-postlayout}
-
-The post-layout testbench `vco_top_tb_tran_lpe` is the start-up transient around the wrapper [`vco_top_lpe.sch`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/vco/testbenches/xschem/vco_top_lpe.sch), which puts three models together: the extraction of the macro without the coil and the varactor array (@sec-rf-verify), the EM model of the coil at the coil's feeds, and the schematic of the varactor array at the middle of its buses. The corners, the power-up and the post-layout transient noise place the same wrapper.
-
-```sh
-make klayout-pex-leads
-make sim-xschem TB=vco_top_tb_tran_lpe
-```
-
-| TT, 27 C, `vtune` = 0.75 V | Schematic | Post-layout |
-| :--- | :--- | :--- |
-| Frequency | 22.71 GHz | 20.09 GHz |
-| Tuning range, `vtune` 0 V to 1.5 V | 21.74 GHz to 24.35 GHz | 19.40 GHz to 21.35 GHz |
-| Tank nodes | 0.11 V to 1.52 V | 0.26 V to 1.24 V |
-| Output, from the peak-to-peak swing | -7.3 dBm | -10.2 dBm |
-| Center tap | 0.78 V | 0.76 V |
-| `VDD` current | 11.6 mA | 10.8 mA |
-
-: Schematic against post-layout, both from the ngspice transient. {#tbl-vco-postlayout}
-
-![Start-up transient of the post-layout netlist (ngspice).](fig/vco_top/vco_top_tb_tran_lpe.svg){#fig-vco-tran-lpe}
-
-- **The frequency falls by 12 %**, through the capacitance of the leads and of the buffer's input, which the tank sees through the coupling capacitors.
-- **The swing is smaller**, because the resistance of the leads adds to the coil's own loss: from the coil's feed 1.4 $\Omega$ to the varactors, 1.8 $\Omega$ to the pair's drains and 4.5 $\Omega$ to its gates.
-- **The macro is centered on this simulation.** The coil's diameter and the length of its leads put 20 GHz in the middle of the post-layout tuning range, and `Rct` so that every post-layout corner starts and stays below 1.5 V.
-
-The post-layout simulation changed the layout twice. In the first layout, the path from the pair's sources to the `VSS` pin ran on Metal4 alone, 16 $\Omega$ in series with the core current, and with every resistance extracted the pair's gate lines had 41 $\Omega$ and 23 $\Omega$: that VCO did not start at the slow corner. A TopMetal1 return from the sources, via rows along the gate pads, tank lines doubled on Metal4 and 6 x 6 via stacks at the feeds brought the path to `VSS` to 1.9 $\Omega$ and the gate lines to 4.5 $\Omega$. The coil got 10 $\mu$m of keep-out instead of 30 $\mu$m and shorter leads, which also brought the frequency up to 20 GHz.
-
-## Full RF Macro Flow {#sec-full-rf-flow}
-
-```sh
-make all                  # layouts, verification, deliverables and simulations, about 27 minutes
-make em-model             # EM simulation of the coil, its model and the ACSP check, about three hours
-make sim-em-momf          # EM simulation of the buffer's coupling caps, on a compute host
-make sim-corners TB=vco_top_tb_tran_lpe RES_CORNERS="res_typ res_wcs res_bcs" VDDS="1.35 1.5 1.65"
-make sim-tune-lpe         # post-layout tuning curve, about a minute
-make sim-powerup          # power-up and enable, hours on a compute host
-make sim-trannoise        # transient noise of the schematic against PNOISE, hours
-make sim-trannoise-lpe    # post-layout phase noise, hours
-```
-
-A new RF macro starts as a renamed copy of this one: `make macro FROM=vco NAME=<name>` in [`macros/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/macros/), as for the digital and the analog macro.
-
-::: {.callout-tip}
-## More Open-Source RF Designs
-[SPARX](https://github.com/iic-jku/SG13CMOS_SPARX) goes further on every step of this chapter: a 160 GHz six-port receiver generated with GDSFactory, the EM simulation of multi-port passives, vector-fit models of its seven-port core, and HB, HBAC, HBNOISE and transient noise on a power detector. Its [documentation](https://iic-jku.github.io/SG13CMOS_SPARX/) walks through the flow.
-:::
 
 
 # Bondpad, RF Pad and Logo Implementation {#sec-ip}
@@ -2998,7 +2430,7 @@ MACROS:
 
 : The keys of a `MACROS` entry that this chip uses. {#tbl-top-macro-keys}
 
-Synthesis needs only the ports of a macro and reads it as a black box from the first view it finds among `vh`, the two netlists and `lib`. Placement, clock tree synthesis and timing repair time a macro through its `lib` only. The STA steps read `nl` with `spef` where a macro has both and `STA_MACRO_PRIORITIZE_NL` is on, the LibreLane default, otherwise `lib`, and a macro with neither is a black box through which no path is timed. This chip sets `STA_MACRO_PRIORITIZE_NL: false`, so the sign-off times the counters through their `lib` as the repair steps do, and their own sign-off covers their inside. With `nl` and `spef`, LibreLane 3.1.0.dev6 reads the chip SPEF and then the two counter SPEFs, and each read drops the parasitics of the reads before it: only `counter2` keeps its parasitics, `checks.rpt` counts 371 unannotated drivers on this chip instead of 58, and the reported slacks hold for ideal chip wires. The keys under `spef` and `lib` are wildcards over the corner names: `nom_*` gives the one SPEF of the counter to all six corners, and each `lib` key names one corner. The macros of this chip carry three sets of views:
+Synthesis needs only the ports of a macro and reads it as a black box from the first view it finds among `vh`, the two netlists and `lib`. Placement, clock tree synthesis and timing repair time a macro through its `lib` only. The STA steps read `nl` with `spef` where a macro has both and `STA_MACRO_PRIORITIZE_NL` is on, the LibreLane default, otherwise `lib`, and a macro with neither is a black box through which no path is timed. This chip sets `STA_MACRO_PRIORITIZE_NL: false`, so the sign-off times the counters through their `lib` as the repair steps do, and their own sign-off covers their inside. With `nl` and `spef`, LibreLane 3.1.0.dev6 reads the chip SPEF and then the two counter SPEFs, and each read drops the parasitics of the reads before it: only `counter2` keeps its parasitics, `checks.rpt` counts 371 unannotated drivers on this chip instead of 58, and the reported slacks hold for ideal chip wires. A chip that turns it on also times the inside of each macro with `nl` and `spef` against `chip_top.sdc`, which checks hold at the full 0.25 ns, more than the 0.1 ns the counter's `impl.sdc` repairs hold for, so each macro then needs the 0.25 ns on hold in its own `impl.sdc`. The keys under `spef` and `lib` are wildcards over the corner names: `nom_*` gives the one SPEF of the counter to all six corners, and each `lib` key names one corner. The macros of this chip carry three sets of views:
 
 - `counter_top` is hardened with LibreLane (@sec-digital) and has every view, which its `make copy-final` copies to `macros/counter/final/`. STA times the paths into and out of both counters with their Liberty model.
 - The SRAM `RM_IHPSG13_1P_1024x32_c2_bm_bist` comes from the PDK (`pdk_dir::`) with `gds`, `lef`, `vh` and `lib`. IHP characterises it at fewer corners than the chip uses, so several corners share one Liberty file, as the comment in its entry explains. The logos carry the same views, with an empty cell in their Liberty files.
@@ -3058,7 +2490,7 @@ The upper part of the file is the base SDC of LibreLane, which takes its numbers
 
 : The constraints that `chip_top.sdc` takes from the configuration. {#tbl-top-sdc}
 
-The clock is defined at a pin and not at the port, because `CLOCK_NET` differs from `CLOCK_PORT`. `clk_pad/p2c` is the core-side output of the clock pad, so the delay of the clock pad is not part of the clock path. The 6 fF of `OUTPUT_CAP_LOAD`, the default of the PDK, model no board. The pad cells bring their own capacitance from their Liberty files, but a board trace or a probe adds picofarads, so set `OUTPUT_CAP_LOAD` to the expected load when the timing of the output pads matters.
+The clock is defined at a pin and not at the port, because `CLOCK_NET` differs from `CLOCK_PORT`. `clk_pad/p2c` is the core-side output of the clock pad, so the delay of the clock pad is not part of the clock path. The hold checks of the input pads therefore leave out the 0.17 ns of the clock pad at `nom_fast_1p65V_m40C`, the corner with the least hold slack, and the full 0.25 ns on hold covers it: with the clock at `clk_PAD` and 0.1 ns on hold, the chip still has 0.11 ns of hold slack. This is why `chip_top.sdc` keeps the full value on hold, where the counter's `impl.sdc` takes 0.1 ns. The 6 fF of `OUTPUT_CAP_LOAD`, the default of the PDK, model no board. The pad cells bring their own capacitance from their Liberty files, but a board trace or a probe adds picofarads, so set `OUTPUT_CAP_LOAD` to the expected load when the timing of the output pads matters.
 
 The lower part of the file belongs to this chip. It sorts the digital pad ports into the three groups of @tbl-top-sdc-groups.
 
@@ -3401,14 +2833,14 @@ The chip netlist, SPEF and SDC come from [`netlist/`](https://github.com/iic-jku
 | Part | Power | Share |
 | --- | ---: | ---: |
 | IO cells (`Pad`) | 6.24 mW | 63.9 % |
-| SRAM `sram_0` (`Macro`) | 3.10 mW | 31.7 % |
-| `counter1` and `counter2` | 111 and 114 µW | 2.3 % |
+| SRAM `sram_0` (`Macro`) | 3.10 mW | 31.8 % |
+| `counter1` and `counter2` | 108 and 112 µW | 2.3 % |
 | Rest of the core | 0.20 mW | 2.0 % |
 | Total | 9.76 mW | 100 % |
 
 : Power of `chip_top` at `nom_typ_1p50V_25C` and 50 MHz from the gate-level simulation. {#tbl-chip-power}
 
-Each counter takes close to the 107 µW of the macro alone under its own testbench. The rest of the core is mostly the leakage of the decap cells that fill the empty core, which the report counts under `Clock`. The IO cells take most of the power, above all the output pads of the counter bits. Each toggle of a pad costs far more energy than a toggle in the core, so the pads of bit 0 of the two counters take 1.47 mW each, since bit 0 toggles in almost every cycle, and each higher bit takes half as much as the bit below. The IO cells cost 28 times as much as the two counters.
+Each counter takes close to the 104 µW of the macro alone under its own testbench. The rest of the core is mostly the leakage of the decap cells that fill the empty core, which the report counts under `Clock`. The IO cells take most of the power, above all the output pads of the counter bits. Each toggle of a pad costs far more energy than a toggle in the core, so the pads of bit 0 of the two counters take 1.47 mW each, since bit 0 toggles in almost every cycle, and each higher bit takes half as much as the bit below. The IO cells cost 28 times as much as the two counters.
 
 The limits of @sec-gl-power hold here too. In addition, the inverters count with 0 W, each pad drives the 6 fF of `OUTPUT_CAP_LOAD` instead of a board, and the SRAM model belongs to another corner than the standard cells.
 
@@ -3428,8 +2860,7 @@ To re-run only the top-level flow (for example after a change in [`config.yaml`]
 make build-top
 ```
 
-Internally, `build-top` runs `librelane-nodrc` (which also adds the chip logo and the fill structures), `copy-reports`, `manifest`, `copy-gds`, `copy-netlist`, `copy-render`,
-`render-gds` and `run-summary`. The final GDS is written to [`layout/chip_top_logo_fill.gds.gz`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/layout/chip_top_logo_fill.gds.gz).
+Internally, `build-top` runs `librelane-nodrc` (which also adds the chip logo and the fill structures), `copy-reports`, `manifest`, `copy-gds`, `copy-netlist`, `copy-render`, `render-gds` and `run-summary`. The final GDS is written to [`layout/chip_top_logo_fill.gds.gz`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/layout/chip_top_logo_fill.gds.gz).
 
 The renders generated by `sak-render.py`, which runs during the `render-gds` step, are located in [`render/img/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/render/img/). The verification reports (Yosys, antenna, STA, IR-drop, LVS, manufacturability) and the metrics of the run (`metrics.json`, `metrics.csv`) from the top-level LibreLane flow can be found in [`verification/reports/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/verification/reports/). The netlists are located in [`netlist/`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/tree/main/netlist/).
 
@@ -3452,7 +2883,7 @@ A finished `make build-top` is not yet a correct chip. Go through the following 
 
 1. **The flow ran to the end.** A failed check, for example setup violations or routing DRC errors, makes LibreLane end with an error that names the check, and `build-top` stops there. Its last step, `run-summary`, stops it on the counts and violations of [`run_summary.txt`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/verification/reports/run_summary.txt) as well, including the antenna count of OpenROAD, on which LibreLane does not stop.
 2. **Warnings.** Read `warning.log` in the run folder and compare it with the one of the previous run. A warning that a change brings in is the one to understand. An `STA-0101` warning such as `object 'analog_PADBARE\[2]' not found` means that a name in `RSZ_DONT_TOUCH_LIST` matches no net, so the resizer is free to buffer that analog net.
-3. **Timing.** [`stapostpnr_summary.rpt`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/verification/reports/stapostpnr_summary.rpt) lists the worst setup and hold slack and the violation counts of all six corners, and both slacks have to be positive in every corner. The committed report of this chip has 2.23 ns of setup slack at `nom_slow_1p08V_125C` and 0.084 ns of hold slack at `nom_fast_1p65V_m40C`.
+3. **Timing.** [`stapostpnr_summary.rpt`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/verification/reports/stapostpnr_summary.rpt) lists the worst setup and hold slack and the violation counts of all six corners, and both slacks have to be positive in every corner. The committed report of this chip has 2.23 ns of setup slack at `nom_slow_1p08V_125C` and 0.130 ns of hold slack at `nom_fast_1p65V_m40C`.
 4. **Slew and capacitance.** The last two columns of the same report count the `max cap` and `max slew` violations, and `checks.rpt` in each corner folder of `*-openroad-stapostpnr/` lists their pins. Neither check stops the flow, since `MAX_SLEW_VIOLATION_CORNERS` and `MAX_CAP_VIOLATION_CORNERS` name no corner. A violation on a net that a standard cell drives is what the repair steps of the flow are for, so look at each one. A violation at the `pad` pin of an IO cell is the output slew of the IO cell itself, from its Liberty file, which no repair step changes. All `max slew` violations of this chip are of this kind: on the 4 analog pads in every corner, since `sg13cmos5l_IOPadAnalog` has only a placeholder timing arc from `pad` to `pad` with a 200 ns transition, and in `nom_slow_1p08V_125C` also on the 4 bidirectional pads.
 5. **Untimed pads.** The `check_setup` section of the same `checks.rpt` lists the input ports without an input delay and the unconstrained endpoints. Every pad port of `chip_top` is an `inout`, so the output pads show up in the first list and the input pads in the second. A pad that shows up in both has no timing at all. Apart from `clk_PAD`, the analog pads and the pads driven only by an untimed macro, such as `output_PAD[15:12]` from `inverter1`, such a pad is not matched by `chip_top.sdc` (@sec-top-sdc).
 6. **Power grid.** [`irdrop.rpt`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/verification/reports/irdrop.rpt) has to say `All shapes on net VDD are connected` and the same for `VSS`. Its `Percentage drop` (0.04 % here) is not the IR drop of the chip: the power behind it is what STA computes, so a macro without a Liberty file, such as the inverters, draws nothing, and each IO cell, which OpenROAD reads as an abstract, counts as ideal together with its bond pad. The IR drop to judge is the one of the current density check, which holds it against the limit of the budget (@sec-top-reliability).
@@ -3580,7 +3011,7 @@ top-level LVS of chip_top_logo_fill, klayout: PASS
 verdict of sak-lvs.py --engine klayout --join-nets VSS,IOVSS: exit code 0
 circuit pairs: 90 Match
 port mismatches inside matched pairs: 1, all accepted by sak-lvs.py
-devices in the reference, counted flat: 400803
+devices in the reference, counted flat: 400779
 ```
 
 `sak-lvs.py` itself prints which port mismatches it accepted:
@@ -3639,19 +3070,19 @@ make magic-pex EXT_MODE=3 THRESHOLD=5000 MINRES=500 MINDELAY=2   # full-RC with 
 
 In every `EXT_MODE`, `magic-pex` leaves each parasitic capacitor below `CTHRESH` (`sak-pex.py --cap-threshold`, in fF, default `0.01` = 10 aF) out of the netlist. `CTHRESH=0.001` keeps every capacitor Magic can resolve, since it writes smaller ones as `0`, and a larger value gives a smaller netlist, for example `make magic-pex CTHRESH=0.1`.
 
-For full-RC extraction (`EXT_MODE=3`), `magic-pex` also exposes the `sak-pex.py` `extresist` tuning parameters `THRESHOLD` (`--res-threshold`, default `10000` mOhm), `MINRES` (`--min-res`, default `1000` mOhm) and `MINDELAY` (`--min-delay`, default `1` ps; `0` = gate by resistance). They are ignored in `EXT_MODE=1`/`2`.
+For full-RC extraction (`EXT_MODE=3`), `magic-pex` also exposes the `sak-pex.py` `extresist` tuning parameters `THRESHOLD` (`--res-threshold`, default `10000` mOhm), `MINRES` (`--min-res`, default `1000` mOhm) and `MINDELAY` (`--min-delay`, default `1` ps, `0` = gate by resistance only). They are ignored in `EXT_MODE=1`/`2`.
 
 As in the macros, `magic-pex` starts by running `make symbol-pex`, which rebuilds [`schematic/xschem/chip_top_pex.sym`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/schematic/xschem/chip_top_pex.sym) from `chip_top.sym` with `type=subcircuit` changed into `type=primitive`, so the PEX symbol always matches the current chip symbol.
 
 ::: {.callout-warning}
-At the top level, PEX is only run on `chip_top` (without logo and filler), and the default `EXT_MODE=1` (C-decoupled) is used to keep the runtime manageable. However, the extracted netlist [`chip_top_magic_pex_1.spice`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/netlist/pex/chip_top_magic_pex_1.spice) is still huge (~75 MB, ~566k lines), and the post-layout simulation must be run on a powerful server.
+At the top level, PEX is only run on `chip_top` (without logo and filler), and the default `EXT_MODE=1` (C-decoupled) is used to keep the runtime manageable. However, the extracted netlist [`chip_top_magic_pex_1.spice`](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/netlist/pex/chip_top_magic_pex_1.spice) is still huge (~75 MB, ~533k lines), and the post-layout simulation must be run on a powerful server.
 :::
 
 ### Via Redundancy and Current Density {#sec-top-reliability}
 
 A chip that passes DRC and LVS can still fail in the field, and two causes are left that no rule deck looks at.
 
-The first is electromigration. A DC current pushes the metal atoms along a wire, and above a current density the process allows, voids grow until the wire or a via opens. The foundry qualifies a limit for a lifetime: the IHP process specification gives 11 years at 105 C for 1 mA per µm of width on Metal1, 2 mA per µm on Metal2 to Metal4, 15 mA per µm on TopMetal1, 0.3 mA per contact, 0.4 mA per cut of Via1 to Via3 and 1.4 mA per TopVia1. Below 0.36 µm of Metal1 and 0.3 µm of Metal2 to Metal4 the limit stays flat at 0.36 and 0.6 mA. The KLayout, Magic and gdscheck decks hold no current, so they cannot check it. Before these targets, the check was done by hand, wire by wire, or by the layout scripts of a macro, as the VCO does (see @sec-rf-current-density).
+The first is electromigration. A DC current pushes the metal atoms along a wire, and above a current density the process allows, voids grow until the wire or a via opens. The foundry qualifies a limit for a lifetime: the IHP process specification gives 11 years at 105 C for 1 mA per µm of width on Metal1, 2 mA per µm on Metal2 to Metal4, 15 mA per µm on TopMetal1, 0.3 mA per contact, 0.4 mA per cut of Via1 to Via3 and 1.4 mA per TopVia1. Below 0.36 µm of Metal1 and 0.3 µm of Metal2 to Metal4 the limit stays flat at 0.36 and 0.6 mA. The KLayout, Magic and gdscheck decks hold no current, so they cannot check it. Before these targets, the check was done by hand, wire by wire.
 
 The second is a lone via. A single via or contact is legal and connected, so DRC and LVS pass it, but it is the one point of a connection without redundancy: a void, a lithography miss or an electromigration failure there opens the net, and no check says a word beforehand. The house rule is two cuts wherever there is room.
 
@@ -3686,8 +3117,8 @@ nets:
       - cells: ["sg13cmos5l_[a-z]*"]      # the standard cells (the IO library is uppercase after sg13cmos5l_)
         exclude: ["sg13cmos5l_fill_*", "sg13cmos5l_decap_*"]
         pin: VDD
-        current_ma: 0.0074
-        source: "stapostpnr_nom_fast_1p65V_m40C_power.rpt: logic groups less the clock leakage, 12.2 uW over 1.65 V"
+        current_ma: 0.0085
+        source: "stapostpnr_nom_fast_1p65V_m40C_power.rpt: logic groups less the clock leakage, 14.0 uW over 1.65 V"
       - cells: ["sg13cmos5l_decap_*"]
         pin: VDD
         current_ma: 0.2976
@@ -3712,7 +3143,7 @@ ir_drop:
 
 **Pads and IO cells.** How many supply pads a chip needs follows from the same solve. With all pads of a net at 0 V, the solve gives the current through each pad, and a pad close to the loads carries more than one far from them. Since every current of the solve scales with the loads, the current at which the worst element between a pad's opening and the far side of its IO cell reaches its limit is the pad's current divided by that element's ratio: what the pad can deliver as the chip wires it. The span includes the bond pad's own metal, which can be the weaker part. The report lists both per pad, together with the largest IR drop inside the span, which bounds what the pad and its IO cell add to the drop at the loads. The metal of an IO cell is IHP's and the bond pad a fixed IP, so a failing element there asks for another pad of the net. A net that passes at the floor or the screen passes at every pad, since no pad carries more than its net. The IO library publishes no current rating for its supply pads, but it does for the analog pad `sg13cmos5l_IOPadAnalog`: 27 mA on `pad`, the pad metal itself (`padbare` in `chip_top.sv`), and 0.6 mA on `padres`, which reaches the pad through the series resistor of the secondary ESD protection, 586.9 Ohm in the IO cell netlist. The check finds both pins by their labels in each instance. A net whose only connection off the chip is `padres` has no pad of its own, so its current leaves through `padres`, and above 0.6 mA, where the resistor drops 0.35 V, the report asks to move the net to `pad`. A net that enters `padres` on Metal3 fails earlier, at 0.4 mA, since the cell takes that pin down to Metal2 through a single Via2, and the check reports that via with the same advice. A `padres` on a net with its own pad or another source is not rated, as the current through the resistor is then not known. In the template, the inverter inputs sit on `padres` and draw no DC current, and the inverter outputs use `padbare`.
 
-On this chip, the budget holds `VDD` and `VSS`, which carry 11.83 mA each, 8.42 mA of it for the two inverter macros biased at mid-supply and 2.93 mA for the SRAM, and both pass the solve: the worst element is a pair of TopVia1 cuts at an inverter macro, 0.54 mA each, 0.39 of their limit, and the static IR drop at the inverters is 10.8 mV on `VDD` and 15 mV on `VSS`, 26 mV of the 75 mV limit. Between the opening of the `VSS` pad and the far side of its IO cell the drop reaches 6.2 mV, against 2.2 mV on `VDD` with the same bond pad, about the difference between the two nets at the inverters. The one `VDD` pad could deliver about 75 mA before the Metal4 of its IO cell reaches a limit and the one `VSS` pad about 35.5 mA before the Metal3 of its bond pad does, so one pad each is plenty here. The check takes 2.3 to 11 minutes and 6.4 GB of memory on a laptop. The via redundancy check finds 567 single cuts on the chip, all LibreLane signal vias without room for a second cut, none in the inverter, and 41 in the VCO, none of them with room for a second cut.
+On this chip, the budget holds `VDD` and `VSS`, which carry 11.82 mA each, 8.42 mA of it for the two inverter macros biased at mid-supply and 2.93 mA for the SRAM, and both pass the solve: the worst element is a pair of TopVia1 cuts at an inverter macro, 0.54 mA each, 0.39 of their limit, and the static IR drop at the inverters is 10.8 mV on `VDD` and 15 mV on `VSS`, 26 mV of the 75 mV limit. Between the opening of the `VSS` pad and the far side of its IO cell the drop reaches 6.2 mV, against 2.2 mV on `VDD` with the same bond pad, about the difference between the two nets at the inverters. The one `VDD` pad could deliver about 75 mA before the Metal4 of its IO cell reaches a limit and the one `VSS` pad about 35.5 mA before the Metal3 of its bond pad does, so one pad each is plenty here. The check takes 2.3 to 11 minutes and 6.4 GB of memory on a laptop. The via redundancy check finds 567 single cuts on the chip, all LibreLane signal vias without room for a second cut, and none in the inverter.
 
 Both checks write a text report and a marker database (`.lyrdb`) to `verification/via_redundancy/` and `verification/current_density/`. Open the GDS in KLayout and load the markers with **Tools > Marker Browser** to step through the cuts or the wire sections one by one. The current density report has one row per net with its current, verdict, stage, worst ratio and the source of its current, followed by the elements above the limit, the elements above half of it, the worst element per net and layer, the pads of the solved nets, the rated IO cell pins, the IR drop against its limits, and the static IR drop at each load.
 
@@ -3783,7 +3214,7 @@ With the repository named `ihp-sg13cmos5l-<name>`, for example `ihp-sg13cmos5l-m
 
 1. **It checks before it changes anything.** It refuses to run in a git tree with uncommitted changes, so that `git reset --hard && git clean -fd` can undo the run completely, and in a checkout whose `origin` is still the template repository. `FORCE=1` skips both checks. Every change is planned first, so a refused run, for example because of a name that is already in use, leaves the tree untouched.
 2. **It deletes the outputs of the template chip** with `make clean`: the GDS in `layout/`, the netlists, the renders, the reports, the simulation results and the bondplan. They carry the old name and come from a build of the template chip. The macros and IPs keep their committed views, so the new chip builds without rebuilding them.
-3. **It removes what only makes sense in the template**: this tutorial (`tutorial/`) and the workflow that publishes it, `doc/ihp-structure-proposals/`, `CITATION.cff`, the content of `release/`, and every block between `template-only` markers in the README, `AGENTS.md`, the `Makefile` and the configuration files. Figures that a remaining file still shows move to `doc/fig/`, and `ToDo.md` starts empty.
+3. **It removes what only makes sense in the template**: this tutorial (`tutorial/`) and the workflow that publishes it, `doc/ihp-structure-proposals/`, `CITATION.cff`, the content of `release/`, and every block between `template-only` markers in the README, `AGENTS.md`, the `Makefile` and the configuration files. Figures that a remaining file still shows move to `doc/fig/`.
 4. **It renames the chip.** `chip_top`, `chip_core` and `chip_logo` become `<name>_top`, `<name>_core` and `<name>_logo`, in file names and in file contents (see @tbl-new-chip-names). `TOP` in the `Makefile` follows, and with it every target that takes the name from `TOP`, including the logo and fill step and the bondplan.
 5. **It gives the README a new header** that records the template version it started from, and deletes itself: `scripts/new_project.py` and the `project` target are gone afterwards.
 6. **It checks the result.** No old name, no link into a deleted path and no `template-only` marker may be left, and `reuse lint` has to pass when it is installed. The report at the end lists what is left for you.
@@ -3825,8 +3256,9 @@ The first build writes the layout, the netlists, the renders and the reports und
   ```
 
   The [macros README](https://github.com/iic-jku/ihp-sg13cmos5l-ams-chip-template/blob/main/macros/README.md#register-the-macro-at-the-chip-top-level) lists every place where a new macro is registered at the chip top-level. Remove the example macros once your own ones replace them.
-- **Floorplan, pinout and package.** Adapt the die area, the pad ring and the macro placements in `flow/librelane/config.yaml` (see @sec-top), the `PINOUT` map in `packaging/config.yaml` (see @sec-packaging), and the chip documentation in `doc/`. @sec-exercise4 and @sec-exercise5 walk through exactly these changes.
-- **Regression.** The `regression` target, which CI runs on every push to `main`, tests the counter and inverter macros and runs the layout scripts of the vco. It also builds the chip, DRC-checks its GDS and runs the top-level LVS on it. Point it at your own macros once the examples are gone, and list their netlists in `flow/lvs/config.yaml`.
+- **Floorplan, pinout and package.** Adapt the die area, the pad ring and the macro placements in `flow/librelane/config.yaml` (see @sec-top), the `PINOUT` map and the `GUARDED_PINS` in `packaging/config.yaml` (see @sec-packaging), and the chip documentation in `doc/`. @sec-exercise4 and @sec-exercise5 walk through exactly these changes.
+- **Regression.** The `regression` target, which CI runs on every push to `main`, tests the counter and inverter macros. It also builds the chip, DRC-checks its GDS and runs the top-level LVS on it. Point it at your own macros once the examples are gone, and list their netlists in `flow/lvs/config.yaml`.
+- **Current budget.** The loads in `flow/current_density/chip_top.yaml` are the currents of the template chip, each with the source it comes from. Rerun those sources for your chip, otherwise `make check-current-density` checks the wires against the template's currents.
 
 ::: {.callout-important}
 The logos stay, and they put the template's identity on the die. Replace them before a tapeout, @sec-ip shows how the logo IPs are generated from PNG images:
@@ -3933,7 +3365,7 @@ Repeat the hardening of @sec-digital on another library and measure what it chan
 2. Switch the library as described in @sec-hardening-libraries. Stay with `make librelane`, since `make build-top` stops at `copy-reports` on another library.
 3. Run `make librelane` and confirm that the run finishes with 0 DRC, LVS and antenna errors (`final/metrics.csv`: `magic__drc_error__count`, `klayout__drc_error__count`, `design__lvs_error__count`, `antenna__violating__nets`).
 4. **Area.** Compare the `Chip area` line in `*-yosys-synthesis/reports/stat.rpt` and, after place and route, `design__instance__area__stdcell` and `design__instance__utilization` in `final/metrics.csv`. Which cells does Yosys choose for the flip-flops, and why does IHP LV need a `sg13cmos5l_tiehi` per bit? For ETH LV, subtract `design__instance__area__class:tap_cell`. For IHP HV, compare `design__core__area`: the core margins scale with the site, so the taller rows lose core area to the fixed die.
-5. **Speed.** Read `timing__setup__ws` in `final/metrics.csv`, then shorten `CLOCK_PERIOD` step by step (for example 5, 3, 2.5, 2, 1.8 and 1.6 ns) with `make librelane-nodrc` until `timing__setup__ws` turns negative, and compare the shortest period that closes. Read the metric and do not wait for the flow to stop: on IHP LV and ETH LV, `TIMING_VIOLATION_CORNERS` of the PDK only checks the typical corners, so the flow keeps going with violations in the slow corner. Note in which corner each library is slowest: the corners of IHP LV and ETH LV end at 1.08 V, those of IHP HV at 3.0 V.
+5. **Speed.** Read `timing__setup__ws` in `final/metrics.csv`, then shorten `CLOCK_PERIOD` step by step (for example 5, 3, 2.5, 2, 1.8 and 1.6 ns) with `make librelane-nodrc` until `timing__setup__ws` turns negative, and compare the shortest period that closes. At a violating period the flow still writes `final/` and then ends with `Setup violations found in the following corners:`, so the metric is there in either case. Note in which corner each library is slowest: the corners of IHP LV and ETH LV end at 1.08 V, those of IHP HV at 3.0 V.
 6. **Power.** Read `*-openroad-stapostpnr/nom_typ_1p20V_25C/power.rpt` for IHP LV and ETH LV, and `nom_typ_3p30V_25C/power.rpt` for IHP HV. `power__total` in `final/metrics.csv` is the value of the last entry of `STA_CORNERS`, which is 1.5 V for IHP LV and 1.2 V for ETH LV, so it does not compare the two. The report of IHP HV shows 0 W of internal and switching power, because its Liberty has no dynamic power data. Why does the leakage of ETH LV come out larger than that of IHP LV, although its logic is smaller? Count the decap cells in `final/nl/counter_top.nl.v` and look up their `cell_leakage_power` in the Liberty files.
 7. Restore the macro with `git restore .` in `macros/counter/` and delete `tracks_ez130.info`.
 
@@ -3961,12 +3393,17 @@ These are the results for the 200 µm × 100 µm die, `SYNTH_STRATEGY: DELAY 4` 
 | Supply power at transistor level, 50 MHz | 45.2 µW | 791 µW | 40.0 µW |
 | Static power at transistor level | 0.74 µW | 0.0036 µW | 1.71 µW |
 
-ETH LV nearly halves the synthesised area, mostly because of the flip-flop without reset: IHP LV spends 56 µm² per bit on a flip-flop with an unused asynchronous reset plus its tie cell, ETH LV 23 µm². After place and route the gap narrows: timing repair adds hold buffers (20 `sg13cmos5l_dlygate4sd3_1` with 327 µm² in IHP LV, 28 `BUFX3` with 158 µm² in ETH LV), and the tap cells of ETH LV follow the core and not the logic, which costs 436 µm² on this large, nearly empty die. IHP HV costs three times the area of IHP LV but needs no hold buffers.
+ETH LV nearly halves the synthesised area, mostly because of the flip-flop without reset: IHP LV spends 56 µm² per bit on a flip-flop with an unused asynchronous reset plus its tie cell, ETH LV 23 µm². After place and route the gap narrows: timing repair adds hold buffers (20 `sg13cmos5l_dlygate4sd3_1` with 327 µm² in IHP LV, 28 `BUFX3` with 158 µm² in ETH LV), and the tap cells of ETH LV follow the core and not the logic, which costs 436 µm² on this large, nearly empty die. IHP HV costs three times the area of IHP LV but needs no hold buffers. Since `impl.sdc` puts only the 0.1 ns of `signoff.sdc` on hold, IHP LV gets 18 of these hold buffers, and 1246 µm² after place and route against 1279 µm² with the setup value on hold, both in image tag `2026.12`, where the table is from `2026.10`. ETH LV and IHP HV were not measured again.
 
 In speed, the two thin-oxide libraries are close. At 20 ns the worst path starts at `enable_i` and runs through the hold buffers, so that slack says little about the library. The shortest period compares register-to-register paths, where IHP LV is slightly ahead. IHP HV closes at about 1.9 times that period.
 
 The power numbers come with three caveats. First, on this nearly empty die the leakage is almost entirely decap fill (97 % in IHP LV and 99 % in ETH LV), which leaks more per area in ETH LV, while the logic of ETH LV alone leaks 10 nW against 19 nW in IHP LV. Second, the clock buffers decide more than the library: with `sg13cmos5l_buf_4` and `BUFX12` as root buffer, the supply power drops to 38.5 µW for IHP LV and 29.5 µW for ETH LV, and the advantage of ETH LV grows from 12 % to 23 %. Third, the `power.rpt` numbers are vectorless estimates: they sit below the transistor-level values, more for ETH LV than for IHP LV, and for IHP HV the dynamic part is missing altogether. At 3.3 V, the supply power of IHP HV is 17.5 times that of IHP LV.
 :::
+
+
+# RFIC Flow
+
+Are you interested in an open-source RFIC flow? Check it out [here](https://github.com/iic-jku/SG13CMOS_SPARX).
 
 
 # Acknowledgements

@@ -836,13 +836,13 @@ A                                          |A
 Cell pin lists are equivalent.
 Device classes sg13cmos5l_xnor2_1 and sg13cmos5l_xnor2_1 are equivalent.
 
-Class counter_top (0):  Merged 903 parallel devices.
-Class counter_top (1):  Merged 903 parallel devices.
+Class counter_top (0):  Merged 905 parallel devices.
+Class counter_top (1):  Merged 905 parallel devices.
 Subcircuit summary:
 Circuit 1: counter_top                     |Circuit 2: counter_top                     
 -------------------------------------------|-------------------------------------------
-sg13cmos5l_decap_8$1 (888->1)              |sg13cmos5l_decap_8$1 (888->1)              
-sg13cmos5l_decap_4$1 (17->1)               |sg13cmos5l_decap_4$1 (17->1)               
+sg13cmos5l_decap_8$1 (891->1)              |sg13cmos5l_decap_8$1 (891->1)              
+sg13cmos5l_decap_4$1 (16->1)               |sg13cmos5l_decap_4$1 (16->1)               
 sg13cmos5l_a21oi_1$1 (4)                   |sg13cmos5l_a21oi_1$1 (4)                   
 sg13cmos5l_tiehi$1 (8)                     |sg13cmos5l_tiehi$1 (8)                     
 sg13cmos5l_xnor2_1$1 (1)                   |sg13cmos5l_xnor2_1$1 (1)                   
@@ -856,12 +856,12 @@ sg13cmos5l_or3_1$1 (4)                     |sg13cmos5l_or3_1$1 (4)
 sg13cmos5l_buf_1$1 (10)                    |sg13cmos5l_buf_1$1 (10)                    
 sg13cmos5l_buf_4$1 (1)                     |sg13cmos5l_buf_4$1 (1)                     
 sg13cmos5l_buf_16$1 (3)                    |sg13cmos5l_buf_16$1 (3)                    
-sg13cmos5l_dlygate4sd3_1$1 (20)            |sg13cmos5l_dlygate4sd3_1$1 (20)            
+sg13cmos5l_dlygate4sd3_1$1 (18)            |sg13cmos5l_dlygate4sd3_1$1 (18)            
 sg13cmos5l_nor2_1$1 (2)                    |sg13cmos5l_nor2_1$1 (2)                    
 sg13cmos5l_xor2_1$1 (3)                    |sg13cmos5l_xor2_1$1 (3)                    
 sg13cmos5l_inv_1$1 (2)                     |sg13cmos5l_inv_1$1 (2)                     
-Number of devices: 80                      |Number of devices: 80                      
-Number of nets: 83                         |Number of nets: 83                         
+Number of devices: 78                      |Number of devices: 78                      
+Number of nets: 81                         |Number of nets: 81                         
 ---------------------------------------------------------------------------------------
 Netlists match uniquely.
 
@@ -872,13 +872,13 @@ clock_i                                    |clock_i
 enable_i                                   |enable_i                                   
 reset_n_i                                  |reset_n_i                                  
 counter_value_o[7]                         |counter_value_o[7]                         
-counter_value_o[2]                         |counter_value_o[2]                         
 counter_value_o[3]                         |counter_value_o[3]                         
 counter_value_o[4]                         |counter_value_o[4]                         
-counter_value_o[5]                         |counter_value_o[5]                         
-counter_value_o[6]                         |counter_value_o[6]                         
-counter_value_o[1]                         |counter_value_o[1]                         
 counter_value_o[0]                         |counter_value_o[0]                         
+counter_value_o[5]                         |counter_value_o[5]                         
+counter_value_o[1]                         |counter_value_o[1]                         
+counter_value_o[6]                         |counter_value_o[6]                         
+counter_value_o[2]                         |counter_value_o[2]                         
 VDD                                        |VDD                                        
 VSS                                        |VSS                                        
 ---------------------------------------------------------------------------------------
