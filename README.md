@@ -847,7 +847,7 @@ The `FILLER` parameter selects the fill tool:
 
 | `FILLER` | Tool | Notes |
 | --- | --- | --- |
-| `klayout` _(default)_ | KLayout filler macros of the PDK | Fill distances from `CHIP_FINISH_KLAYOUT_DISTANCES`, set in copies of the macros. Gives the same layout as the former `scripts/add_logo_fill.sh`, whose output passes the regular KLayout DRC on this chip. |
+| `klayout` _(default)_ | KLayout filler macros of the PDK | Fill distances from `CHIP_FINISH_KLAYOUT_DISTANCES`, set in copies of the macros. Gives the same layout as the former `scripts/add_logo_fill.sh`, whose output passes `klayout-drc-minimum` and `gdscheck-drc-regular` on this chip. |
 | `magic` | `generate_fill.py` of the PDK | Fixed fill pattern. |
 | `gdsfill` | [gdsfill](https://github.com/aesc-silicon/gdsfill) | Fills towards a density target per layer (`CHIP_FINISH_GDSFILL_CONFIG`). Needs gdsfill 0.1.12 or later, which image 2026.12 ships: 0.1.11 fills the nofill layers and `NoMetFiller` ([gdsfill#56](https://github.com/aesc-silicon/gdsfill/issues/56)), so the step fails with it. |
 
