@@ -155,7 +155,7 @@ FLOW_FINAL_DIR  		:= flow/final
 # LibreLane loads the chip finishing steps ChipFinish.Logo and ChipFinish.Fill as a plugin from PYTHONPATH
 LIBRELANE = PYTHONPATH="$(MAKEFILE_DIR)/$(LIBRELANE_DIR)/plugins$${PYTHONPATH:+:$$PYTHONPATH}" librelane $(LIBRELANE_DIR)/config.yaml --pdk ${PDK} --pdk-root ${PDK_ROOT} --manual-pdk
 
-# Pad and macro Verilog views the lint needs beside rtl/
+# Pad and macro Verilog views the lint and render-rtl need beside rtl/
 PAD_VERILOG     		:= $(PDK_ROOT)/$(PDK)/libs.ref/sg13cmos5l_io/verilog/sg13cmos5l_io.v
 SRAM_VERILOG    		:= $(PDK_ROOT)/$(PDK)/libs.ref/sg13cmos5l_sram/verilog/RM_IHPSG13_1P_1024x32_c2_bm_bist.v \
 	$(PDK_ROOT)/$(PDK)/libs.ref/sg13cmos5l_sram/verilog/RM_IHPSG13_1P_core_behavioral_bm_bist.v
@@ -430,12 +430,21 @@ copy-render: ## Copy chip render from the last LibreLane run (no logo & fillers)
 # ================================================================================================
 
 
-# Render Target
+# Render Targets
 render-gds: ## Render images from the final GDS (with logo and filler) using sak-render.py
 	mkdir -p $(RENDER_IMG_DIR)/
 	sak-render.py -t ihp-sg13cmos5l -w 2048 -s 4 -o $(RENDER_IMG_DIR)/$(TOP) $(LAY_DIR)/$(TOP)_logo_fill.gds.gz
 	sak-render.py -t ihp-sg13cmos5l -w 2048 -s 4 -b black -l tm1,tv1,TopMetal1.filler,passiv -o $(RENDER_IMG_DIR)/$(TOP)_black_TM1 $(LAY_DIR)/$(TOP)_logo_fill.gds.gz
 .PHONY: render-gds
+
+render-rtl: RENDER_RTL_FILES = $(filter $(SRC_DIR)/$(TOP).sv $(SRC_DIR)/$(CELL).sv,$(LINT_VERILOG_FILES))
+render-rtl: ## Draw the RTL of CELL cell (chip_top or chip_core) as a schematic in render/img/<CELL>_rtl.svg using sak-net2svg.py (usage: make render-rtl [CELL=<cellname>])
+	mkdir -p $(RENDER_IMG_DIR)/ $(XSCHEM_TB_DIR)/simulations
+# sak-net2svg.py reads one HDL file, so this one includes the sources, all but the RTL to draw after `celldefine, which makes them boxes with their plain cell names
+	printf '%s\n' $(patsubst %,'`include "%"',$(abspath $(RENDER_RTL_FILES))) $(patsubst %,'`celldefine' '`include "%"',$(abspath $(filter-out $(RENDER_RTL_FILES),$(LINT_VERILOG_FILES)) $(PAD_VERILOG))) > $(XSCHEM_TB_DIR)/simulations/$(CELL)_rtl.sv
+# chip_core has parameters without defaults, so it is taken out of chip_top, where Yosys names it after its instance
+	sak-net2svg.py $(XSCHEM_TB_DIR)/simulations/$(CELL)_rtl.sv $(RENDER_IMG_DIR)/$(CELL)_rtl.svg $(TOP) $(if $(filter-out $(TOP),$(CELL)),-- --top '$(CELL)$$$(TOP).i_$(CELL)')
+.PHONY: render-rtl
 # ================================================================================================
 
 
@@ -802,6 +811,8 @@ regression: ## Regression test target for IIC-OSIC-TOOLS
 	$(MAKE) build-rfpad
 	$(MAKE) -C $(IP_DIR)/sg13cmos5l_ip__jku all
 	$(MAKE) lint-verilog
+	$(MAKE) render-rtl
+	$(MAKE) render-rtl CELL=chip_core
 # 	librelane-nodrc: full RTL-to-GDS. DRC is skipped for runtime.
 	$(MAKE) librelane-nodrc
 # 	gdscheck and KLayout DRC of the chip GDS this run built, so that a PDK or tool update that breaks the routing, the fill or a rule deck fails the regression.
