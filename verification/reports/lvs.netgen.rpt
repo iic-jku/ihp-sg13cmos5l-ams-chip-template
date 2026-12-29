@@ -34,6 +34,19 @@ VSS                                        |VSS
 Cell pin lists are equivalent.
 Device classes sg13cmos5l_decap_4 and sg13cmos5l_decap_4 are equivalent.
 
+Circuit 1 cell sg13cmos5l_Filler400 is a black box; will not flatten Circuit 2
+
+Subcircuit pins:
+Circuit 1: sg13cmos5l_Filler400            |Circuit 2: sg13cmos5l_Filler400            
+-------------------------------------------|-------------------------------------------
+iovdd                                      |iovdd                                      
+iovss                                      |iovss                                      
+vdd                                        |vdd                                        
+vss                                        |vss                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sg13cmos5l_Filler400 and sg13cmos5l_Filler400 are equivalent.
+
 Cell sg13cmos5l_fill_2 (0) disconnected node: VDD
 Cell sg13cmos5l_fill_2 (0) disconnected node: VSS
 Cell sg13cmos5l_fill_2 (1) disconnected node: VDD
@@ -47,19 +60,6 @@ VSS                                        |VSS
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes sg13cmos5l_fill_2 and sg13cmos5l_fill_2 are equivalent.
-
-Circuit 1 cell sg13cmos5l_Filler400 is a black box; will not flatten Circuit 2
-
-Subcircuit pins:
-Circuit 1: sg13cmos5l_Filler400            |Circuit 2: sg13cmos5l_Filler400            
--------------------------------------------|-------------------------------------------
-iovdd                                      |iovdd                                      
-iovss                                      |iovss                                      
-vdd                                        |vdd                                        
-vss                                        |vss                                        
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Device classes sg13cmos5l_Filler400 and sg13cmos5l_Filler400 are equivalent.
 
 Circuit 1 cell sg13cmos5l_xnor2_1 is a black box; will not flatten Circuit 2
 
@@ -844,8 +844,8 @@ Cell chip_top (0) disconnected node: sg13cmos5l_ip__template_name:template_name/
 Cell chip_top (1) disconnected node: jku_logo/(no pins)
 Cell chip_top (1) disconnected node: jku_names/(no pins)
 Cell chip_top (1) disconnected node: template_name/(no pins)
-Class chip_top (0):  Merged 41744 parallel devices.
-Class chip_top (1):  Merged 41744 parallel devices.
+Class chip_top (0):  Merged 41743 parallel devices.
+Class chip_top (1):  Merged 41743 parallel devices.
 Cell chip_top (0) disconnected node: sg13cmos5l_ip__jku:jku_logo/(no pins)
 Cell chip_top (0) disconnected node: sg13cmos5l_ip__jku_names:jku_names/(no pins)
 Cell chip_top (0) disconnected node: sg13cmos5l_ip__template_name:template_name/(no pins)
@@ -855,16 +855,16 @@ Cell chip_top (1) disconnected node: template_name/(no pins)
 Subcircuit summary:
 Circuit 1: chip_top                        |Circuit 2: chip_top                        
 -------------------------------------------|-------------------------------------------
-sg13cmos5l_decap_8 (40804->1)              |sg13cmos5l_decap_8 (40804->1)              
+sg13cmos5l_decap_8 (40803->1)              |sg13cmos5l_decap_8 (40803->1)              
 sg13cmos5l_Filler2000 (28)                 |sg13cmos5l_Filler2000 (28)                 
-sg13cmos5l_decap_4 (488->1)                |sg13cmos5l_decap_4 (488->1)                
-sg13cmos5l_fill_2 (175->1)                 |sg13cmos5l_fill_2 (175->1)                 
+sg13cmos5l_decap_4 (487->1)                |sg13cmos5l_decap_4 (487->1)                
 sg13cmos5l_Filler400 (56)                  |sg13cmos5l_Filler400 (56)                  
+sg13cmos5l_fill_2 (176->1)                 |sg13cmos5l_fill_2 (176->1)                 
 sg13cmos5l_xnor2_1 (28)                    |sg13cmos5l_xnor2_1 (28)                    
 sg13cmos5l_Filler4000 (44)                 |sg13cmos5l_Filler4000 (44)                 
 sg13cmos5l_fill_1 (281->1)                 |sg13cmos5l_fill_1 (281->1)                 
 sg13cmos5l_tiehi (3)                       |sg13cmos5l_tiehi (3)                       
-sg13cmos5l_dlygate4sd3_1 (2)               |sg13cmos5l_dlygate4sd3_1 (2)               
+sg13cmos5l_dlygate4sd3_1 (3)               |sg13cmos5l_dlygate4sd3_1 (3)               
 sg13cmos5l_tielo (156)                     |sg13cmos5l_tielo (156)                     
 sg13cmos5l_Filler200 (8)                   |sg13cmos5l_Filler200 (8)                   
 sg13cmos5l_IOPadOut30mA (17)               |sg13cmos5l_IOPadOut30mA (17)               
@@ -888,8 +888,8 @@ sg13cmos5l_ip__template_name (1)           |sg13cmos5l_ip__template_name (1)
 sg13cmos5l_buf_16 (3)                      |sg13cmos5l_buf_16 (3)                      
 sg13cmos5l_IOPadInOut30mA (4)              |sg13cmos5l_IOPadInOut30mA (4)              
 sg13cmos5l_antennanp (1)                   |sg13cmos5l_antennanp (1)                   
-Number of devices: 414                     |Number of devices: 414                     
-Number of nets: 298                        |Number of nets: 298                        
+Number of devices: 415                     |Number of devices: 415                     
+Number of nets: 299                        |Number of nets: 299                        
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
 Resolving symmetries by pin name.

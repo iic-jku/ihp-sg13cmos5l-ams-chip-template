@@ -92,6 +92,14 @@ _DRC_JOBS_OPT = $(if $(DRC_JOBS),-j $(DRC_JOBS))
 # Override with: make <target> EV_PRECISION=<digits>
 EV_PRECISION ?= 5
 
+# Testbench that writes the pin currents of the current view of the CELL cell (current-view)
+# Override with: make current-view CURRENT_TB=<testbenchname>
+CURRENT_TB ?= $(CELL)_tb_current
+
+# Where the currents of the view come from, written into it (the conditions of CURRENT_TB)
+# Override with: make current-view CURRENT_SOURCE="<text>"
+CURRENT_SOURCE ?= $(XSCHEM_TB_DIR)/$(CURRENT_TB).sch: operating point at mos_ff, 1.65 V and 105 C, inputs at VDD/2
+
 # Preferred GDS extension: use .gds when available for the CELL, otherwise .klay.gds
 # Resolved per CELL (CELL defaults to TOP), so cells can mix .gds and .klay.gds within one macro.
 # All DRC, LVS and PEX targets (KLayout and Magic) work with either .gds or .klay.gds.
@@ -112,13 +120,17 @@ GDS_DIR         := final/gds
 LEF_DIR         := final/lef
 LIB_DIR         := final/lib
 VH_DIR          := final/vh
+CURRENT_DIR     := final/current
 RENDER_IMG_DIR  := render/img
 NET_SCH_DIR     := netlist/schematic
 NET_LAY_DIR     := netlist/layout
 NET_PEX_DIR     := netlist/pex
 CACE_DIR        := verification/cace
+CHIPIFY_DIR     := verification/chipify
 LVS_RPT_DIR     := verification/lvs
 DRC_RPT_DIR     := verification/drc
+VIA_RPT_DIR     := verification/via_redundancy
+CURRENT_RPT_DIR := verification/current_density
 
 
 # Help Target
@@ -166,6 +178,7 @@ SCRIPT ?= plot_$(CELL)
 sim-xschem: ## Run TB simulation with Xschem in batch mode (usage: make sim-xschem [TB=<testbenchname>])
 	mkdir -p $(XSCHEM_TB_DIR)/simulations
 	mkdir -p $(SIM_PLOT_DIR)/data
+	rm -f $(XSCHEM_TB_DIR)/simulations/$(TB).spice
 	cd $(XSCHEM_TB_DIR) && xschem -r -x -q --rcfile xschemrc --command ' \
 		xschem set netlist_type spice; \
 		set netlist_dir $(abspath $(XSCHEM_TB_DIR)/simulations); \
@@ -173,6 +186,7 @@ sim-xschem: ## Run TB simulation with Xschem in batch mode (usage: make sim-xsch
 		write_data [save_params] $(abspath $(XSCHEM_TB_DIR)/simulations)/$(TB).save; \
 		xschem netlist \
 	' $(TB).sch
+	test -s $(XSCHEM_TB_DIR)/simulations/$(TB).spice
 	cd $(XSCHEM_TB_DIR)/simulations && ngspice -b $(TB).spice
 .PHONY: sim-xschem
 
@@ -180,8 +194,6 @@ sim-view-xschem: ## Plot Xschem simulation results (usage: make sim-view-xschem 
 	SHOW_PLOTS=1 python3 $(SIM_PLOT_DIR)/$(SCRIPT).py
 .PHONY: sim-view-xschem
 
-# One CACE run for all parameters, so that its summary.md lists every result.
-# One parameter at a time in this order, so that scripts/inverter_tb_ac.csv, which ac_mm_params and ac_mc_params both write, keeps the Monte Carlo data.
 sim-cace: ## Run CACE simulations and collect the summary and result plots
 	cd $(CACE_DIR) && \
 	mkdir -p results/inverter && \
@@ -198,12 +210,21 @@ sim-cace: ## Run CACE simulations and collect the summary and result plots
 	rm -rf _runs _docs netlist
 .PHONY: sim-cace
 
+sim-chipify: ## Run the Chipify corner and mismatch sweeps, write their reports and fail on a missed limit
+	cd $(CHIPIFY_DIR) && chipify-cli --batch datasheets --reports --strict
+.PHONY: sim-chipify
+
+sim-view-chipify: ## Open the Chipify results in its GUI (needs the VNC/X11 desktop)
+	cd $(CHIPIFY_DIR) && chipify
+.PHONY: sim-view-chipify
+
 sim-all: ## Simulate the macro
 	$(MAKE) sim-xschem TB=inverter_tb_ac_ol
 	$(MAKE) sim-xschem TB=inverter_tb_tran
 	$(MAKE) sim-xschem TB=inverter_tb_dc_vout
 	$(MAKE) sim-xschem TB=inverter_top_tb_tran
 	$(MAKE) sim-cace
+	$(MAKE) sim-chipify
 .PHONY: sim-all
 # ================================================================================================
 
@@ -256,7 +277,7 @@ check-boundary: ## Check that the TOP cell layout carries the PR boundary box on
 lef: ## Export LEF from the TOP cell layout using Magic
 	rm -rf $(LEF_DIR)
 	mkdir -p $(LEF_DIR)
-	# the GDS carries no port attributes, and the chip flow takes a pin without a direction for a signal input
+# The GDS carries no port attributes, and the chip flow takes a pin without a direction for a signal input
 	printf '%s\n' \
 		'gds read $(LAY_DIR)/$(TOP).gds' \
 		'load $(TOP)' \
@@ -491,6 +512,27 @@ magic-verify-all: ## Verify all main subcells with Magic (LVS, PEX)
 # ================================================================================================
 
 
+# Via Redundancy and Current Density Targets
+check-via-redundancy: ## Report the single cuts whose failure opens a net of the CELL cell, a report that never fails (usage: make check-via-redundancy [CELL=<cellname>])
+	mkdir -p $(VIA_RPT_DIR)
+	sak-via-redundancy.py -w $(VIA_RPT_DIR) $(LAY_DIR)/$(CELL).$(_GDS_EXT)
+.PHONY: check-via-redundancy
+
+current-view: ## Write the current view final/current/<CELL>.yaml, the average current into each pin, from the testbench CURRENT_TB (usage: make current-view [CELL=<cellname>])
+	$(MAKE) sim-xschem TB=$(CURRENT_TB)
+	mkdir -p $(CURRENT_DIR)
+	sak-current-density.py view -o $(CURRENT_DIR)/$(CELL).yaml --gds $(LAY_DIR)/$(CELL).$(_GDS_EXT) \
+		--source "$(CURRENT_SOURCE)" \
+		--data $(SIM_PLOT_DIR)/data/$(CURRENT_TB).txt
+.PHONY: current-view
+
+check-current-density: ## Check the DC current of the CELL cell against the PDK limits from its current view, a net the screen cannot clear stays unresolved (usage: make check-current-density [CELL=<cellname>])
+	mkdir -p $(CURRENT_RPT_DIR)
+	sak-current-density.py check -w $(CURRENT_RPT_DIR) -v $(CURRENT_DIR)/$(CELL).yaml $(LAY_DIR)/$(CELL).$(_GDS_EXT)
+.PHONY: check-current-density
+# ================================================================================================
+
+
 # Verify, Build and Simulate All Target
 all: ## Generate the layouts (unless LAYOUT_SOURCE=manual), verify, build and simulate the TOP cell
 	$(MAKE) klayout-script-all
@@ -499,20 +541,24 @@ all: ## Generate the layouts (unless LAYOUT_SOURCE=manual), verify, build and si
 	$(MAKE) magic-verify-all
 	$(MAKE) build-top
 	$(MAKE) sim-all
+	$(MAKE) check-via-redundancy
+	$(MAKE) current-view
+	$(MAKE) check-current-density
 .PHONY: all
 # ================================================================================================
 
 
 # Clean Target
-clean: ## Delete all generated files and folders (final, netlists, render, DRC/LVS reports, simulation and CACE outputs)
-	rm -rf $(GDS_DIR) $(LEF_DIR) $(LIB_DIR) $(VH_DIR)
+clean: ## Delete all generated files and folders (final, netlists, render, DRC/LVS reports, simulation, CACE and Chipify outputs)
+	rm -rf $(GDS_DIR) $(LEF_DIR) $(LIB_DIR) $(VH_DIR) $(CURRENT_DIR)
 	rm -rf $(NET_SCH_DIR) $(NET_LAY_DIR) $(NET_PEX_DIR)
 	rm -rf $(RENDER_IMG_DIR)
-	rm -rf $(DRC_RPT_DIR) $(LVS_RPT_DIR)
+	rm -rf $(DRC_RPT_DIR) $(LVS_RPT_DIR) $(VIA_RPT_DIR) $(CURRENT_RPT_DIR)
 	rm -rf $(XSCHEM_SCH_DIR)/simulations $(XSCHEM_TB_DIR)/simulations
 	rm -rf $(SIM_PLOT_DIR)/data $(SIM_PLOT_DIR)/figures $(SIM_PLOT_DIR)/__pycache__
 	rm -rf $(CACE_DIR)/_runs $(CACE_DIR)/_docs $(CACE_DIR)/netlist $(CACE_DIR)/results
 	rm -rf $(CACE_DIR)/templates/simulations
+	rm -rf $(CHIPIFY_DIR)/out
 	rm -rf $(SCRIPTS_DIR)/__pycache__ $(LAY_SCRIPTS_DIR)/__pycache__
 .PHONY: clean
 # ================================================================================================

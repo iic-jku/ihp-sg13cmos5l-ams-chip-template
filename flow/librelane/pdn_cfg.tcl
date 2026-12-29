@@ -202,7 +202,7 @@ add_pdn_connect \
 # Each inverter has its own power ring with the horizontal segments on Metal3 and the vertical segments on Metal4, so TopMetal1 stays free.
 # The top-level TopMetal1 stripes therefore cross the macro and one Metal4 to TopMetal1 connect feeds the ring.
 # A ring that occupied both PDN layers would make pdngen cut every top-level stripe at the macro and leave the ring unfed (PSM-0069).
-# Note: within an inverter's power ring no top-level Metal4 or TopMetal1 power rails are routed.
+# A top-level Metal4 stripe crosses the macro too, unless it would touch a Metal4 shape of the macro, where pdngen cuts it around the macro.
 define_pdn_grid \
     -macro \
     -instances "i_chip_core.inverter1 i_chip_core.inverter2" \

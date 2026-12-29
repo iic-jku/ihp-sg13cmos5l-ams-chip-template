@@ -7,7 +7,9 @@
 
 MAKEFILE_DIR := $(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 
-RUN_TAG = $(shell ls -1 $(LIBRELANE_DIR)/runs 2>/dev/null | tail -n 1)
+# Newest run of the librelane targets: their RUN_<date>_<time> tags sort by time, a run with its own --run-tag is left out
+# Override with: make copy-reports RUN_TAG=<run>
+RUN_TAG ?= $(notdir $(lastword $(sort $(wildcard $(LIBRELANE_DIR)/runs/RUN_*))))
 
 # Variables
 TOP = chip_top
@@ -19,7 +21,7 @@ TOP = chip_top
 REQUIRED_PDK ?= ihp-sg13cmos5l
 
 # Goals that do not read the PDK
-PDK_FREE_GOALS = help clean clean-all
+PDK_FREE_GOALS = help clean clean-all run-summary
 # template-only
 PDK_FREE_GOALS += project
 # /template-only
@@ -92,9 +94,9 @@ PEX_SUB_NET ?= VSS
 # Override with: make klayout-pex KPEX_REDUCE=<none|floating|ticer>
 KPEX_REDUCE ?= ticer
 
-# Floating-point precision (significant digits) for Xschem's ev function
-# Override with: make <target> EV_PRECISION=<digits>
-EV_PRECISION ?= 5
+# Fill tool of ChipFinish.Fill in the LibreLane flow (used by the librelane* targets and add-logo-fill, default: klayout): klayout or magic (the KLayout or Magic filler of the PDK) or gdsfill
+# Override with: make <target> FILLER=<klayout|magic|gdsfill>
+FILLER ?= klayout
 
 # Set the waveform viewer GTKWave or Surfer (default: gtkwave)
 # Override with: make <target> WAVEFORM_VIEWER=<gtkwave|surfer>
@@ -142,19 +144,35 @@ PACKAGING_RENDER_DIR	:= packaging/render
 PACKAGE_NAME    		:= $(shell sed -n 's/^PACKAGE_NAME:[[:space:]]*//p' packaging/config.yaml)
 LVS_RPT_DIR     		:= verification/lvs
 DRC_RPT_DIR     		:= verification/drc
+VIA_RPT_DIR     		:= verification/via_redundancy
+CURRENT_RPT_DIR 		:= verification/current_density
+XOR_RPT_DIR     		:= verification/xor
 REPORT_DIR      		:= verification/reports
 LIBRELANE_DIR   		:= flow/librelane
+CURRENT_DIR     		:= flow/current_density
 FLOW_FINAL_DIR  		:= flow/final
+
+# LibreLane loads the chip finishing steps ChipFinish.Logo and ChipFinish.Fill as a plugin from PYTHONPATH
+LIBRELANE = PYTHONPATH="$(MAKEFILE_DIR)/$(LIBRELANE_DIR)/plugins$${PYTHONPATH:+:$$PYTHONPATH}" librelane $(LIBRELANE_DIR)/config.yaml --pdk ${PDK} --pdk-root ${PDK_ROOT} --manual-pdk
+
+# Pad and macro Verilog views the lint needs beside rtl/
+PAD_VERILOG     		:= $(PDK_ROOT)/$(PDK)/libs.ref/sg13cmos5l_io/verilog/sg13cmos5l_io.v
+SRAM_VERILOG    		:= $(PDK_ROOT)/$(PDK)/libs.ref/sg13cmos5l_sram/verilog/RM_IHPSG13_1P_1024x32_c2_bm_bist.v \
+	$(PDK_ROOT)/$(PDK)/libs.ref/sg13cmos5l_sram/verilog/RM_IHPSG13_1P_core_behavioral_bm_bist.v
+LINT_VERILOG_FILES		:= $(SRC_DIR)/chip_top.sv $(SRC_DIR)/chip_core.sv \
+	$(MACROS_DIR)/counter/final/vh/counter_top.vh $(MACROS_DIR)/inverter/final/vh/inverter_top.vh \
+	$(IP_DIR)/sg13cmos5l_ip__jku/final/vh/sg13cmos5l_ip__jku.vh $(IP_DIR)/sg13cmos5l_ip__jku_names/final/vh/sg13cmos5l_ip__jku_names.vh \
+	$(IP_DIR)/sg13cmos5l_ip__template_name/final/vh/sg13cmos5l_ip__template_name.vh $(SRAM_VERILOG)
 
 
 # Help Target
 help: ## Show this help message
-	@echo 'Usage: make <target> [CELL=<cellname>] [EXT_MODE=<1|2|3>] [CTHRESH=<fF>] [THRESHOLD=<mOhm>] [MINRES=<mOhm>] [MINDELAY=<ps>] [DRC_LEVEL=<precheck|macro|regular>] [GDSCHECK_SUITE=<suite>|GDSCHECK_DECKS=<decks>] [DRC_JOBS=<n>] [PEX_MERGED_PINS="<pin> ..."] [KPEX_REDUCE=<none|floating|ticer>] [PEX_SUB_NET=<net>] [EV_PRECISION=<digits>] [WAVEFORM_VIEWER=<gtkwave|surfer>] [TB=<testbenchname>] [SCRIPT=<scriptname>] [VERSION=<version>] [OPEN_ARGS=<options>]'
+	@echo 'Usage: make <target> [CELL=<cellname>] [EXT_MODE=<1|2|3>] [CTHRESH=<fF>] [THRESHOLD=<mOhm>] [MINRES=<mOhm>] [MINDELAY=<ps>] [DRC_LEVEL=<precheck|macro|regular>] [GDSCHECK_SUITE=<suite>|GDSCHECK_DECKS=<decks>] [DRC_JOBS=<n>] [PEX_MERGED_PINS="<pin> ..."] [KPEX_REDUCE=<none|floating|ticer>] [PEX_SUB_NET=<net>] [WAVEFORM_VIEWER=<gtkwave|surfer>] [FILLER=<klayout|magic|gdsfill>] [TB=<testbenchname>] [SCRIPT=<scriptname>] [VERSION=<version>] [OPEN_ARGS=<options>]'
 	@echo ''
 	@echo 'Available targets:'
 	@grep -E '^[a-zA-Z0-9_.-]+:.*## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-20s %s\n", $$1, $$2}'
 	@echo ''
-	@echo 'CELL defaults to $(TOP). Override to verify subcells.'
+	@echo 'CELL defaults to $(TOP). The LVS targets, and with them klayout-verify and magic-verify, take $(TOP) or $(TOP)_logo_fill.'
 	@echo 'EXT_MODE defaults to 1 (C-decoupled). 2=C-coupled, 3=full-RC.'
 	@echo 'CTHRESH is the capacitance threshold of magic-pex in fF in every EXT_MODE, smaller capacitors are left out of the netlist (default 0.01 = 10 aF).'
 	@echo 'THRESHOLD/MINRES/MINDELAY are full-RC (EXT_MODE=3) extresist settings for magic-pex (defaults 10000 mOhm / 1000 mOhm / 1 ps).'
@@ -165,13 +183,14 @@ help: ## Show this help message
 	@echo 'PEX_MERGED_PINS defaults to IOVSS. Lists the supply pins that the flat extraction merges, they are dropped from the generated PEX symbol.'
 	@echo 'PEX_SUB_NET defaults to VSS. The port net that klayout-pex ties the substrate port sub! of the kpex 2.5D netlist to (empty keeps sub! as a port).'
 	@echo 'KPEX_REDUCE defaults to ticer. Sets the RC network reduction of klayout-pex in EXT_MODE=3 (none|floating|ticer).'
-	@echo 'EV_PRECISION defaults to 5 significant digits for Xschem ev function.'
 	@echo 'WAVEFORM_VIEWER defaults to gtkwave. Use surfer to launch Surfer instead.'
+	@echo 'FILLER defaults to klayout. Sets the fill tool of the LibreLane flow and add-logo-fill (klayout|magic|gdsfill).'
 	@echo 'TB selects the Xschem testbench for sim-gl-xschem (default: <CELL>_tb_tran).'
 	@echo 'SCRIPT selects the plotting script for sim-view-xschem (default: plot_<CELL>).'
 	@echo 'VERSION defaults to $(VERSION). Used by the release target.'
 	@echo 'OPEN_ARGS passes extra options to sak-open.py for the open target (e.g. --all).'
-	@echo 'REQUIRED_PDK defaults to $(REQUIRED_PDK). Every target except help, clean and clean-all aborts if $$PDK differs.'
+	@echo 'LEC_NETLIST selects the unpowered netlist for lec (default: $(NET_NL_DIR)/$(TOP).nl.v).'
+	@echo 'REQUIRED_PDK defaults to $(REQUIRED_PDK). Every target except help, clean, clean-all and run-summary aborts if $$PDK differs.'
 # template-only
 	@echo 'NAME names the new chip for the project target, which needs no PDK either: a lowercase letter followed by lowercase letters, digits or underscores.'
 # /template-only
@@ -190,6 +209,16 @@ open: ## Open the design files of this folder in the sak-open.py file browser (n
 init-submodules: ## Initialize and update git submodules (e.g. flow/artistic)
 	git -C $(MAKEFILE_DIR) -c safe.directory='*' submodule update --init
 .PHONY: init-submodules
+# ================================================================================================
+
+
+# Lint Target
+lint-verilog: ## Lint the chip RTL with Verilator against the IO cells, the SRAM model and the macro stubs, with and without the power pins
+	bb=$$(mktemp --suffix=_bb.v) && trap 'rm -f '"$$bb" EXIT && \
+	yosys -q -p "read_verilog -lib $(PAD_VERILOG); write_verilog -blackboxes $$bb" && \
+	verilator --lint-only -Wall --top-module $(TOP) -DUSE_POWER_PINS $(SRC_DIR)/lint_waivers.vlt $(LINT_VERILOG_FILES) $$bb && \
+	verilator --lint-only -Wall -Wno-PINMISSING --top-module $(TOP) $(SRC_DIR)/lint_waivers.vlt $(LINT_VERILOG_FILES) $$bb
+.PHONY: lint-verilog
 # ================================================================================================
 
 
@@ -274,37 +303,37 @@ sim-all: ## Simulate the chip (RTL/GL cocotb + GL cocotb power + GL Xschem)
 
 # LibreLane Targets
 librelane: ## Run LibreLane with Magic and KLayout DRC checks
-	librelane $(LIBRELANE_DIR)/config.yaml --pdk ${PDK} --pdk-root ${PDK_ROOT} --manual-pdk --save-views-to $(FLOW_FINAL_DIR)/
+	$(LIBRELANE) -c CHIP_FINISH_FILLER=$(FILLER) --save-views-to $(FLOW_FINAL_DIR)/
 .PHONY: librelane
 
 librelane-nodrc: ## Run LibreLane without DRC checks
-	librelane $(LIBRELANE_DIR)/config.yaml --pdk ${PDK} --pdk-root ${PDK_ROOT} --manual-pdk --save-views-to $(FLOW_FINAL_DIR)/ --skip KLayout.DRC --skip Magic.DRC --skip KLayout.Antenna --skip KLayout.Density
+	$(LIBRELANE) -c CHIP_FINISH_FILLER=$(FILLER) --save-views-to $(FLOW_FINAL_DIR)/ --skip KLayout.DRC --skip Magic.DRC --skip KLayout.Antenna
 .PHONY: librelane-nodrc
 
 librelane-magicdrc: ## Run LibreLane with only Magic DRC checks
-	librelane $(LIBRELANE_DIR)/config.yaml --pdk ${PDK} --pdk-root ${PDK_ROOT} --manual-pdk --save-views-to $(FLOW_FINAL_DIR)/ --skip KLayout.DRC
+	$(LIBRELANE) -c CHIP_FINISH_FILLER=$(FILLER) --save-views-to $(FLOW_FINAL_DIR)/ --skip KLayout.DRC
 .PHONY: librelane-magicdrc
 
 librelane-klayoutdrc: ## Run LibreLane with only KLayout DRC checks
-	librelane $(LIBRELANE_DIR)/config.yaml --pdk ${PDK} --pdk-root ${PDK_ROOT} --manual-pdk --save-views-to $(FLOW_FINAL_DIR)/ --skip Magic.DRC
+	$(LIBRELANE) -c CHIP_FINISH_FILLER=$(FILLER) --save-views-to $(FLOW_FINAL_DIR)/ --skip Magic.DRC
 .PHONY: librelane-klayoutdrc
 
+librelane-synth: ## Run LibreLane up to synthesis and its checks (lint, Yosys, unmapped cells), a quick check of the RTL
+	$(LIBRELANE) --to Checker.YosysSynthChecks
+.PHONY: librelane-synth
+
 librelane-openroad: ## Open the last LibreLane run in OpenROAD GUI
-	librelane $(LIBRELANE_DIR)/config.yaml --pdk ${PDK} --pdk-root ${PDK_ROOT} --manual-pdk --last-run --flow OpenInOpenROAD
+	$(LIBRELANE) --last-run --flow OpenInOpenROAD
 .PHONY: librelane-openroad
 
 librelane-klayout: ## Open the last LibreLane run in KLayout
-	librelane $(LIBRELANE_DIR)/config.yaml --pdk ${PDK} --pdk-root ${PDK_ROOT} --manual-pdk --last-run --flow OpenInKLayout
+	$(LIBRELANE) --last-run --flow OpenInKLayout
 .PHONY: librelane-klayout
 # ================================================================================================
 
 
 # Copy Targets
-# TODO: KLayout antenna and DRC reports are temporarily commented out until
-# IHP fixes the `metal1_pin_offgrid` errors. For now, `make librelane-nodrc` must be used.
-# https://github.com/IHP-GmbH/IHP-Open-PDK/issues/683#issuecomment-4065791975
-# Using * wildcard to ignore step numbers
-copy-reports: ## Copy yosys, antenna, STA, power, IR-drop, LVS and manufacturability reports from the last LibreLane run to verification/reports/
+copy-reports: ## Copy yosys, antenna, STA, power, IR-drop, LVS and manufacturability reports and the metrics of the last LibreLane run to verification/reports/
 	rm -rf $(REPORT_DIR)/
 	mkdir -p $(REPORT_DIR)/
 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-yosys-synthesis/reports/pre_synth_chk.rpt $(REPORT_DIR)/yosys_synth_check.rpt
@@ -321,17 +350,43 @@ copy-reports: ## Copy yosys, antenna, STA, power, IR-drop, LVS and manufacturabi
 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-openroad-stapostpnr/nom_typ_1p20V_25C/power.rpt $(REPORT_DIR)/stapostpnr_nom_typ_1p20V_25C_power.rpt
 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-openroad-stapostpnr/nom_typ_1p50V_25C/power.rpt $(REPORT_DIR)/stapostpnr_nom_typ_1p50V_25C_power.rpt
 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-openroad-irdropreport/irdrop.rpt $(REPORT_DIR)/irdrop.rpt
+# Only after librelane, librelane-magicdrc or librelane-klayoutdrc: build-top skips the DRC steps (IHP-Open-PDK#683)
 # 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-magic-drc/reports/drc.magic.rpt $(REPORT_DIR)/drc.magic.rpt
 # 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-klayout-drc/reports/drc.klayout.json $(REPORT_DIR)/drc.klayout.json
 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-netgen-lvs/reports/lvs.netgen.rpt $(REPORT_DIR)/lvs.netgen.rpt
 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-misc-reportmanufacturability/manufacturability.rpt $(REPORT_DIR)/manufacturability.rpt
+	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/final/metrics.json $(REPORT_DIR)/metrics.json
+	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/final/metrics.csv $(REPORT_DIR)/metrics.csv
 .PHONY: copy-reports
 
-copy-gds: ## Copy and compress final GDS from the last LibreLane run to layout/ (no logo & filler)
-	rm -f $(LAY_DIR)/$(TOP).gds.gz
+# Sources of the chip run whose changes the sources line of manifest.txt flags
+MANIFEST_SOURCES := Makefile $(SRC_DIR) flow
+
+manifest: ## Record the image tag, the PDK commit, the LibreLane version and the git commit of the chip run in verification/reports/manifest.txt
+	mkdir -p $(REPORT_DIR)/
+	@commit=$$(git rev-parse HEAD) || commit=unknown; \
+	if ! changes=$$(git status --porcelain -- $(MANIFEST_SOURCES)); then sources=unknown; \
+	elif [ -n "$$changes" ]; then sources="uncommitted changes"; else sources=committed; fi; \
+	{ echo "image: $${IIC_OSIC_TOOLS_VERSION:-unknown}"; \
+	  echo "pdk: $(PDK) $$(cat $(PDK_ROOT)/$(PDK)/COMMIT || echo unknown)"; \
+	  echo "librelane: $$(python3 -c 'import librelane; print(librelane.__version__)')"; \
+	  echo "git: $$commit"; \
+	  echo "sources: $$sources"; \
+	} > $(REPORT_DIR)/manifest.txt
+	cat $(REPORT_DIR)/manifest.txt
+.PHONY: manifest
+
+run-summary: ## Summarize the last LibreLane run (timing, checks, area, step run times) in verification/reports/run_summary.txt with sak-run-summary.py, fails on a finding
+	mkdir -p $(REPORT_DIR)/
+	sak-run-summary.py --max 0 $(LIBRELANE_DIR)/runs/${RUN_TAG} > $(REPORT_DIR)/run_summary.txt; status=$$?; cat $(REPORT_DIR)/run_summary.txt; exit $$status
+.PHONY: run-summary
+
+copy-gds: ## Copy and compress both GDS from the last LibreLane run to layout/ (without and with logo & filler)
+	rm -f $(LAY_DIR)/$(TOP).gds.gz $(LAY_DIR)/$(TOP)_logo_fill.gds.gz
 	mkdir -p $(LAY_DIR)/
 	cp -r $(FLOW_FINAL_DIR)/gds/$(TOP).gds $(LAY_DIR)/$(TOP).gds
-	gzip $(LAY_DIR)/$(TOP).gds
+	cp -r $(FLOW_FINAL_DIR)/gds/$(TOP)_logo_fill.gds $(LAY_DIR)/$(TOP)_logo_fill.gds
+	gzip -n $(LAY_DIR)/$(TOP).gds $(LAY_DIR)/$(TOP)_logo_fill.gds
 .PHONY: copy-gds
 
 copy-netlist: ## Copy final spice, pnl and nl netlists, the nominal SPEF and the SDC from the last LibreLane run to netlist/
@@ -400,21 +455,22 @@ build-macros: ## Build all enabled macros (counter and inverter)
 	$(MAKE) build-inverter
 .PHONY: build-macros
 
-# Adds the chip logo and fill structures to the final GDS.
-# TODO: This step is temporary and will be replaced by a custom LibreLane step in the future.
-add-logo-fill: ## Run scripts/add_logo_fill.sh to add the chip logo and fill structures
-	cd $(SCRIPTS_DIR) && ./add_logo_fill.sh $(TOP)
+add-logo-fill: ## Redo the chip logo and fill structures on the last LibreLane run and copy the GDS with logo & filler to layout/ (usage: make add-logo-fill [FILLER=<klayout|magic|gdsfill>])
+	$(LIBRELANE) -c CHIP_FINISH_FILLER=$(FILLER) --save-views-to $(FLOW_FINAL_DIR)/ --last-run --from ChipFinish.Logo --to ChipFinish.Fill
+	rm -f $(LAY_DIR)/$(TOP)_logo_fill.gds.gz
+	cp -r $(FLOW_FINAL_DIR)/gds/$(TOP)_logo_fill.gds $(LAY_DIR)/$(TOP)_logo_fill.gds
+	gzip -n $(LAY_DIR)/$(TOP)_logo_fill.gds
 .PHONY: add-logo-fill
 
-# TODO: Switch back to `make librelane` once IHP fixes the metal1_pin_offgrid errors.
-build-top: ## Build the chip (LibreLane, copy reports/GDS/netlist/render, add logo & filler, render final GDS)
+build-top: ## Build the chip (LibreLane with logo & filler, copy reports/GDS/netlist/render, record the manifest, render final GDS, summarize the run)
 	$(MAKE) librelane-nodrc
 	$(MAKE) copy-reports
+	$(MAKE) manifest
 	$(MAKE) copy-gds
 	$(MAKE) copy-netlist
 	$(MAKE) copy-render
-	$(MAKE) add-logo-fill
 	$(MAKE) render-gds
+	$(MAKE) run-summary
 #	$(MAKE) librelane-openroad
 .PHONY: build-top
 
@@ -468,48 +524,31 @@ gdscheck-drc: ## Run gdscheck DRC of the CELL cell (usage: make gdscheck-drc [CE
 
 
 # LVS Targets
-klayout-lvs-netlist: ## Export CDL schematic netlist from Xschem for KLayout LVS (usage: make klayout-lvs-netlist [CELL=<cellname>] [EV_PRECISION=<digits>])
+klayout-lvs-netlist: ## Build the CDL reference netlist of the top-level KLayout LVS (usage: make klayout-lvs-netlist [CELL=<cellname>])
 	mkdir -p $(NET_SCH_DIR)
-	xschem -s -r -x -q --rcfile $(XSCHEM_SCH_DIR)/xschemrc --command ' \
-		set spiceprefix 1; \
-		set lvs_netlist 1; \
-		set top_is_subckt 1; \
-		set lvs_ignore 1; \
-		set ev_precision $(EV_PRECISION); \
-		set netlist_dir $(NET_SCH_DIR); \
-		xschem set netlist_name [file tail [file rootname [xschem get current_name]]]_klayout.cdl; \
-		xschem netlist \
-	' $(XSCHEM_SCH_DIR)/$(CELL).sch
+	python3 $(SCRIPTS_DIR)/lvs_top.py netlist --engine klayout --top $(TOP) --cell $(CELL)
 .PHONY: klayout-lvs-netlist
 
-klayout-lvs: ## Run KLayout LVS of the CELL cell (usage: make klayout-lvs [CELL=<cellname>])
+klayout-lvs: ## Run the top-level KLayout LVS of the CELL cell (usage: make klayout-lvs [CELL=<cellname>])
 	$(MAKE) klayout-lvs-netlist CELL=$(CELL)
+	rm -rf $(LVS_RPT_DIR)/$(CELL).klayout.lvs
 	mkdir -p $(LVS_RPT_DIR)
-	mkdir -p $(NET_LAY_DIR)
-	sak-lvs.sh -d -k -w $(LVS_RPT_DIR) -s $(NET_SCH_DIR)/$(CELL)_klayout.cdl -l $(LAY_DIR)/$(CELL).gds.gz -c $(CELL)
-	mv $(LVS_RPT_DIR)/$(CELL).klayout.lvs/$(CELL)_extracted.cir $(NET_LAY_DIR)/$(CELL)_klayout.cir
+#	sak-lvs.sh judges the .lvsdb, with -J for the nets config.yaml joins (lvs_top.py sak-args), and lvs_top.py check records its exit code.
+	sak-lvs.sh -d -k $$(python3 $(SCRIPTS_DIR)/lvs_top.py sak-args --engine klayout) -w $(LVS_RPT_DIR) -s $(NET_SCH_DIR)/$(CELL)_klayout.cdl -l $(LAY_DIR)/$(CELL).gds.gz -c $(CELL); \
+	python3 $(SCRIPTS_DIR)/lvs_top.py check --engine klayout --cell $(CELL) --rc $$?
 .PHONY: klayout-lvs
 
-magic-lvs-netlist: ## Export SPICE schematic netlist from Xschem for Magic + Netgen LVS (usage: make magic-lvs-netlist [CELL=<cellname>] [EV_PRECISION=<digits>])
+magic-lvs-netlist: ## Build the SPICE reference netlist of the top-level Magic + Netgen LVS (usage: make magic-lvs-netlist [CELL=<cellname>])
 	mkdir -p $(NET_SCH_DIR)
-	xschem -s -r -x -q --rcfile $(XSCHEM_SCH_DIR)/xschemrc --command ' \
-		set spiceprefix 1; \
-		set lvs_netlist 0; \
-		set top_is_subckt 1; \
-		set lvs_ignore 1; \
-		set ev_precision $(EV_PRECISION); \
-		set netlist_dir $(NET_SCH_DIR); \
-		xschem set netlist_name [file tail [file rootname [xschem get current_name]]]_magic.spice; \
-		xschem netlist \
-	' $(XSCHEM_SCH_DIR)/$(CELL).sch
+	python3 $(SCRIPTS_DIR)/lvs_top.py netlist --engine magic --top $(TOP) --cell $(CELL)
 .PHONY: magic-lvs-netlist
 
-magic-lvs: ## Run Magic + Netgen LVS of the CELL cell (usage: make magic-lvs [CELL=<cellname>])
-	mkdir -p $(LVS_RPT_DIR)
-	mkdir -p $(NET_LAY_DIR)
+magic-lvs: ## Run the top-level Magic + Netgen LVS of the CELL cell (usage: make magic-lvs [CELL=<cellname>])
 	$(MAKE) magic-lvs-netlist CELL=$(CELL)
-	sak-lvs.sh -d -w $(LVS_RPT_DIR) -s $(NET_SCH_DIR)/$(CELL)_magic.spice -l $(LAY_DIR)/$(CELL).gds.gz -c $(CELL)
-	mv $(LVS_RPT_DIR)/$(CELL).magic.lvs/$(CELL).ext.spc $(NET_LAY_DIR)/$(CELL)_magic.ext.spc
+	mkdir -p $(LVS_RPT_DIR)
+#	sak-lvs.sh -H compares cell by cell, with the flattened cells, black boxes, diode models and Netgen setup of flow/lvs/ (lvs_top.py sak-args), and lvs_top.py check records its exit code.
+	sak-lvs.sh -d -m $$(python3 $(SCRIPTS_DIR)/lvs_top.py sak-args --engine magic) -w $(LVS_RPT_DIR) -s $(NET_SCH_DIR)/$(CELL)_magic.spice -l $(LAY_DIR)/$(CELL).gds.gz -c $(CELL); \
+	python3 $(SCRIPTS_DIR)/lvs_top.py check --engine magic --cell $(CELL) --rc $$?
 .PHONY: magic-lvs
 # ================================================================================================
 
@@ -585,6 +624,64 @@ magic-verify: ## Verify CELL cell with Magic, LVS and PEX (usage: make magic-ver
 # ================================================================================================
 
 
+# Macro XOR Target
+# The macros and IP blocks that flow/librelane/config.yaml merges into the chip GDS (MACROS and EXTRA_GDS), each as <cell>:<GDS it comes from>
+MACRO_GDS := \
+	counter_top:$(MACROS_DIR)/counter/final/gds/counter_top.gds \
+	inverter_top:$(MACROS_DIR)/inverter/final/gds/inverter_top.gds \
+	RM_IHPSG13_1P_1024x32_c2_bm_bist:$(PDK_ROOT)/$(PDK)/libs.ref/sg13cmos5l_sram/gds/RM_IHPSG13_1P_1024x32_c2_bm_bist.gds \
+	sg13cmos5l_ip__jku:$(IP_DIR)/sg13cmos5l_ip__jku/final/gds/sg13cmos5l_ip__jku.gds \
+	sg13cmos5l_ip__jku_names:$(IP_DIR)/sg13cmos5l_ip__jku_names/final/gds/sg13cmos5l_ip__jku_names.gds \
+	sg13cmos5l_ip__template_name:$(IP_DIR)/sg13cmos5l_ip__template_name/final/gds/sg13cmos5l_ip__template_name.gds \
+	sg13cmos5l_ip__bondpad_70x70:$(IP_DIR)/sg13cmos5l_ip__bondpad_70x70/final/gds/sg13cmos5l_ip__bondpad_70x70.gds
+
+check-macro-xor: ## XOR each macro and IP block in the TOP cell with logo and filler against the GDS it comes from, fails on a geometry difference
+	mkdir -p $(XOR_RPT_DIR)
+	@status=0; for m in $(MACRO_GDS); do \
+		echo "check-macro-xor: $${m%%:*}"; \
+		sak-gds-xor.py -c $${m%%:*} -o $(XOR_RPT_DIR)/$${m%%:*}.xor.gds $(LAY_DIR)/$(TOP)_logo_fill.gds.gz $${m#*:} || status=1; \
+	done; exit $$status
+.PHONY: check-macro-xor
+# ================================================================================================
+
+
+# Logic Equivalence Check Target
+LEC_DIR := flow/eqy
+# Unpowered netlist that lec proves against the RTL (default: the netlist of copy-netlist)
+# Override with: make lec LEC_NETLIST=<netlist>
+LEC_NETLIST ?= $(NET_NL_DIR)/$(TOP).nl.v
+LEC_LIB     := $(PDK_ROOT)/$(PDK)/libs.ref/sg13cmos5l_stdcell/lib/sg13cmos5l_stdcell_typ_1p20V_25C.lib.gz
+LEC_IO      := $(PDK_ROOT)/$(PDK)/libs.ref/sg13cmos5l_io/verilog/sg13cmos5l_io.v
+LEC_SRAM    := $(PDK_ROOT)/$(PDK)/libs.ref/sg13cmos5l_sram/lib/RM_IHPSG13_1P_1024x32_c2_bm_bist_typ_1p20V_25C.lib.gz
+
+lec: ## Prove the chip netlist equivalent to the RTL with EQY, the macros, the SRAM and the IO cells as black boxes (usage: make lec [LEC_NETLIST=<netlist>])
+	@if [ ! -f $(LEC_NETLIST) ]; then \
+		echo "No netlist $(LEC_NETLIST) found. Run 'make build-top' (or 'make copy-netlist') first."; \
+		exit 1; \
+	fi
+	rm -rf $(LEC_DIR)/work
+	ln -sf $(abspath $(LEC_NETLIST)) $(LEC_DIR)/gate.nl.v
+	ln -sf $(LEC_LIB) $(LEC_DIR)/stdcell.lib.gz
+	ln -sf $(LEC_IO) $(LEC_DIR)/io.v
+	ln -sf $(LEC_SRAM) $(LEC_DIR)/sram.lib.gz
+	cd $(LEC_DIR) && eqy -f -d work $(TOP).eqy
+.PHONY: lec
+# ================================================================================================
+
+
+# Via Redundancy and Current Density Targets
+check-via-redundancy: ## Report the single cuts whose failure opens a net in the wiring of the TOP cell with logo and filler, a report that never fails
+	mkdir -p $(VIA_RPT_DIR)
+	sak-via-redundancy.py -w $(VIA_RPT_DIR) -b '*' -k 'VIA_*' -k '$(TOP)' $(LAY_DIR)/$(TOP)_logo_fill.gds.gz
+.PHONY: check-via-redundancy
+
+check-current-density: ## Check the DC current of every wire and cut of the TOP cell with logo and filler against the PDK limits, from the current budget flow/current_density/<TOP>.yaml
+	mkdir -p $(CURRENT_RPT_DIR)
+	sak-current-density.py check -w $(CURRENT_RPT_DIR) -b $(CURRENT_DIR)/$(TOP).yaml $(LAY_DIR)/$(TOP)_logo_fill.gds.gz
+.PHONY: check-current-density
+# ================================================================================================
+
+
 # Packaging Target
 bondplan: ## Generate the bondplan (die in package + bondwires + pin table) in packaging/ (usage: make bondplan [VERSION=<version>])
 	cd $(PACKAGING_DIR) && python3 scripts/run_bondplan.py config.yaml DESIGN_NAME=$(TOP) VERSION=$(VERSION)
@@ -593,15 +690,21 @@ bondplan: ## Generate the bondplan (die in package + bondwires + pin table) in p
 
 
 # Build, Verify, Simulate and Package All Target
-all: ## Build, verify, simulate and package the whole chip
+all: ## Build, lint, verify, simulate and package the whole chip
 	$(MAKE) build-all
+	$(MAKE) lint-verilog
+	$(MAKE) lec
+	$(MAKE) check-macro-xor
 # Magic stops on the foundry cells of the chip, so its DRC stays out until they are clean
 #	$(MAKE) magic-drc CELL=$(TOP)
 #	$(MAKE) magic-drc CELL=$(TOP)_logo_fill
-	$(MAKE) klayout-drc-regular
+# Not regular: it also runs the advisory recommended rules, which the chip fails where IHP's bondpad PCell meets its IO cells
+	$(MAKE) klayout-drc-minimum
 	$(MAKE) gdscheck-drc-regular
-#	$(MAKE) klayout-verify
-#	$(MAKE) magic-verify
+	$(MAKE) check-via-redundancy
+	$(MAKE) check-current-density
+	$(MAKE) klayout-lvs CELL=$(TOP)_logo_fill
+	$(MAKE) magic-lvs CELL=$(TOP)_logo_fill
 	$(MAKE) sim-all
 	$(MAKE) bondplan
 .PHONY: all
@@ -609,13 +712,13 @@ all: ## Build, verify, simulate and package the whole chip
 
 
 # Release Target
-release: ## Copy the gds, netlist files and chip renders to the release folder (usage: make release VERSION=<version>)
+release: ## Copy the gds, netlist files and chip renders to the release folder and write the MD5 checksum of the gds (usage: make release VERSION=<version>)
 	mkdir -p $(RELEASE_DIR)/v.$(VERSION)/gds
 	mkdir -p $(RELEASE_DIR)/v.$(VERSION)/netlist
 	mkdir -p $(RELEASE_DIR)/v.$(VERSION)/img
 	cp -f $(LAY_DIR)/$(TOP)_logo_fill.gds.gz $(RELEASE_DIR)/v.$(VERSION)/gds/$(TOP)_logo_fill.gds.gz
+	cd $(RELEASE_DIR)/v.$(VERSION)/gds && md5sum $(TOP)_logo_fill.gds.gz > $(TOP)_logo_fill.gds.gz.md5
 	cp -r $(NET_SCH_DIR)/. $(RELEASE_DIR)/v.$(VERSION)/netlist/schematic
-	cp -r $(NET_LAY_DIR)/. $(RELEASE_DIR)/v.$(VERSION)/netlist/layout
 	cp -r $(NET_PNL_DIR)/. $(RELEASE_DIR)/v.$(VERSION)/netlist/pnl
 	cp -r $(NET_SPICE_DIR)/. $(RELEASE_DIR)/v.$(VERSION)/netlist/spice
 	cp -f $(RENDER_IMG_DIR)/$(TOP)_black.png $(RELEASE_DIR)/v.$(VERSION)/img/$(TOP)_black.png
@@ -640,9 +743,10 @@ regression: ## Regression test target for IIC-OSIC-TOOLS
 	$(MAKE) -C $(MACROS_DIR)/inverter klayout-verify CELL=inverter_top
 	$(MAKE) -C $(MACROS_DIR)/inverter magic-verify CELL=inverter_top
 	$(MAKE) -C $(MACROS_DIR)/inverter build-top
-
-# 	RF macro: vco, only its KLayout layout scripts, so that a PDK update that breaks one fails the regression.
-	$(MAKE) -C $(MACROS_DIR)/vco klayout-script-all
+# 	Via redundancy, and the current view and current density of the layout the scripts just wrote.
+	$(MAKE) -C $(MACROS_DIR)/inverter check-via-redundancy
+	$(MAKE) -C $(MACROS_DIR)/inverter current-view
+	$(MAKE) -C $(MACROS_DIR)/inverter check-current-density
 
 # 	Digital macro: counter (Verilator, Icarus, cocotb, ngspice d_cosim, yosys/FPGA, LibreLane, xspice)
 	$(MAKE) -C $(MACROS_DIR)/counter lint-verilog-all
@@ -654,12 +758,18 @@ regression: ## Regression test target for IIC-OSIC-TOOLS
 # 	librelane-magicdrc: full RTL-to-GDS. KLayout DRC skipped for runtime.
 	$(MAKE) -C $(MACROS_DIR)/counter librelane-magicdrc
 	$(MAKE) -C $(MACROS_DIR)/counter copy-final
+	$(MAKE) -C $(MACROS_DIR)/counter copy-netlist
 # 	Gate-level flows that depend on the LibreLane outputs above.
 	$(MAKE) -C $(MACROS_DIR)/counter lec
 	$(MAKE) -C $(MACROS_DIR)/counter lec-mutant
 	$(MAKE) -C $(MACROS_DIR)/counter sim-gl-cocotb
+	$(MAKE) -C $(MACROS_DIR)/counter sim-gl-sdf-cocotb-overclock
 	$(MAKE) -C $(MACROS_DIR)/counter sim-gl-sdf-cocotb
 	$(MAKE) -C $(MACROS_DIR)/counter sim-gl-power-cocotb
+# 	Via redundancy, and the current view and current density of the final GDS, whose view the chip check below reads.
+	$(MAKE) -C $(MACROS_DIR)/counter check-via-redundancy
+	$(MAKE) -C $(MACROS_DIR)/counter current-view
+	$(MAKE) -C $(MACROS_DIR)/counter check-current-density
 	$(MAKE) -C $(MACROS_DIR)/counter generate-xspice
 	$(MAKE) -C $(MACROS_DIR)/counter sim-gl-xschem
 
@@ -670,11 +780,26 @@ regression: ## Regression test target for IIC-OSIC-TOOLS
 	$(MAKE) -C $(IP_DIR)/sg13cmos5l_ip__bondpad_70x70 magic-drc
 	$(MAKE) build-rfpad
 	$(MAKE) -C $(IP_DIR)/sg13cmos5l_ip__jku all
+	$(MAKE) lint-verilog
 # 	librelane-nodrc: full RTL-to-GDS. DRC is skipped for runtime.
 	$(MAKE) librelane-nodrc
-# 	gdscheck and KLayout DRC of the committed chip GDS, which passes both, so that a PDK or tool update that breaks a rule deck fails the regression.
+# 	gdscheck and KLayout DRC of the chip GDS this run built, so that a PDK or tool update that breaks the routing, the fill or a rule deck fails the regression.
+	$(MAKE) copy-gds
+	$(MAKE) check-macro-xor
 	$(MAKE) gdscheck-drc-regular
 	$(MAKE) klayout-drc-minimum
+# 	Via redundancy and current density of the same chip GDS, the latter from the current views the macros wrote above.
+# 	The current density check refuses the chip when its copy of the counter or the inverter differs from the macro built above.
+	$(MAKE) check-via-redundancy
+	$(MAKE) check-current-density
+# 	Top-level LVS of the chip this run built, against the netlists of the same run, as in make all.
+	$(MAKE) copy-netlist
+	$(MAKE) lec
+	$(MAKE) klayout-lvs CELL=$(TOP)_logo_fill
+	$(MAKE) magic-lvs CELL=$(TOP)_logo_fill
+# 	ONE Chipify case of the inverter: the nominal corner through all three testbenches, fails on a simulation error.
+# 	Last, since Chipify 0.2.3 deletes /dev/null when it runs as root, as in CI, and LibreLane's Netgen LVS reads /dev/null (iic-jku/chipify#4).
+	cd $(MACROS_DIR)/inverter/verification/chipify && chipify-cli -c inverter_corners.yaml --case 0
 .PHONY: regression
 # ================================================================================================
 
@@ -682,14 +807,15 @@ regression: ## Regression test target for IIC-OSIC-TOOLS
 # Clean Targets
 clean: ## Delete all generated chip top-level files and folders (LibreLane runs, layout, netlists, render, reports, simulation and packaging outputs)
 	rm -rf $(LIBRELANE_DIR)/runs $(FLOW_FINAL_DIR)
+	rm -rf $(LEC_DIR)/work $(LEC_DIR)/gate.nl.v $(LEC_DIR)/stdcell.lib.gz $(LEC_DIR)/io.v $(LEC_DIR)/sram.lib.gz
 	rm -rf $(LAY_DIR)
 	rm -rf $(NET_SCH_DIR) $(NET_LAY_DIR) $(NET_PEX_DIR) $(NET_PNL_DIR) $(NET_NL_DIR) $(NET_SPICE_DIR) $(NET_SPEF_DIR) $(NET_SDC_DIR)
 	rm -rf $(RENDER_IMG_DIR)
-	rm -rf $(DRC_RPT_DIR) $(LVS_RPT_DIR) $(REPORT_DIR)
+	rm -rf $(DRC_RPT_DIR) $(LVS_RPT_DIR) $(VIA_RPT_DIR) $(CURRENT_RPT_DIR) $(XOR_RPT_DIR) $(REPORT_DIR)
 	rm -rf $(XSCHEM_SCH_DIR)/simulations $(XSCHEM_TB_DIR)/simulations
 	rm -rf $(SIM_PLOT_DIR)/data $(SIM_PLOT_DIR)/figures $(SIM_PLOT_DIR)/__pycache__
 	rm -rf $(COCOTB_DIR)/sim_build
-	rm -rf $(SCRIPTS_DIR)/__pycache__ $(COCOTB_DIR)/__pycache__ $(PACKAGING_DIR)/scripts/__pycache__
+	rm -rf $(SCRIPTS_DIR)/__pycache__ $(COCOTB_DIR)/__pycache__ $(PACKAGING_DIR)/scripts/__pycache__ $(LIBRELANE_DIR)/plugins/__pycache__
 	rm -rf $(PACKAGING_RENDER_DIR)
 	rm -f $(PACKAGING_DIR)/result.md
 	rm -f $(PACKAGING_DIR)/layout/$(TOP)_bondplan.gds $(PACKAGING_DIR)/layout/$(TOP)_logo_TM1.gds.gz

@@ -3,7 +3,9 @@
 
 MAKEFILE_DIR := $(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 
-RUN_TAG = $(shell ls -1 $(LIBRELANE_DIR)/runs 2>/dev/null | tail -n 1)
+# Newest run of the librelane targets: their RUN_<date>_<time> tags sort by time, a run with its own --run-tag is left out
+# Override with: make copy-reports RUN_TAG=<run>
+RUN_TAG ?= $(notdir $(lastword $(sort $(wildcard $(LIBRELANE_DIR)/runs/RUN_*))))
 
 # Variables
 TOP = counter_top
@@ -15,7 +17,7 @@ TOP = counter_top
 REQUIRED_PDK ?= ihp-sg13cmos5l
 
 # Goals that do not read the PDK
-PDK_FREE_GOALS = help clean
+PDK_FREE_GOALS = help clean run-summary
 
 ifneq ($(REQUIRED_PDK),)
 ifneq ($(filter-out $(PDK_FREE_GOALS),$(or $(MAKECMDGOALS),$(.DEFAULT_GOAL))),)
@@ -59,10 +61,6 @@ MINRES ?= 1000
 # Override with: make <target> MINDELAY=<ps>
 MINDELAY ?= 1
 
-# Floating-point precision (significant digits) for xschem's ev function
-# Override with: make <target> EV_PRECISION=<digits>
-EV_PRECISION ?= 5
-
 # Set the waveform viewer GTKWave or Surfer (default: gtkwave)
 # Override with: make <target> WAVEFORM_VIEWER=<gtkwave|surfer>
 WAVEFORM_VIEWER ?= gtkwave
@@ -74,6 +72,10 @@ OPEN_ARGS ?=
 # Gate-level netlist that lec proves equivalent to the RTL (default: the committed final netlist)
 # Override with: make lec LEC_NETLIST=<netlist>
 LEC_NETLIST ?= final/nl/$(TOP).nl.v
+
+# FORCE=1 lets symbol-gl and symbol-rtl overwrite an existing symbol
+# Override with: make symbol-gl FORCE=1
+FORCE ?=
 
 # Folder structure
 COCOTB_DIR      := testbenches/cocotb
@@ -94,6 +96,9 @@ LIBRELANE_DIR 	:= flow/librelane
 FLOW_FINAL_DIR 	:= flow/final
 FINAL_DIR      	:= final
 LAY_DIR        	:= final/gds
+CURRENT_DIR    	:= final/current
+VIA_RPT_DIR    	:= verification/via_redundancy
+CURRENT_RPT_DIR	:= verification/current_density
 
 # Variables for simulation and linting targets
 # constants.sv defines the `COUNTER_MAX_DEFAULT / `CLK_FREQ_DEFAULT macros and must
@@ -129,7 +134,7 @@ _COCOTB_FST = $(COCOTB_DIR)/sim_build/$(if $(filter verilator,$(SIM)),dump,$(CEL
 
 # Help Target
 help: ## Show this help message
-	@echo 'Usage: make <target> [CELL=<cellname>] [EXT_MODE=<1|2|3>] [KPEX_REDUCE=<none|floating|ticer>] [PEX_SUB_NET=<net>] [CTHRESH=<fF>] [THRESHOLD=<mOhm>] [MINRES=<mOhm>] [MINDELAY=<ps>] [WAVEFORM_VIEWER=<gtkwave|surfer>] [SIM=<icarus|verilator>] [SDF_CORNER=<corner>] [SDF_TRIPLE=<min|typ|max>] [TB=<testbenchname>] [TB_RTL=<testbenchname>] [SCRIPT=<scriptname>] [OPEN_ARGS=<options>] [FORCE=1]'
+	@echo 'Usage: make <target> [CELL=<cellname>] [EXT_MODE=<1|2|3>] [KPEX_REDUCE=<none|floating|ticer>] [PEX_SUB_NET=<net>] [CTHRESH=<fF>] [THRESHOLD=<mOhm>] [MINRES=<mOhm>] [MINDELAY=<ps>] [WAVEFORM_VIEWER=<gtkwave|surfer>] [SIM=<icarus|verilator>] [SDF_CORNER=<corner>] [SDF_TRIPLE=<min|typ|max>] [OVERCLOCK_PERIOD_NS=<ns>] [TB=<testbenchname>] [TB_RTL=<testbenchname>] [SCRIPT=<scriptname>] [OPEN_ARGS=<options>] [FORCE=1]'
 	@echo ''
 	@echo 'Available targets:'
 	@grep -E '^[a-zA-Z0-9_.-]+:.*## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-20s %s\n", $$1, $$2}'
@@ -144,13 +149,14 @@ help: ## Show this help message
 	@echo 'SIM selects the simulator of sim-rtl-cocotb and sim-rtl-xschem, icarus (default) or verilator, and the waveform that sim-view-cocotb opens. The gate-level runs need icarus.'
 	@echo 'SDF_CORNER selects the LibreLane corner of the SDF file for sim-gl-sdf-cocotb (default: $(SDF_CORNER)).'
 	@echo 'SDF_TRIPLE selects the min, typ or max value of each SDF delay for sim-gl-sdf-cocotb (default: typ).'
+	@echo 'OVERCLOCK_PERIOD_NS sets the clock period of sim-gl-sdf-cocotb-overclock in ns (default: $(OVERCLOCK_PERIOD_NS)).'
 	@echo 'TB selects the Xschem testbench for sim-gl-xschem (default: <CELL>_tb_tran).'
 	@echo 'TB_RTL selects the Xschem testbench for sim-rtl-xschem (default: <CELL>_tb_tran_rtl).'
 	@echo 'SCRIPT selects the plotting script for sim-view-xschem (default: plot_<CELL>).'
 	@echo 'OPEN_ARGS passes extra options to sak-open.py for the open target (e.g. --all).'
 	@echo 'FORCE=1 lets symbol-gl and symbol-rtl overwrite an existing symbol instead of refusing.'
 	@echo 'LEC_NETLIST selects the netlist for lec (default: final/nl/$(TOP).nl.v).'
-	@echo 'REQUIRED_PDK defaults to $(REQUIRED_PDK). Every target except help and clean aborts if $$PDK differs.'
+	@echo 'REQUIRED_PDK defaults to $(REQUIRED_PDK). Every target except help, clean and run-summary aborts if $$PDK differs.'
 .PHONY: help
 # ================================================================================================
 
@@ -190,6 +196,9 @@ SDF_CORNER ?= nom_typ_1p50V_25C
 # Value of each min:typ:max delay in the SDF file for sim-gl-sdf-cocotb (iverilog -T)
 # Override with: make sim-gl-sdf-cocotb SDF_TRIPLE=<min|typ|max>
 SDF_TRIPLE ?= typ
+# Clock period of sim-gl-sdf-cocotb-overclock in ns, far below the delays of the netlist (default: 0.5)
+# Override with: make sim-gl-sdf-cocotb-overclock OVERCLOCK_PERIOD_NS=<ns>
+OVERCLOCK_PERIOD_NS ?= 0.5
 # Simulator of sim-rtl-cocotb and sim-rtl-xschem, also selects the waveform of sim-view-cocotb (default: icarus)
 # Override with: make <target> SIM=<icarus|verilator>
 SIM ?= icarus
@@ -221,6 +230,20 @@ sim-gl-cocotb: ## Run gate-level simulation of CELL cell with cocotb (usage: mak
 sim-gl-sdf-cocotb: ## Run timed gate-level simulation of CELL cell with cocotb and the SDF delays of one corner (usage: make sim-gl-sdf-cocotb [CELL=<cellname>] [SDF_CORNER=<corner>] [SDF_TRIPLE=<min|typ|max>])
 	cd $(COCOTB_DIR) && GL=1 SDF=1 SDF_CORNER=$(SDF_CORNER) SDF_TRIPLE=$(SDF_TRIPLE) python3 $(CELL)_tb.py
 .PHONY: sim-gl-sdf-cocotb
+
+sim-gl-sdf-cocotb-overclock: ## Check that the timed gate-level simulation applies the SDF delays: at OVERCLOCK_PERIOD_NS it has to fail where the netlist without delays passes (usage: make sim-gl-sdf-cocotb-overclock [CELL=<cellname>] [SDF_CORNER=<corner>] [SDF_TRIPLE=<min|typ|max>] [OVERCLOCK_PERIOD_NS=<ns>])
+	cd $(COCOTB_DIR) && GL=1 CLK_PERIOD_NS=$(OVERCLOCK_PERIOD_NS) python3 $(CELL)_tb.py
+	rm -f $(COCOTB_DIR)/sim_build/results.xml
+	@if (cd $(COCOTB_DIR) && GL=1 SDF=1 SDF_CORNER=$(SDF_CORNER) SDF_TRIPLE=$(SDF_TRIPLE) CLK_PERIOD_NS=$(OVERCLOCK_PERIOD_NS) python3 $(CELL)_tb.py); then \
+		echo "sim-gl-sdf-cocotb-overclock: FAIL, the timed simulation passed at $(OVERCLOCK_PERIOD_NS) ns, so the SDF delays did not reach it"; \
+		exit 1; \
+	elif grep -q '<failure' $(COCOTB_DIR)/sim_build/results.xml 2>/dev/null; then \
+		echo "sim-gl-sdf-cocotb-overclock: PASS, the timed simulation failed at $(OVERCLOCK_PERIOD_NS) ns"; \
+	else \
+		echo "sim-gl-sdf-cocotb-overclock: FAIL, the timed simulation stopped before a test failed"; \
+		exit 1; \
+	fi
+.PHONY: sim-gl-sdf-cocotb-overclock
 
 # Inputs of sim-gl-power-cocotb: the final views at DEFAULT_CORNER of flow/librelane/config.yaml (nom_typ_1p50V_25C)
 POWER_LIBS        := $(PDK_ROOT)/$(PDK)/libs.ref/sg13cmos5l_stdcell/lib/sg13cmos5l_stdcell_typ_1p50V_25C.lib.gz
@@ -262,11 +285,10 @@ echo '+timescale+1ns/1ps' > $(XSCHEM_TB_DIR)/simulations/timescale.f
 iverilog -g2012 -DSIM -s $(CELL) -c $(XSCHEM_TB_DIR)/simulations/timescale.f -o $(_RTL_VVP) $(_SIM_SRCS)
 endef
 
-# symbol-check-rtl also compiles the RTL with Icarus Verilog.
-# vlnggen reads Verilator options only after the --, and it names a library built from .sv sources only .so.
 build-rtl-xschem: ## Compile the RTL of CELL cell for sim-rtl-xschem with Icarus Verilog or Verilator and write the matching d_cosim model (usage: make build-rtl-xschem [CELL=<cellname>] [SIM=<icarus|verilator>])
 	$(MAKE) symbol-check-rtl CELL=$(CELL)
 ifeq ($(SIM),verilator)
+# vlnggen takes the options after the --, and it names the library after the first .v source, hence the mv
 	cd $(XSCHEM_TB_DIR)/simulations && rm -f $(_VLNGGEN_SO) && ngspice -- vlnggen -sv -DSIM --top-module $(CELL) $(abspath $(_SIM_SRCS))$(if $(filter-out $(CELL).so,$(_VLNGGEN_SO)), && mv $(_VLNGGEN_SO) $(CELL).so)
 	echo '.model $(CELL)_rtl d_cosim simulation="./$(CELL).so"' > $(XSCHEM_TB_DIR)/simulations/$(CELL)_rtl.model
 else ifeq ($(SIM),icarus)
@@ -279,18 +301,21 @@ endif
 sim-rtl-xschem: ## Run RTL simulation of CELL cell with Xschem in batch mode, the RTL runs in Icarus Verilog or Verilator inside ngspice (usage: make sim-rtl-xschem [CELL=<cellname>] [TB_RTL=<testbenchname>] [SIM=<icarus|verilator>])
 	$(MAKE) build-rtl-xschem
 	mkdir -p $(SIM_PLOT_DIR)/data
+	rm -f $(XSCHEM_TB_DIR)/simulations/$(TB_RTL).spice
 	cd $(XSCHEM_TB_DIR) && xschem -r -x -q --rcfile xschemrc --command ' \
 		xschem set netlist_type spice; \
 		set netlist_dir $(abspath $(XSCHEM_TB_DIR)/simulations); \
 		xschem save; \
 		xschem netlist \
 	' $(TB_RTL).sch
+	test -s $(XSCHEM_TB_DIR)/simulations/$(TB_RTL).spice
 	cd $(XSCHEM_TB_DIR)/simulations && ngspice -b $(TB_RTL).spice
 .PHONY: sim-rtl-xschem
 
 sim-gl-xschem: ## Run gate-level simulation of CELL cell with Xschem in batch mode (usage: make sim-gl-xschem [CELL=<cellname>] [TB=<testbenchname>])
 	mkdir -p $(XSCHEM_TB_DIR)/simulations
 	mkdir -p $(SIM_PLOT_DIR)/data
+	rm -f $(XSCHEM_TB_DIR)/simulations/$(TB).spice
 	cd $(XSCHEM_TB_DIR) && xschem -r -x -q --rcfile xschemrc --command ' \
 		xschem set netlist_type spice; \
 		set netlist_dir $(abspath $(XSCHEM_TB_DIR)/simulations); \
@@ -298,6 +323,7 @@ sim-gl-xschem: ## Run gate-level simulation of CELL cell with Xschem in batch mo
 		write_data [save_params] $(abspath $(XSCHEM_TB_DIR)/simulations)/$(TB).save; \
 		xschem netlist \
 	' $(TB).sch
+	test -s $(XSCHEM_TB_DIR)/simulations/$(TB).spice
 	cd $(XSCHEM_TB_DIR)/simulations && ngspice -b $(TB).spice
 .PHONY: sim-gl-xschem
 
@@ -305,11 +331,12 @@ sim-view-xschem: ## Plot Xschem simulation results (usage: make sim-view-xschem 
 	SHOW_PLOTS=1 python3 $(SIM_PLOT_DIR)/$(SCRIPT).py
 .PHONY: sim-view-xschem
 
-sim-all: ## Simulate the macro (RTL Verilog + RTL cocotb + RTL Xschem + GL/timed GL cocotb + GL cocotb power + GL Xschem for counter_top)
+sim-all: ## Simulate the macro (RTL Verilog + RTL cocotb + RTL Xschem + GL/timed GL cocotb and its overclock check + GL cocotb power + GL Xschem for counter_top)
 	$(MAKE) sim-rtl-verilog
 	$(MAKE) sim-rtl-cocotb
 	$(MAKE) sim-rtl-xschem
 	$(MAKE) sim-gl-cocotb
+	$(MAKE) sim-gl-sdf-cocotb-overclock
 	$(MAKE) sim-gl-sdf-cocotb
 	$(MAKE) sim-gl-power-cocotb
 	$(MAKE) sim-gl-xschem
@@ -334,6 +361,10 @@ librelane-klayoutdrc: ## Run LibreLane with only KLayout DRC checks
 	librelane $(LIBRELANE_DIR)/config.yaml --pdk ${PDK} --pdk-root ${PDK_ROOT} --manual-pdk --save-views-to $(FLOW_FINAL_DIR)/ --skip Magic.DRC
 .PHONY: librelane-klayoutdrc
 
+librelane-synth: ## Run LibreLane up to synthesis and its checks (lint, Yosys, unmapped cells), a quick check of the RTL
+	librelane $(LIBRELANE_DIR)/config.yaml --pdk ${PDK} --pdk-root ${PDK_ROOT} --manual-pdk --to Checker.YosysSynthChecks
+.PHONY: librelane-synth
+
 librelane-openroad: ## Open the last LibreLane run in OpenROAD GUI
 	librelane $(LIBRELANE_DIR)/config.yaml --pdk ${PDK} --pdk-root ${PDK_ROOT} --manual-pdk --last-run --flow OpenInOpenROAD
 .PHONY: librelane-openroad
@@ -345,8 +376,7 @@ librelane-klayout: ## Open the last LibreLane run in KLayout
 
 
 # Copy Targets
-# Using * wildcard to ignore step numbers
-copy-reports: ## Copy yosys, antenna, STA, power, IR-drop, DRC, LVS and manufacturability reports from the last LibreLane run to verification/
+copy-reports: ## Copy yosys, antenna, STA, power, IR-drop, DRC, LVS and manufacturability reports and the metrics of the last LibreLane run to verification/
 	rm -rf $(REPORT_DIR)/
 	mkdir -p $(REPORT_DIR)/
 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-yosys-synthesis/reports/pre_synth_chk.rpt $(REPORT_DIR)/yosys_synth_check.rpt
@@ -367,7 +397,14 @@ copy-reports: ## Copy yosys, antenna, STA, power, IR-drop, DRC, LVS and manufact
 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-klayout-drc/reports/drc.klayout.json $(REPORT_DIR)/drc.klayout.json
 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-netgen-lvs/reports/lvs.netgen.rpt $(REPORT_DIR)/lvs.netgen.rpt
 	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/*-misc-reportmanufacturability/manufacturability.rpt $(REPORT_DIR)/manufacturability.rpt
+	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/final/metrics.json $(REPORT_DIR)/metrics.json
+	cp $(LIBRELANE_DIR)/runs/${RUN_TAG}/final/metrics.csv $(REPORT_DIR)/metrics.csv
 .PHONY: copy-reports
+
+run-summary: ## Summarize the last LibreLane run (timing, checks, area, step run times) in verification/run_summary.txt with sak-run-summary.py, fails on a finding
+	mkdir -p $(REPORT_DIR)/
+	sak-run-summary.py --max 0 $(LIBRELANE_DIR)/runs/${RUN_TAG} > $(REPORT_DIR)/run_summary.txt; status=$$?; cat $(REPORT_DIR)/run_summary.txt; exit $$status
+.PHONY: run-summary
 
 copy-final: ## Copy final output gds, lef, lib, nl, pnl, sdc, sdf, spef, and vh folders from the last LibreLane run to final/
 	rm -rf $(FINAL_DIR)/
@@ -448,7 +485,7 @@ build-fpga: ## Build target for FPGA usage
 	@$(MAKE) -C fpga all
 .PHONY: build-fpga
 
-build-top: ## Build macro (run LibreLane with KLayout & Magic DRC checks, copy reports, copy final files, copy netlists, generate XSPICE model, copy render, and render final GDS)
+build-top: ## Build macro (run LibreLane with KLayout & Magic DRC checks, copy reports, copy final files, copy netlists, generate XSPICE model, copy render, render final GDS, and summarize the run)
 	$(MAKE) librelane
 	$(MAKE) copy-reports
 	$(MAKE) copy-final
@@ -456,6 +493,7 @@ build-top: ## Build macro (run LibreLane with KLayout & Magic DRC checks, copy r
 	$(MAKE) generate-xspice
 	$(MAKE) copy-render
 	$(MAKE) render-gds
+	$(MAKE) run-summary
 #	$(MAKE) librelane-openroad
 .PHONY: build-top
 # ================================================================================================
@@ -527,7 +565,6 @@ magic-pex: ## Run Parasitic Extraction with Magic on the final GDS (usage: make 
 LEC_DIR := flow/eqy
 LEC_LIB := $(PDK_ROOT)/$(PDK)/libs.ref/sg13cmos5l_stdcell/lib/sg13cmos5l_stdcell_typ_1p20V_25C.lib.gz
 
-# $(TOP).eqy reads the netlist and the Liberty file under fixed names, so lec links them next to it
 lec: ## Prove the gate-level netlist equivalent to the RTL with EQY (usage: make lec [LEC_NETLIST=<netlist>])
 	@if [ ! -f $(LEC_NETLIST) ]; then \
 		echo "No netlist $(LEC_NETLIST) found. Run 'make build-top' (or 'make copy-final') first."; \
@@ -542,6 +579,7 @@ lec: ## Prove the gate-level netlist equivalent to the RTL with EQY (usage: make
 
 lec-mutant: ## Check that lec catches a difference: change one cell and one clock pin in copies of the netlist and expect lec to fail on each
 	sed '0,/sg13cmos5l_nand2_1 /s//sg13cmos5l_nor2_1 /' $(LEC_NETLIST) > $(LEC_DIR)/mutant_cell.nl.v
+#	A macro without an enable_i port clocks the flop from an undriven net, which lec fails as well
 	sed '0,/\.CLK([^)]*)/s//.CLK(enable_i)/' $(LEC_NETLIST) > $(LEC_DIR)/mutant_clock.nl.v
 #	Only a partition's own FAIL counts: lec also exits non-zero when it never ran a proof
 	@for m in cell clock; do \
@@ -563,6 +601,32 @@ lec-mutant: ## Check that lec catches a difference: change one cell and one cloc
 # ================================================================================================
 
 
+# Via Redundancy and Current Density Targets
+check-via-redundancy: ## Report the single cuts whose failure opens a net of the CELL cell's final GDS, the standard cells as black boxes, a report that never fails (usage: make check-via-redundancy [CELL=<cellname>])
+	mkdir -p $(VIA_RPT_DIR)
+	sak-via-redundancy.py -w $(VIA_RPT_DIR) -b 'sg13cmos5l_*' $(LAY_DIR)/$(CELL).gds
+.PHONY: check-via-redundancy
+
+# The current view takes the power at the fast corner and the highest supply of the library, the worst case of the current limits
+CURRENT_LIBS := $(PDK_ROOT)/$(PDK)/libs.ref/sg13cmos5l_stdcell/lib/sg13cmos5l_stdcell_fast_1p65V_m40C.lib.gz
+CURRENT_VDD  := 1.65
+CURRENT_RPT  := $(REPORT_DIR)/sim_gl_power_cocotb_fast.rpt
+
+current-view: ## Write the current view final/current/<TOP>.yaml, the supply current from the OpenSTA power of the gate-level cocotb simulation at the fast corner
+	$(MAKE) sim-gl-power-cocotb POWER_LIBS="$(CURRENT_LIBS)" POWER_RPT=$(CURRENT_RPT)
+	mkdir -p $(CURRENT_DIR)
+	sak-current-density.py view -o $(CURRENT_DIR)/$(TOP).yaml --gds $(LAY_DIR)/$(TOP).gds \
+		--source "sim-gl-power-cocotb with $(notdir $(CURRENT_LIBS)): OpenSTA total power over $(CURRENT_VDD) V, VSS returns it" \
+		--sta-power $(CURRENT_RPT) --supply VDD=$(CURRENT_VDD) --ground VSS
+.PHONY: current-view
+
+check-current-density: ## Check the DC current of the CELL cell's final GDS against the PDK limits from its current view, the standard cells as black boxes, a net the screen cannot clear stays unresolved (usage: make check-current-density [CELL=<cellname>])
+	mkdir -p $(CURRENT_RPT_DIR)
+	sak-current-density.py check -w $(CURRENT_RPT_DIR) -v $(CURRENT_DIR)/$(CELL).yaml --black-box 'sg13cmos5l_*' $(LAY_DIR)/$(CELL).gds
+.PHONY: check-current-density
+# ================================================================================================
+
+
 # Lint, Build, Verify and Simulate All Target
 all: ## Lint, build, verify and simulate the macro
 	$(MAKE) lint-verilog-all
@@ -573,6 +637,9 @@ all: ## Lint, build, verify and simulate the macro
 	$(MAKE) magic-pex
 #	$(MAKE) klayout-pex
 	$(MAKE) sim-all
+	$(MAKE) check-via-redundancy
+	$(MAKE) current-view
+	$(MAKE) check-current-density
 .PHONY: all
 # ================================================================================================
 

@@ -39,7 +39,7 @@ The three are cross-linked and are written against the design files, not the oth
 <!-- /template-only -->
 ## Provenance and caveats
 
-The two PDK PDFs are copied unchanged out of `libs.doc/doc/` of the SG13CMOS5L PDK (`ihp-sg13cmos5l @ ff32f48`, the PDK in the IIC-OSIC-TOOLS 2026.08 image), renamed to lower case to match the folder convention: layout rules **Rev. 0.1 (2025-12-08)**, process specification **Rev. 0.2 (2025-12-15)**. The revision is on the title page of each document. A repo copy of a PDK document ages silently, so check that stamp against `$PDK_ROOT/$PDK/libs.doc/doc/` before letting one of these decide a rule.
+The two PDK PDFs are copied unchanged out of `libs.doc/doc/` of the SG13CMOS5L PDK and are byte-identical to the copies of 2026-12-13 (`IHP-Open-PDK @ 141fa84`, the PDK in the IIC-OSIC-TOOLS 2026.12 image), renamed to lower case to match the folder convention: layout rules **Rev. 0.1 (2025-12-08)**, process specification **Rev. 0.2 (2025-12-15)**. The revision is on the title page of each document. A repo copy of a PDK document ages silently, so check that stamp against `$PDK_ROOT/$PDK/libs.doc/doc/` before letting one of these decide a rule.
 
 Three items are carried over from the SG13G2 sibling of this template and are worth knowing about:
 
